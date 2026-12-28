@@ -93,9 +93,11 @@ in each process:
 | Perennial | 0.9.0 | PostgreSQL | 6,384 | 19,442 | 942 |
 | ArdiQ | 1.2.1 | Redis | 6,232 | 28,216 | 978 |
 | Procrastinate | 3.11.0 | PostgreSQL | 2,886 | 4,068 | 407 |
+| Procrastinate | 3.12.0 | PostgreSQL | 2,877 | 3,372 | 378 |
 | Dramatiq | 2.2.1 | Redis | 2,095 | 21,247 | 665 |
 | AsyncTasQ | 1.7.0 | Redis | 1,423 | 31,693 | 1,005 |
 | pgqueuer | 2.0.0 | PostgreSQL | 1,240 | 11,449 | 950 |
+| pgqueuer | 2.4.0 | PostgreSQL | 1,196 | 25,407 | 920 |
 | Celery | 5.7.0 | Redis | 1,151 | 2,232 | 299 |
 | Taskiq | 0.13.0 | Redis | 895 | 12,073 | 640 |
 | RQ | 3.0.0 | Redis | 549 |  | 426 |
@@ -103,6 +105,7 @@ in each process:
 
 Perennial is commit `f43a6eb52e`. RQ runs one job in each process, so it has no number for 100 jobs in each process. The other
 libraries ran in an earlier session, on another server of the same type; pgqueuer and Procrastinate also ran on the server of Perennial.
+Two libraries have two rows, one for each version that ran.
 
 ## Run it
 

@@ -14,7 +14,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 
 ENGINES=(perennial_inline dbos temporal_local_activities perennial_queued temporal hatchet inngest_python temporal_raised_limits)
-LIBRARIES=(perennial ardiq asynctasq celery dramatiq huey pgqueuer procrastinate rq taskiq)
+LIBRARIES=(perennial ardiq asynctasq celery dramatiq huey pgqueuer pgqueuer_2_4_0 procrastinate procrastinate_3_12_0 rq taskiq)
 ROUNDS=3
 WINDOW_S=30
 # Above the start of an engine, the wait for a quiet host and the longest window together.

@@ -208,3 +208,51 @@ def test_the_spec_of_every_library_loads(library: LibraryName) -> None:
             assert charts == ({Chart.NO_WORK_1_PER_PROCESS, Chart.MIXED_IO_AND_CPU} if library is LibraryName.RQ else set(Chart))
         case Err(error=error):
             raise AssertionError(error)
+
+
+def test_a_cells_from_spec_runs_the_cells_of_its_source_with_its_own_environment() -> None:
+    match (load_library_spec(LibraryName.PGQUEUER_2_4_0), load_library_spec(LibraryName.PGQUEUER)):
+        case (Ok(value=variant), Ok(value=source)):
+            pass
+        case other:
+            raise AssertionError(f"specs did not load: {other!r}")
+    assert variant.name == LibraryName.PGQUEUER_2_4_0
+    assert variant.version == "2.4.0"
+    assert variant.directory.name == "pgqueuer_2_4_0"
+    assert (variant.broker, variant.produce_module, variant.prepare) == (
+        source.broker,
+        source.produce_module,
+        source.prepare,
+    )
+    assert variant.cells == source.cells
+
+
+CELLS_FROM_PATH = Path("libs/pgqueuer_2_4_0/setups.toml")
+
+
+def _cells_from(text: str) -> Result[LibrarySpec, SpecError]:
+    return _parse_spec(CELLS_FROM_PATH, LibraryName.PGQUEUER_2_4_0, tomllib.loads(text))
+
+
+def test_a_cells_from_spec_holds_only_its_name_and_version() -> None:
+    base = '[library]\nname = "pgqueuer_2_4_0"\nversion = "2.4.0"\ncells_from = "pgqueuer"\n'
+    match _cells_from(base + 'broker = "postgres"\n'):
+        case Err(error=SpecInvalid(field="library")):
+            pass
+        case other:
+            raise AssertionError(f"an extra library key was accepted: {other!r}")
+    match _cells_from(base + '[[cell]]\nname = "a1"\n'):
+        case Err(error=SpecInvalid(field="library")):
+            pass
+        case other:
+            raise AssertionError(f"own cells were accepted: {other!r}")
+
+
+def test_a_cells_from_spec_names_another_library() -> None:
+    for source in ("pgqueuer_2_4_0", "nope"):
+        text = f'[library]\nname = "pgqueuer_2_4_0"\nversion = "2.4.0"\ncells_from = "{source}"\n'
+        match _cells_from(text):
+            case Err(error=SpecInvalid(field="library.cells_from")):
+                pass
+            case other:
+                raise AssertionError(f"cells_from {source!r} was accepted: {other!r}")

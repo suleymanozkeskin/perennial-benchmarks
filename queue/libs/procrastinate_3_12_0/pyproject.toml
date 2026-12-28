@@ -1,0 +1,18 @@
+[project]
+name = "qbench-procrastinate-3-12-0"
+version = "0.1.0"
+description = "Benchmark adapter: Procrastinate."
+requires-python = "==3.13.*"
+# psycopg[binary]: the C build of psycopg, which pins psycopg-binary to the psycopg version. Procrastinate
+# runs on psycopg; without it psycopg decodes rows in pure Python.
+dependencies = ["bench-common", "procrastinate==3.12.0", "psycopg[binary]==3.3.8"]
+
+[tool.uv.sources]
+bench-common = { path = "../../bench_common", editable = true }
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/qbench_procrastinate"]

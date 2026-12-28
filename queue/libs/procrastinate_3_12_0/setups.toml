@@ -1,0 +1,5 @@
+# procrastinate 3.12.0, a newer version beside libs/procrastinate. It runs the same cells with an environment of its own.
+[library]
+name = "procrastinate_3_12_0"
+version = "3.12.0"
+cells_from = "procrastinate"

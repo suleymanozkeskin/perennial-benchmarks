@@ -48,7 +48,9 @@ class LibraryName(enum.StrEnum):
     DRAMATIQ = "dramatiq"
     HUEY = "huey"
     PGQUEUER = "pgqueuer"
+    PGQUEUER_2_4_0 = "pgqueuer_2_4_0"
     PROCRASTINATE = "procrastinate"
+    PROCRASTINATE_3_12_0 = "procrastinate_3_12_0"
     RQ = "rq"
     TASKIQ = "taskiq"
 
@@ -257,6 +259,63 @@ def load_library_spec(name: LibraryName) -> Result[LibrarySpec, SpecError]:
     return _parse_spec(path, name, raw)
 
 
+def _parse_cells_from(
+    path: Path, name: LibraryName, raw: dict[str, object], library: dict[str, object], source: str
+) -> Result[LibrarySpec, SpecError]:
+    """A spec that runs the cells of another library with its own environment (`libs/<name>/.venv`).
+
+    It holds `library.name`, `library.version` and `library.cells_from`, nothing else. The broker, the
+    producer module, the prepare commands and every cell come from `libs/<cells_from>/setups.toml`, which
+    must not itself use `cells_from`. Reads that one other file.
+    """
+    if frozenset(raw) != CELLS_FROM_ONLY_KEYS or frozenset(library) != CELLS_FROM_LIBRARY_KEYS:
+        return Err(
+            SpecInvalid(
+                path, "library", f"a spec with cells_from holds only {sorted(CELLS_FROM_LIBRARY_KEYS)}"
+            )
+        )
+    fields: dict[str, str] = {}
+    for key in ("name", "version"):
+        match _string(path, library, f"library.{key}", key):
+            case Err() as failed:
+                return failed
+            case Ok(value=text):
+                fields[key] = text
+    if fields["name"] != name.value:
+        return Err(SpecInvalid(path, "library.name", f"must be {name.value!r}"))
+    if source not in LibraryName or source == name.value:
+        return Err(SpecInvalid(path, "library.cells_from", f"{source!r} is not another library"))
+    source_path = spec_path(LibraryName(source))
+    try:
+        source_raw = tomllib.loads(source_path.read_text(encoding="utf-8"))
+    except OSError as exc:
+        return Err(SpecUnreadable(source_path, repr(exc)))
+    except tomllib.TOMLDecodeError as exc:
+        return Err(SpecUnreadable(source_path, f"not TOML: {exc}"))
+    match source_raw.get("library"):
+        case {"cells_from": _}:
+            return Err(
+                SpecInvalid(source_path, "library.cells_from", "a cells_from source must have its own cells")
+            )
+        case _:
+            pass
+    match _parse_spec(source_path, LibraryName(source), source_raw):
+        case Err() as failed:
+            return failed
+        case Ok(value=source_spec):
+            return Ok(
+                LibrarySpec(
+                    name=name,
+                    version=fields["version"],
+                    broker=source_spec.broker,
+                    produce_module=source_spec.produce_module,
+                    directory=path.parent,
+                    prepare=source_spec.prepare,
+                    cells=source_spec.cells,
+                )
+            )
+
+
 def find_cell(spec: LibrarySpec, cell_name: str) -> Result[Cell, CellNotFound]:
     """The cell named `cell_name`."""
     for cell in spec.cells:
@@ -332,12 +391,25 @@ def _value(name: str, context: RenderContext) -> str:
             raise AssertionError(f"placeholder {{{name}}} passed parsing but has no value")
 
 
+CELLS_FROM_ONLY_KEYS = frozenset({"library"})
+"""A spec with `library.cells_from` holds only its `[library]` table: the other library gives the rest."""
+CELLS_FROM_LIBRARY_KEYS = frozenset({"name", "version", "cells_from"})
+"""The keys of the `[library]` table of a spec with `cells_from`."""
+
+
 def _parse_spec(path: Path, name: LibraryName, raw: dict[str, object]) -> Result[LibrarySpec, SpecError]:
     match _table(path, raw, "library"):
         case Err() as failed:
             return failed
         case Ok(value=library):
             pass
+    match library.get("cells_from"):
+        case None:
+            pass
+        case str() as source:
+            return _parse_cells_from(path, name, raw, library, source)
+        case _:
+            return Err(SpecInvalid(path, "library.cells_from", "must be the name of another library"))
     fields: dict[str, str] = {}
     for key in ("name", "version", "broker", "produce_module"):
         match _string(path, library, f"library.{key}", key):

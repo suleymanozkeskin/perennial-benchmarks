@@ -1,0 +1,5 @@
+# pgqueuer 2.4.0, a newer version beside libs/pgqueuer. It runs the same cells with an environment of its own.
+[library]
+name = "pgqueuer_2_4_0"
+version = "2.4.0"
+cells_from = "pgqueuer"
