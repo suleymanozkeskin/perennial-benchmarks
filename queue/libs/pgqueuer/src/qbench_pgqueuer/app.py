@@ -40,22 +40,22 @@ async def qb_noop(job: Job) -> None:
 
 
 async def qb_io_async(job: Job) -> None:
-    """IO_ASYNC on the event loop, with the async client (A2, M)."""
+    """IO_ASYNC on the event loop, with the async client (M)."""
     _ = await run_async(TaskKind.IO_ASYNC, decode_job_id(job.payload))
 
 
 async def qb_io_blocking(job: Job) -> None:
-    """IO_BLOCKING in a thread of the loop's default pool, with the sync client (T1)."""
+    """IO_BLOCKING in a thread of the loop's default pool, with the sync client; no chart here runs it."""
     _ = await asyncio.to_thread(run_sync, TaskKind.IO_BLOCKING, decode_job_id(job.payload))
 
 
 async def qb_cpu_py(job: Job) -> None:
-    """CPU_PY in a thread of the loop's default pool (P2, M)."""
+    """CPU_PY in a thread of the loop's default pool (M)."""
     _ = await asyncio.to_thread(run_sync, TaskKind.CPU_PY, decode_job_id(job.payload))
 
 
 async def qb_cpu_native(job: Job) -> None:
-    """CPU_NATIVE in a thread of the loop's default pool; sha256 releases the GIL (T2)."""
+    """CPU_NATIVE in a thread of the loop's default pool; sha256 releases the GIL; no chart here runs it."""
     _ = await asyncio.to_thread(run_sync, TaskKind.CPU_NATIVE, decode_job_id(job.payload))
 
 
@@ -101,20 +101,20 @@ def create_noop() -> AbstractAsyncContextManager[PgQueuer]:
 
 
 def create_io_async() -> AbstractAsyncContextManager[PgQueuer]:
-    """`pgq run` factory: the IO_ASYNC entrypoint (A2, the I/O group of M). Raises as `create_noop`."""
+    """`pgq run` factory: the IO_ASYNC entrypoint (the I/O group of M). Raises as `create_noop`."""
     return queue_manager_for(TaskKind.IO_ASYNC, pool_size_from_process())
 
 
 def create_io_blocking() -> AbstractAsyncContextManager[PgQueuer]:
-    """`pgq run` factory: the IO_BLOCKING entrypoint (T1). Raises as `create_noop`."""
+    """`pgq run` factory: the IO_BLOCKING entrypoint (no chart here runs it). Raises as `create_noop`."""
     return queue_manager_for(TaskKind.IO_BLOCKING, pool_size_from_process())
 
 
 def create_cpu_py() -> AbstractAsyncContextManager[PgQueuer]:
-    """`pgq run` factory: the CPU_PY entrypoint (P2, the CPU group of M). Raises as `create_noop`."""
+    """`pgq run` factory: the CPU_PY entrypoint (the CPU group of M). Raises as `create_noop`."""
     return queue_manager_for(TaskKind.CPU_PY, pool_size_from_process())
 
 
 def create_cpu_native() -> AbstractAsyncContextManager[PgQueuer]:
-    """`pgq run` factory: the CPU_NATIVE entrypoint (T2). Raises as `create_noop`."""
+    """`pgq run` factory: the CPU_NATIVE entrypoint (no chart here runs it). Raises as `create_noop`."""
     return queue_manager_for(TaskKind.CPU_NATIVE, pool_size_from_process())

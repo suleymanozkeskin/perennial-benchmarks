@@ -2,10 +2,10 @@
 
 The cell sets the routing in `QBENCH_ASYNCTASQ_ROUTING`. A routing has one lane per queue. A lane names its queue, whether its worker needs a process pool
 (for `SyncProcessTask`), and the task class of each kind it takes:
-- `coroutines` (A1, A2): the default queue; NOOP and IO_ASYNC as `AsyncTask`, on the event loop.
-- `thread_pool` (T1, T2): the default queue; IO_BLOCKING and CPU_NATIVE as `SyncTask`, on the
+- `coroutines` (A1): the default queue; NOOP and IO_ASYNC as `AsyncTask`, on the event loop.
+- `thread_pool` (jobs on threads; no chart here runs it): the default queue; IO_BLOCKING and CPU_NATIVE as `SyncTask`, on the
   default thread pool.
-- `process_pool` (P1, P2): the default queue, a process pool; NOOP and CPU_PY as `SyncProcessTask`.
+- `process_pool` (P1): the default queue, a process pool; NOOP and CPU_PY as `SyncProcessTask`.
 - `by_kind` (M): queue `io`, IO_ASYNC as `AsyncTask`; queue `cpu`, a process pool, CPU_PY as
   `SyncProcessTask`.
 

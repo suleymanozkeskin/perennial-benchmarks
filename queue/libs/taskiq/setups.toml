@@ -63,7 +63,7 @@ tools = ["coroutines", "process pool"]
 io_client = "async"
 results = "kept"
 recycle = "no_setting"
-note = "Two taskiq workers, one per queue. One broker per process reads the stream that its env names; the producer labels each job with its queue (taskiq-redis \"Dynamic queue names\"), so every task stays on one broker. The io and cpu groups start at the stream's first message (consumer_id \"0\"), because the producer sends every job before the workers start. Queue io: 1 worker process, --max-async-tasks 100, I/O jobs as coroutines with the async client (the A2 setup; restarts after 50,000 tasks). Queue cpu: 1 worker process, --max-async-tasks 8, --use-process-pool with 8 processes (the P2 setup). Results kept in Redis. The process pool has no recycle setting."
+note = "Two taskiq workers, one per queue. One broker per process reads the stream that its env names; the producer labels each job with its queue (taskiq-redis \"Dynamic queue names\"), so every task stays on one broker. The io and cpu groups start at the stream's first message (consumer_id \"0\"), because the producer sends every job before the workers start. Queue io: 1 worker process, --max-async-tasks 100, I/O jobs as coroutines with the async client (restarts after 50,000 tasks). Queue cpu: 1 worker process, --max-async-tasks 8, --use-process-pool with 8 processes. Results kept in Redis. The process pool has no recycle setting."
 sources = [
     "https://github.com/taskiq-python/taskiq-redis/blob/1.2.4/README.md#dynamic-queue-names",
     "https://github.com/taskiq-python/taskiq-redis/blob/1.2.4/taskiq_redis/redis_broker.py",

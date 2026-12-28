@@ -178,23 +178,23 @@ async def qb_noop(job_id: int) -> int:
 
 @app.task(name="qb_io_async", queue=IO_QUEUE)
 async def qb_io_async(job_id: int) -> int:
-    """IO_ASYNC on the event loop, with the async client (A2, M)."""
+    """IO_ASYNC on the event loop, with the async client (M)."""
     return await run_async(TaskKind.IO_ASYNC, job_id)
 
 
 @app.task(name="qb_io_blocking", queue=IO_QUEUE)
 def qb_io_blocking(job_id: int) -> int:
-    """IO_BLOCKING in a thread of the loop's default executor, with the sync client (T1)."""
+    """IO_BLOCKING in a thread of the loop's default executor, with the sync client; no chart here runs it."""
     return run_sync(TaskKind.IO_BLOCKING, job_id)
 
 
 @app.task(name="qb_cpu_py", queue=CPU_QUEUE)
 def qb_cpu_py(job_id: int) -> int:
-    """CPU_PY in a thread of the loop's default executor; one at a time with --concurrency 1 (P2, M)."""
+    """CPU_PY in a thread of the loop's default executor; one at a time with --concurrency 1 (M)."""
     return run_sync(TaskKind.CPU_PY, job_id)
 
 
 @app.task(name="qb_cpu_native", queue=CPU_QUEUE)
 def qb_cpu_native(job_id: int) -> int:
-    """CPU_NATIVE in a thread of the loop's default executor; sha256 releases the GIL (T2)."""
+    """CPU_NATIVE in a thread of the loop's default executor; sha256 releases the GIL; no chart here runs it."""
     return run_sync(TaskKind.CPU_NATIVE, job_id)

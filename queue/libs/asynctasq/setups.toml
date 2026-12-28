@@ -60,7 +60,7 @@ tools = ["coroutines", "process pool"]
 io_client = "async"
 results = "not_offered"
 recycle = "per_slot"
-note = "Two AsyncTasQ workers, one per queue (the docs: multiple workers for different queues; .on_queue at dispatch). Queue io: concurrency 100, I/O jobs as AsyncTask coroutines with the async client (the A2 setup). Queue cpu: concurrency 8, CPU jobs as SyncProcessTask in a pool of 8 processes, each replaced after 500 tasks (the P2 setup). AsyncTasQ keeps no results."
+note = "Two AsyncTasQ workers, one per queue (the docs: multiple workers for different queues; .on_queue at dispatch). Queue io: concurrency 100, I/O jobs as AsyncTask coroutines with the async client. Queue cpu: concurrency 8, CPU jobs as SyncProcessTask in a pool of 8 processes, each replaced after 500 tasks. AsyncTasQ keeps no results."
 sources = [
     "https://github.com/adamrefaey/asynctasq/blob/v1.7.0/docs/running-workers.md#multiple-workers-for-different-queues",
     "https://github.com/adamrefaey/asynctasq/blob/v1.7.0/docs/running-workers.md#programmatic-workers",

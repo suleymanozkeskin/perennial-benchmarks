@@ -62,7 +62,7 @@ tools = ["coroutines", "worker processes"]
 io_client = "async"
 results = "kept"
 recycle = "no_setting"
-note = "Two ArdiQ worker groups, one per queue: two apps with distinct queue_name values (the docs: each app/worker pair works on one queue; distinct names isolate workloads). Queue io: --workers 1, concurrency 100, I/O jobs as async def tasks with the async client (the A2 setup). Queue cpu: --workers 8, concurrency 1 each, CPU jobs as def tasks (the P2 setup). Results kept 5 min. No recycle setting. Logs at INFO (no task lines)."
+note = "Two ArdiQ worker groups, one per queue: two apps with distinct queue_name values (the docs: each app/worker pair works on one queue; distinct names isolate workloads). Queue io: --workers 1, concurrency 100, I/O jobs as async def tasks with the async client. Queue cpu: --workers 8, concurrency 1 each, CPU jobs as def tasks. Results kept 5 min. No recycle setting. Logs at INFO (no task lines)."
 sources = [
     "https://ardiq.bytay.dev/reference/configuration/#queue_name",
     "https://ardiq.bytay.dev/guides/enqueuing/#enqueuing-by-name",
