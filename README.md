@@ -83,25 +83,27 @@ rounds in each chart. When they differ by more than 10 %, it gets up to 3 more.
 Each library uses the settings that its own docs give for speed. `queue/libs/<library>/setups.toml` has every setting with a link to
 its source.
 
+**Keeps the return value** says if the library stores what each job returns, so that a caller can read it later, and where. A library with "no" stores at most the final status of a job. Storing the value is one more thing to write for each job.
+
 ### Our result
 
 Steady jobs per second. Each number is the median of 3 to 6 rounds, from the best session of that library. The table starts with the fastest library with 1 job
 in each process:
 
-| Library | Version | Broker | No work, 8 processes × 1 job each | No work, 8 processes × 100 jobs each | Mixed I/O and CPU jobs |
-|---|---|---|---:|---:|---:|
-| Perennial | 0.9.0 | PostgreSQL | 6,384 | 19,442 | 942 |
-| ArdiQ | 1.2.1 | Redis | 6,232 | 28,216 | 978 |
-| Procrastinate | 3.11.0 | PostgreSQL | 2,886 | 4,068 | 407 |
-| Procrastinate | 3.12.0 | PostgreSQL | 2,877 | 3,372 | 378 |
-| Dramatiq | 2.2.1 | Redis | 2,095 | 21,247 | 665 |
-| AsyncTasQ | 1.7.0 | Redis | 1,423 | 31,693 | 1,005 |
-| pgqueuer | 2.0.0 | PostgreSQL | 1,240 | 11,449 | 950 |
-| pgqueuer | 2.4.0 | PostgreSQL | 1,196 | 25,407 | 920 |
-| Celery | 5.7.0 | Redis | 1,151 | 2,232 | 299 |
-| Taskiq | 0.13.0 | Redis | 895 | 12,073 | 640 |
-| RQ | 3.0.0 | Redis | 549 |  | 426 |
-| Huey | 3.5.4 | Redis | 398 | 18,434 | 688 |
+| Library | Version | Broker | Keeps the return value | No work, 8 processes × 1 job each | No work, 8 processes × 100 jobs each | Mixed I/O and CPU jobs |
+|---|---|---|---|---:|---:|---:|
+| Perennial | 0.9.0 | PostgreSQL | yes, in PostgreSQL | 6,384 | 19,442 | 942 |
+| ArdiQ | 1.2.1 | Redis | yes, in Redis | 6,232 | 28,216 | 978 |
+| Procrastinate | 3.11.0 | PostgreSQL | no | 2,886 | 4,068 | 407 |
+| Procrastinate | 3.12.0 | PostgreSQL | no | 2,877 | 3,372 | 378 |
+| Dramatiq | 2.2.1 | Redis | yes, in Redis | 2,095 | 21,247 | 665 |
+| AsyncTasQ | 1.7.0 | Redis | no | 1,423 | 31,693 | 1,005 |
+| pgqueuer | 2.0.0 | PostgreSQL | no | 1,240 | 11,449 | 950 |
+| pgqueuer | 2.4.0 | PostgreSQL | no | 1,196 | 25,407 | 920 |
+| Celery | 5.7.0 | Redis | yes, in Redis | 1,151 | 2,232 | 299 |
+| Taskiq | 0.13.0 | Redis | yes, in Redis | 895 | 12,073 | 640 |
+| RQ | 3.0.0 | Redis | yes, in Redis | 549 |  | 426 |
+| Huey | 3.5.4 | Redis | yes, in Redis | 398 | 18,434 | 688 |
 
 Perennial is commit `f43a6eb52e`. RQ runs one job in each process, so it has no number for 100 jobs in each process. The other
 libraries ran in an earlier session, on another server of the same type; pgqueuer and Procrastinate also ran on the server of Perennial.

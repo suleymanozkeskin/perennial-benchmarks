@@ -9,12 +9,15 @@ from __future__ import annotations
 import json
 import statistics
 import sys
+import tomllib
 from collections import defaultdict
 from pathlib import Path
 from typing import Any, Final
 
 ROOT: Final = Path(__file__).resolve().parent
 FILES: Final = ROOT / "published-0.9.0"
+LIBS: Final = ROOT.parent / "queue" / "libs"
+STORES: Final = {"redis": "Redis", "postgres": "PostgreSQL"}
 sys.path.insert(0, str(ROOT.parent / "durable"))
 from summary import SYSTEMS, number
 
@@ -55,6 +58,19 @@ def queue() -> list[tuple[str, str, float, str, Rounds]]:
     return sorted(rows, key=lambda row: (row[0], -row[2]))
 
 
+def keeps_return_value(library: str, chart: str) -> str:
+    """Whether the set-up of `library` in `chart` stores the return value of each job, and where: from its setups.toml."""
+    spec = tomllib.loads((LIBS / library / "setups.toml").read_text(encoding="utf-8"))
+    results = {cell["chart"]: cell["results"] for cell in spec["cell"]}
+    match results[chart]:
+        case "kept":
+            return f"yes, in {STORES[spec['library']['broker']]}"
+        case "not_offered":
+            return "no"
+        case other:
+            raise ValueError(f"{library}, {chart}: results = {other!r}")
+
+
 def _pick(rounds: Rounds, value: str) -> tuple[float, str, Rounds]:
     session, chosen = best_session(rounds, value)
     return median(chosen, value), session, chosen
@@ -64,9 +80,10 @@ def main() -> int:
     print("| Steps run | Engine | Open runs | Runs/s | Session | Rounds |\n|---|---|---:|---:|---|---|")
     for mode, engine, open_runs, middle, session, rounds in durable():
         print(f"| {mode} | {engine} | {open_runs} | {number(middle)} | {session} | {', '.join(number(one['runs_per_s']) for one in rounds)} |")
-    print("\n| Chart | Library | Steady jobs/s | Session | Rounds |\n|---|---|---:|---|---|")
+    print("\n| Chart | Library | Keeps the return value | Steady jobs/s | Session | Rounds |\n|---|---|---|---:|---|---|")
     for chart, library, middle, session, rounds in queue():
-        print(f"| {chart} | {library} | {middle:,.0f} | {session} | {', '.join(format(one['steady_jobs_per_s'], ',.0f') for one in rounds)} |")
+        keeps = keeps_return_value(rounds[0]["library"], chart)
+        print(f"| {chart} | {library} | {keeps} | {middle:,.0f} | {session} | {', '.join(format(one['steady_jobs_per_s'], ',.0f') for one in rounds)} |")
     return 0
 
 
