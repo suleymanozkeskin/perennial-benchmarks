@@ -1,0 +1,87 @@
+# Taskiq 0.13.0 with RedisStreamBroker and taskiq-redis 1.2.4's
+# RedisAsyncResultBackend: results kept in every cell (no expiry: the backend default).
+# `taskiq worker --workers N` starts N worker processes, each with one event loop and one pool for `def`
+# tasks: a thread pool, or a process pool with --use-process-pool. --max-async-tasks limits every job of
+# one process, sync jobs too.
+# QBENCH_TASKIQ_ROUTING picks the task (and in chart M the queue) of each job kind (qbench_taskiq.routing).
+# QBENCH_TASKIQ_QUEUE names the stream of each process's broker: "default" (taskiq-redis's own) everywhere,
+# "io" and "cpu" for chart M's two workers, set in each worker's env.
+# Recycling: --max-tasks-per-child restarts a worker process after 500 tasks per slot. The process pool
+# has no such setting, so P1 and M run without restarts.
+# Log level WARNING (--log-level).
+
+[library]
+name = "taskiq"
+version = "0.13.0"
+broker = "redis"
+produce_module = "qbench_taskiq.produce"
+
+[[cell]]
+name = "a1"
+chart = "A1"
+tools = ["coroutines"]
+io_client = "none"
+results = "kept"
+recycle = "per_slot"
+note = "taskiq worker, one worker process per chart process; --max-async-tasks is the jobs in flight per process. No-op jobs run as coroutines. Results kept in Redis. A worker process restarts after 500 tasks per slot."
+sources = [
+    "https://github.com/taskiq-python/taskiq/blob/0.13.0/docs/guide/cli.md#other-parameters",
+    "https://github.com/taskiq-python/taskiq-redis/blob/1.2.4/README.md#usage",
+]
+env = { QBENCH_TASKIQ_ROUTING = "coroutines", QBENCH_TASKIQ_QUEUE = "default" }
+
+[[cell.worker]]
+argv = ["{bin}/taskiq", "worker", "qbench_taskiq.tasks:broker", "--workers", "{processes}",
+        "--max-async-tasks", "{per_process}", "--max-tasks-per-child", "{recycle_per_process}",
+        "--log-level", "WARNING"]
+
+[[cell]]
+name = "p1"
+chart = "P1"
+tools = ["process pool"]
+io_client = "none"
+results = "kept"
+recycle = "no_setting"
+note = "taskiq worker with 1 worker process, --max-async-tasks 8, and --use-process-pool with 8 processes (the docs: process pool for CPU-bound sync tasks). No-op jobs run as sync tasks in the pool. Results kept in Redis. The process pool has no recycle setting."
+sources = [
+    "https://github.com/taskiq-python/taskiq/blob/0.13.0/docs/guide/cli.md#sync-function",
+    "https://github.com/taskiq-python/taskiq/blob/0.13.0/docs/guide/cli.md#other-parameters",
+    "https://github.com/taskiq-python/taskiq/blob/0.13.0/taskiq/cli/worker/run.py",
+    "https://github.com/taskiq-python/taskiq-redis/blob/1.2.4/README.md#usage",
+]
+env = { QBENCH_TASKIQ_ROUTING = "process_pool", QBENCH_TASKIQ_QUEUE = "default" }
+
+[[cell.worker]]
+argv = ["{bin}/taskiq", "worker", "qbench_taskiq.tasks:broker", "--workers", "1",
+        "--max-async-tasks", "{processes}", "--use-process-pool", "--max-process-pool-processes", "{processes}",
+        "--log-level", "WARNING"]
+
+[[cell]]
+name = "m"
+chart = "M"
+tools = ["coroutines", "process pool"]
+io_client = "async"
+results = "kept"
+recycle = "no_setting"
+note = "Two taskiq workers, one per queue. One broker per process reads the stream that its env names; the producer labels each job with its queue (taskiq-redis \"Dynamic queue names\"), so every task stays on one broker. The io and cpu groups start at the stream's first message (consumer_id \"0\"), because the producer sends every job before the workers start. Queue io: 1 worker process, --max-async-tasks 100, I/O jobs as coroutines with the async client (the A2 setup; restarts after 50,000 tasks). Queue cpu: 1 worker process, --max-async-tasks 8, --use-process-pool with 8 processes (the P2 setup). Results kept in Redis. The process pool has no recycle setting."
+sources = [
+    "https://github.com/taskiq-python/taskiq-redis/blob/1.2.4/README.md#dynamic-queue-names",
+    "https://github.com/taskiq-python/taskiq-redis/blob/1.2.4/taskiq_redis/redis_broker.py",
+    "https://github.com/taskiq-python/taskiq/blob/0.13.0/docs/guide/architecture-overview.md#kicker",
+    "https://github.com/taskiq-python/taskiq/blob/0.13.0/docs/guide/cli.md#sync-function",
+    "https://github.com/taskiq-python/taskiq/blob/0.13.0/docs/guide/cli.md#other-parameters",
+    "https://github.com/taskiq-python/taskiq/blob/0.13.0/taskiq/cli/worker/run.py",
+    "https://github.com/taskiq-python/taskiq-redis/blob/1.2.4/README.md#usage",
+]
+env = { QBENCH_TASKIQ_ROUTING = "by_kind", QBENCH_TASKIQ_QUEUE = "default" }
+
+[[cell.worker]]
+argv = ["{bin}/taskiq", "worker", "qbench_taskiq.tasks:broker", "--workers", "1",
+        "--max-async-tasks", "100", "--max-tasks-per-child", "50000", "--log-level", "WARNING"]
+env = { QBENCH_TASKIQ_QUEUE = "io" }
+
+[[cell.worker]]
+argv = ["{bin}/taskiq", "worker", "qbench_taskiq.tasks:broker", "--workers", "1",
+        "--max-async-tasks", "8", "--use-process-pool", "--max-process-pool-processes", "8",
+        "--log-level", "WARNING"]
+env = { QBENCH_TASKIQ_QUEUE = "cpu" }

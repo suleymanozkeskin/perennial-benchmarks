@@ -1,0 +1,6 @@
+[project]
+name = "durable-inngest-python"
+version = "0.1.0"
+requires-python = "==3.13.*"
+# fastapi and uvicorn: the app that the server of Inngest calls.
+dependencies = ["inngest==0.5.20", "fastapi==0.165.0", "uvicorn==0.55.0"]

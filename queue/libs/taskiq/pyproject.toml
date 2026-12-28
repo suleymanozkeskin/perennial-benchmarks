@@ -1,0 +1,16 @@
+[project]
+name = "qbench-taskiq"
+version = "0.1.0"
+description = "Benchmark adapter: Taskiq with Redis streams."
+requires-python = "==3.13.*"
+dependencies = ["bench-common", "taskiq==0.13.0", "taskiq-redis==1.2.4"]
+
+[tool.uv.sources]
+bench-common = { path = "../../bench_common", editable = true }
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/qbench_taskiq"]

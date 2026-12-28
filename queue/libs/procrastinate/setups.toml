@@ -1,0 +1,90 @@
+# Procrastinate 3.11.0. Each `procrastinate worker` command is one process with one event loop. Its
+# concurrency caps its jobs, sync jobs too. Async tasks run on the loop; sync tasks run in the loop's
+# default thread pool, 12 threads with PYTHON_CPU_COUNT=8, which has no setting.
+# The workers set the concurrency with PROCRASTINATE_WORKER_CONCURRENCY, the variable form of
+# `--concurrency`, and their share of the server's connections with QBENCH_PROCRASTINATE_PG_SHARE. The app
+# sizes a worker's pool to the docs' rule, concurrency + 1, capped by the share minus the worker's LISTEN
+# connection, which the docs keep outside the pool, and never below psycopg_pool's min_size 4
+# (qbench_procrastinate.app). The server allows 200 connections; a cell's workers may use 196.
+# The producer and the prepare step keep psycopg_pool's default pool.
+# Procrastinate keeps each job's status row, not its return value, and has no recycling setting.
+# psycopg runs its C build (psycopg[binary] 3.3.8).
+
+[library]
+name = "procrastinate"
+version = "3.11.0"
+broker = "postgres"
+produce_module = "qbench_procrastinate.produce"
+
+[[prepare]]
+argv = ["{bin}/procrastinate", "--app=qbench_procrastinate.app.app", "schema", "--apply"]
+
+[[cell]]
+name = "a1"
+chart = "A1"
+tools = ["coroutines"]
+io_client = "none"
+results = "not_offered"
+recycle = "no_setting"
+note = "One worker per job-running process. Each runs its async jobs on its event loop, as many as its concurrency. Pool: concurrency + 1, capped by the process's share of the 200-connection server limit; at 8 processes 23 + 1 LISTEN per process, 192 in all. Results are not kept: Procrastinate keeps the job status only."
+sources = [
+    "https://github.com/procrastinate-org/procrastinate/blob/3.11.0/docs/howto/production/concurrency.md",
+    "https://github.com/procrastinate-org/procrastinate/blob/3.11.0/docs/discussions.md#mind-the-size-of-your-postgresql-pool",
+    "https://github.com/procrastinate-org/procrastinate/blob/3.11.0/docs/howto/basics/command_line.md#define-your-app",
+    "https://github.com/procrastinate-org/procrastinate/blob/3.11.0/docs/howto/basics/command_line.md#logging",
+]
+env = {}
+
+[[cell.worker]]
+argv = ["{bin}/procrastinate", "--app=qbench_procrastinate.app.app", "--log-level=warning", "worker"]
+env = { PROCRASTINATE_WORKER_CONCURRENCY = "{per_process}", QBENCH_PROCRASTINATE_PG_SHARE = "{pg_share}" }
+replicas = "{processes}"
+
+[[cell]]
+name = "p1"
+chart = "P1"
+tools = ["worker processes"]
+io_client = "none"
+results = "not_offered"
+recycle = "no_setting"
+note = "One worker per job-running process, concurrency 1 (the default), so each process runs one job at a time. Pool 4, psycopg_pool's minimum (concurrency + 1 is 2), + 1 LISTEN; 40 in all at 8 processes, inside the 200-connection server limit. Results are not kept."
+sources = [
+    "https://github.com/procrastinate-org/procrastinate/blob/3.11.0/docs/howto/production/concurrency.md",
+    "https://github.com/procrastinate-org/procrastinate/blob/3.11.0/docs/discussions.md#mind-the-size-of-your-postgresql-pool",
+    "https://github.com/procrastinate-org/procrastinate/blob/3.11.0/docs/howto/basics/command_line.md#logging",
+]
+env = {}
+
+[[cell.worker]]
+argv = ["{bin}/procrastinate", "--app=qbench_procrastinate.app.app", "--log-level=warning", "worker"]
+env = { PROCRASTINATE_WORKER_CONCURRENCY = "{per_process}", QBENCH_PROCRASTINATE_PG_SHARE = "{pg_share}" }
+replicas = "{processes}"
+
+[[cell]]
+name = "m"
+chart = "M"
+tools = ["coroutines", "worker processes"]
+io_client = "async"
+results = "not_offered"
+recycle = "no_setting"
+note = "Two worker groups by queue. 1 worker takes the io queue with concurrency 100, pool 101 + 1 LISTEN; its async I/O jobs run on its event loop. 8 workers take the cpu queue with concurrency 1, pool 4 + 1 LISTEN each, one job each. 142 connections in all, inside the 200-connection server limit. Results are not kept."
+sources = [
+    "https://github.com/procrastinate-org/procrastinate/blob/3.11.0/docs/howto/production/concurrency.md",
+    "https://github.com/procrastinate-org/procrastinate/blob/3.11.0/docs/howto/basics/worker.md",
+    "https://github.com/procrastinate-org/procrastinate/blob/3.11.0/docs/howto/basics/defer.md",
+    "https://github.com/procrastinate-org/procrastinate/blob/3.11.0/docs/discussions.md#mind-the-size-of-your-postgresql-pool",
+    "https://github.com/procrastinate-org/procrastinate/blob/3.11.0/docs/discussions.md#asynchronous-operations--concurrency",
+    "https://github.com/procrastinate-org/procrastinate/blob/3.11.0/docs/howto/basics/command_line.md#define-your-app",
+    "https://github.com/procrastinate-org/procrastinate/blob/3.11.0/docs/howto/basics/command_line.md#logging",
+]
+env = {}
+
+[[cell.worker]]
+argv = ["{bin}/procrastinate", "--app=qbench_procrastinate.app.app", "--log-level=warning", "worker", "--queues=io"]
+env = { PROCRASTINATE_WORKER_CONCURRENCY = "100", QBENCH_PROCRASTINATE_PG_SHARE = "156" }
+replicas = 1
+
+[[cell.worker]]
+argv = ["{bin}/procrastinate", "--app=qbench_procrastinate.app.app", "--log-level=warning", "worker", "--queues=cpu"]
+env = { PROCRASTINATE_WORKER_CONCURRENCY = "1", QBENCH_PROCRASTINATE_PG_SHARE = "5" }
+replicas = 8

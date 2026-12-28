@@ -1,0 +1,60 @@
+# Perennial 0.9.0. One worker: it starts its child processes, so `replicas` stays 1 and the shape goes into the
+# variables of the cell (qbench_perennial.app).
+# Set here: a claim buffer of 3 x the child processes with a claim lease of 120 s, a child replaced after 500 tasks
+# per slot, and in A1 and P1 a physical core of its own for the parent process. Every other setting is the default.
+
+[library]
+name = "perennial"
+version = "0.9.0"
+broker = "postgres"
+produce_module = "qbench_perennial.produce"
+
+# 0.9.0 makes its schema when a worker starts, and refuses a send before that. The producer runs before the workers
+# here, so this step starts the worker of the cell once, waits until it serves, and stops it. No job runs in it.
+[[prepare]]
+argv = ["{python}", "-m", "qbench_perennial.prepare"]
+
+[[cell]]
+name = "a1"
+chart = "A1"
+tools = ["shared async"]
+io_client = "none"
+results = "kept"
+recycle = "per_slot"
+note = "One worker. Each job-running process is a shared async child process; its seats run the jobs as coroutines. A child is replaced after 500 tasks per seat. Results are kept in Postgres. Claim buffer 3 x the child processes, claim lease 120 s. The parent process has a physical core of its own (ParentCpu.OWN_CORE)."
+sources = ["https://github.com/suleymanozkeskin/perennial"]
+env = { QBENCH_PERENNIAL_ASYNC = "{processes}x{per_process}", QBENCH_PERENNIAL_RECYCLE_PER_SLOT = "{recycle_per_slot}", QBENCH_PERENNIAL_PARENT_CPU = "OWN_CORE" }
+
+[[cell.worker]]
+argv = ["{bin}/perennial", "worker", "qbench_perennial.app:app"]
+replicas = 1
+
+[[cell]]
+name = "p1"
+chart = "P1"
+tools = ["isolated"]
+io_client = "none"
+results = "kept"
+recycle = "per_slot"
+note = "One worker. Each job-running process is an isolated child process that runs one job at a time. A child is replaced after 500 tasks. Results are kept in Postgres. Claim buffer 3 x the child processes, claim lease 120 s. The parent process has a physical core of its own (ParentCpu.OWN_CORE)."
+sources = ["https://github.com/suleymanozkeskin/perennial"]
+env = { QBENCH_PERENNIAL_ISOLATED = "{processes}", QBENCH_PERENNIAL_RECYCLE_PER_SLOT = "{recycle_per_slot}", QBENCH_PERENNIAL_PARENT_CPU = "OWN_CORE" }
+
+[[cell.worker]]
+argv = ["{bin}/perennial", "worker", "qbench_perennial.app:app"]
+replicas = 1
+
+[[cell]]
+name = "m"
+chart = "M"
+tools = ["shared async", "isolated"]
+io_client = "async"
+results = "kept"
+recycle = "per_slot"
+note = "One worker with two modes. 1 shared async child process with 100 seats runs the I/O jobs as coroutines. 8 isolated child processes run the CPU jobs, one job each. A child is replaced after 500 tasks per slot. Results are kept in Postgres. Claim buffer 3 x the child processes, claim lease 120 s. The parent process shares every CPU with its child processes (ParentCpu.SHARED, the default): the CPU jobs need every CPU."
+sources = ["https://github.com/suleymanozkeskin/perennial"]
+env = { QBENCH_PERENNIAL_ISOLATED = "8", QBENCH_PERENNIAL_ASYNC = "1x100", QBENCH_PERENNIAL_RECYCLE_PER_SLOT = "{recycle_per_slot}", QBENCH_PERENNIAL_PARENT_CPU = "SHARED" }
+
+[[cell.worker]]
+argv = ["{bin}/perennial", "worker", "qbench_perennial.app:app"]
+replicas = 1

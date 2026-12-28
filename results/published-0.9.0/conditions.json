@@ -1,0 +1,48 @@
+{
+ "perennial": {
+  "version": "0.9.0 release candidate, two builds with the same engine code",
+  "commits": {
+   "2026-12-27": "f43a6eb52e42532fc0645e2f5e4fbff69ae8fb39",
+   "2026-12-28": "0c08938a42326669085d2fff323534129cec0390"
+  },
+  "names": "The builds of 27 December had the former name of the package. These files use the new one."
+ },
+ "windows_utc": {
+  "durable, 27 December": [
+   "2026-12-27T16:29:25Z",
+   "2026-12-27T16:44:11Z"
+  ],
+  "durable, 28 December": [
+   "2026-12-28T10:44:08Z",
+   "2026-12-28T11:22:02Z"
+  ],
+  "queue (Perennial), 27 December": "the times are in queue-perennial-runs.json",
+  "queue (Perennial), 28 December": [
+   "2026-12-28T11:22:17Z",
+   "2026-12-28T11:27:47Z"
+  ]
+ },
+ "hardware": {
+  "kind": "one dedicated cloud server",
+  "processor": "AMD EPYC-Milan, 8 cores with 2 threads each (16 logical processors)",
+  "memory_gb": 64,
+  "kernel": "Linux 7.0.0-48",
+  "docker": "29.1.3"
+ },
+ "processor_split": {
+  "database": "0-5",
+  "engine or library under test": "6-13",
+  "driver, producer and harness": "14-15"
+ },
+ "postgresql": {
+  "version": "18",
+  "fsync": "on",
+  "synchronous_commit": "on",
+  "max_connections": 200,
+  "shared_buffers": "128MB (default)"
+ },
+ "other_work_on_the_host": "28 December: no other job ran from the first run to the last one. 27 December: every run started on a quiet host.",
+ "other_libraries": "The rows of queue-other-libraries-runs.json are from an earlier session, with the versions that they name, on another server of the same type with the same processor split. That session used redis:7.4-alpine and postgres:18 by tag; this repository pins one digest of each.",
+ "rule": "A published number is the best valid run of the engine or library in these files.",
+ "drift": "The speed of the server changes by itself, by up to 15 % between rounds."
+}

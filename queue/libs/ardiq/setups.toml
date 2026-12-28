@@ -1,0 +1,83 @@
+# ArdiQ 1.2.1 with Redis streams. A Rust core runs the worker loop and every Redis call; Python runs the
+# task bodies. `ardiq run --workers N` starts N worker processes and supervises them (N = 1: one process,
+# no supervisor). One worker process runs `async def` tasks on its event loop and `def` tasks on the
+# loop's default thread pool (asyncio.to_thread: 12 threads with 8 CPUs, no ArdiQ setting).
+# Cell settings: QBENCH_ARDIQ_ROUTING = the queue and the task of each job kind (qbench_ardiq.routing);
+# QBENCH_ARDIQ_QUEUE = the worker app's queue_name ("default" is ArdiQ's own); QBENCH_ARDIQ_CONCURRENCY =
+# concurrency (qbench_ardiq.tasks; ArdiQ has no CLI flag for it). Chart M runs two worker groups, one per
+# queue (io, cpu), each with its own settings in the worker's env.
+# Defaults otherwise: prefetch = concurrency x 2; results kept 5 min (result_ttl_ms). No recycle setting.
+# Log level: `ardiq run` logs at INFO, or DEBUG with --verbose; it has no WARNING option. At INFO it logs
+# worker start and stop only; task lines are DEBUG.
+
+[library]
+name = "ardiq"
+version = "1.2.1"
+broker = "redis"
+produce_module = "qbench_ardiq.produce"
+
+[[cell]]
+name = "a1"
+chart = "A1"
+tools = ["coroutines"]
+io_client = "none"
+results = "kept"
+recycle = "no_setting"
+note = "ardiq run --workers, one worker process per chart process; concurrency is the jobs in flight per process. No-op jobs run as async def tasks. Results kept 5 min (default). No recycle setting. Logs at INFO, the CLI default: no WARNING option, and no task lines at INFO."
+sources = [
+    "https://ardiq.bytay.dev/reference/cli/#--workers",
+    "https://ardiq.bytay.dev/guides/worker/#concurrency--scaling",
+    "https://ardiq.bytay.dev/reference/configuration/#concurrency-and-prefetch",
+    "https://ardiq.bytay.dev/guides/worker/#logging",
+]
+env = { QBENCH_ARDIQ_ROUTING = "coroutines", QBENCH_ARDIQ_QUEUE = "default", QBENCH_ARDIQ_CONCURRENCY = "{per_process}" }
+
+[[cell.worker]]
+argv = ["{bin}/ardiq", "run", "qbench_ardiq.tasks:app", "--workers", "{processes}"]
+
+[[cell]]
+name = "p1"
+chart = "P1"
+tools = ["worker processes"]
+io_client = "none"
+results = "kept"
+recycle = "no_setting"
+note = "ardiq run --workers 8, concurrency 1 each (the docs: scale CPU-bound work by running more worker processes). Each no-op job runs as a def task on a thread of its worker. Not executor=\"process\", which starts a new interpreter per job so that a job can be stopped. Results kept 5 min. No recycle setting. Logs at INFO (no task lines)."
+sources = [
+    "https://ardiq.bytay.dev/guides/worker/#concurrency--scaling",
+    "https://ardiq.bytay.dev/reference/cli/#--workers",
+    "https://ardiq.bytay.dev/reference/configuration/#concurrency-and-prefetch",
+    "https://ardiq.bytay.dev/guides/tasks/#running-a-task-in-its-own-process",
+    "https://ardiq.bytay.dev/guides/worker/#logging",
+]
+env = { QBENCH_ARDIQ_ROUTING = "thread_pool", QBENCH_ARDIQ_QUEUE = "default", QBENCH_ARDIQ_CONCURRENCY = "{per_process}" }
+
+[[cell.worker]]
+argv = ["{bin}/ardiq", "run", "qbench_ardiq.tasks:app", "--workers", "{processes}"]
+
+[[cell]]
+name = "m"
+chart = "M"
+tools = ["coroutines", "worker processes"]
+io_client = "async"
+results = "kept"
+recycle = "no_setting"
+note = "Two ArdiQ worker groups, one per queue: two apps with distinct queue_name values (the docs: each app/worker pair works on one queue; distinct names isolate workloads). Queue io: --workers 1, concurrency 100, I/O jobs as async def tasks with the async client (the A2 setup). Queue cpu: --workers 8, concurrency 1 each, CPU jobs as def tasks (the P2 setup). Results kept 5 min. No recycle setting. Logs at INFO (no task lines)."
+sources = [
+    "https://ardiq.bytay.dev/reference/configuration/#queue_name",
+    "https://ardiq.bytay.dev/guides/enqueuing/#enqueuing-by-name",
+    "https://ardiq.bytay.dev/guides/worker/#concurrency--scaling",
+    "https://ardiq.bytay.dev/reference/cli/#--workers",
+    "https://ardiq.bytay.dev/reference/configuration/#concurrency-and-prefetch",
+    "https://ardiq.bytay.dev/guides/tasks/#sync-vs-async-tasks",
+    "https://ardiq.bytay.dev/guides/worker/#logging",
+]
+env = { QBENCH_ARDIQ_ROUTING = "by_kind" }
+
+[[cell.worker]]
+argv = ["{bin}/ardiq", "run", "qbench_ardiq.tasks:app", "--workers", "1"]
+env = { QBENCH_ARDIQ_QUEUE = "io", QBENCH_ARDIQ_CONCURRENCY = "100" }
+
+[[cell.worker]]
+argv = ["{bin}/ardiq", "run", "qbench_ardiq.tasks:app", "--workers", "8"]
+env = { QBENCH_ARDIQ_QUEUE = "cpu", QBENCH_ARDIQ_CONCURRENCY = "1" }

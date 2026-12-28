@@ -1,0 +1,79 @@
+# AsyncTasQ 1.7.0 with Redis. Every cell runs qbench_asynctasq.worker, the docs' "Programmatic Workers"
+# pattern: `asynctasq worker` ignores its process pool flags in 1.7.0 and sets logging to INFO with no
+# option. The worker logs at WARNING.
+# One worker runs AsyncTask on its event loop (uvloop), SyncTask on the loop's default ThreadPoolExecutor
+# (12 threads with 8 CPUs, no AsyncTasQ setting), and SyncProcessTask in its process pool (spawn).
+# Cell settings: QBENCH_ASYNCTASQ_ROUTING = the queue and the task class of each job kind
+# (qbench_asynctasq.routing); QBENCH_ASYNCTASQ_QUEUE = the queue a worker serves ("default" is AsyncTasQ's
+# own); QBENCH_ASYNCTASQ_CONCURRENCY = concurrency; with SyncProcessTask, QBENCH_ASYNCTASQ_PROCESS_POOL_SIZE
+# and QBENCH_ASYNCTASQ_PROCESS_POOL_MAX_TASKS_PER_CHILD (500; the code default is 100). Chart M runs two
+# workers, one per queue (io, cpu), each with its own settings in the worker's env.
+# AsyncTasQ keeps no task results.
+
+[library]
+name = "asynctasq"
+version = "1.7.0"
+broker = "redis"
+produce_module = "qbench_asynctasq.produce"
+
+[[cell]]
+name = "a1"
+chart = "A1"
+tools = ["coroutines"]
+io_client = "none"
+results = "not_offered"
+recycle = "no_setting"
+note = "One AsyncTasQ worker per process; concurrency is the jobs in flight per process. No-op jobs run as AsyncTask coroutines. AsyncTasQ keeps no results. No recycle setting for AsyncTask."
+sources = [
+    "https://github.com/adamrefaey/asynctasq/blob/v1.7.0/docs/running-workers.md#programmatic-workers",
+    "https://github.com/adamrefaey/asynctasq/blob/v1.7.0/docs/task-definitions.md#task-types-and-execution-modes",
+    "https://github.com/adamrefaey/asynctasq/blob/v1.7.0/docs/best-practices.md#production-deployment",
+]
+env = { QBENCH_ASYNCTASQ_ROUTING = "coroutines", QBENCH_ASYNCTASQ_QUEUE = "default",QBENCH_ASYNCTASQ_CONCURRENCY = "{per_process}" }
+
+[[cell.worker]]
+argv = ["{python}", "-m", "qbench_asynctasq.worker"]
+replicas = "{processes}"
+
+[[cell]]
+name = "p1"
+chart = "P1"
+tools = ["process pool"]
+io_client = "none"
+results = "not_offered"
+recycle = "per_slot"
+note = "One AsyncTasQ worker, concurrency 8, process pool of 8. No-op jobs run as SyncProcessTask in the pool. A pool process is replaced after 500 tasks (max_tasks_per_child; the code default is 100). AsyncTasQ keeps no results."
+sources = [
+    "https://github.com/adamrefaey/asynctasq/blob/v1.7.0/docs/running-workers.md#programmatic-workers",
+    "https://github.com/adamrefaey/asynctasq/blob/v1.7.0/docs/task-definitions.md#task-types-and-execution-modes",
+    "https://github.com/adamrefaey/asynctasq/blob/v1.7.0/docs/configuration.md#process-pool-configuration",
+]
+env = { QBENCH_ASYNCTASQ_ROUTING = "process_pool", QBENCH_ASYNCTASQ_QUEUE = "default",QBENCH_ASYNCTASQ_CONCURRENCY = "{processes}", QBENCH_ASYNCTASQ_PROCESS_POOL_SIZE = "{processes}", QBENCH_ASYNCTASQ_PROCESS_POOL_MAX_TASKS_PER_CHILD = "{recycle_per_slot}" }
+
+[[cell.worker]]
+argv = ["{python}", "-m", "qbench_asynctasq.worker"]
+
+[[cell]]
+name = "m"
+chart = "M"
+tools = ["coroutines", "process pool"]
+io_client = "async"
+results = "not_offered"
+recycle = "per_slot"
+note = "Two AsyncTasQ workers, one per queue (the docs: multiple workers for different queues; .on_queue at dispatch). Queue io: concurrency 100, I/O jobs as AsyncTask coroutines with the async client (the A2 setup). Queue cpu: concurrency 8, CPU jobs as SyncProcessTask in a pool of 8 processes, each replaced after 500 tasks (the P2 setup). AsyncTasQ keeps no results."
+sources = [
+    "https://github.com/adamrefaey/asynctasq/blob/v1.7.0/docs/running-workers.md#multiple-workers-for-different-queues",
+    "https://github.com/adamrefaey/asynctasq/blob/v1.7.0/docs/running-workers.md#programmatic-workers",
+    "https://github.com/adamrefaey/asynctasq/blob/v1.7.0/docs/task-definitions.md#method-chaining",
+    "https://github.com/adamrefaey/asynctasq/blob/v1.7.0/docs/task-definitions.md#task-types-and-execution-modes",
+    "https://github.com/adamrefaey/asynctasq/blob/v1.7.0/docs/configuration.md#process-pool-configuration",
+]
+env = { QBENCH_ASYNCTASQ_ROUTING = "by_kind" }
+
+[[cell.worker]]
+argv = ["{python}", "-m", "qbench_asynctasq.worker"]
+env = { QBENCH_ASYNCTASQ_QUEUE = "io", QBENCH_ASYNCTASQ_CONCURRENCY = "100" }
+
+[[cell.worker]]
+argv = ["{python}", "-m", "qbench_asynctasq.worker"]
+env = { QBENCH_ASYNCTASQ_QUEUE = "cpu", QBENCH_ASYNCTASQ_CONCURRENCY = "8", QBENCH_ASYNCTASQ_PROCESS_POOL_SIZE = "8", QBENCH_ASYNCTASQ_PROCESS_POOL_MAX_TASKS_PER_CHILD = "{recycle_per_slot}" }

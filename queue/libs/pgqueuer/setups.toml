@@ -1,0 +1,101 @@
+# PgQueuer 2.0.0. Each `pgq run` command is one process: an asyncio worker (uvloop). It claims jobs in
+# batches with FOR UPDATE SKIP LOCKED and wakes on LISTEN/NOTIFY.
+# Each worker uses an asyncpg pool, the docs' advice for high throughput: max_size = 2 x its
+# --max-concurrent-tasks, capped by its share of the server's connections (QBENCH_PGQUEUER_PG_SHARE), and
+# min_size = min(5, max_size). `pgq run` has no environment form of that flag, so the factory reads it
+# from the worker's own command line, and the cap and the pool use one value (qbench_pgqueuer.pool). The
+# pool driver keeps one connection of the pool for LISTEN, so the pool is all of the worker's
+# connections. The server allows 200 connections; a cell's workers may use 196.
+# Entrypoints are async; the sync kinds run through asyncio.to_thread, in the loop's default pool
+# (12 threads with PYTHON_CPU_COUNT=8, no setting). Each factory registers the entrypoint of one kind
+# (qbench_pgqueuer.app). PgQueuer requires --max-concurrent-tasks >= 2 x --batch-size (default 10).
+# Every worker runs with --shutdown-on-listener-failure, and the prepare step runs `pgq autovac`: both
+# are on the docs' deployment checklist. PgQueuer keeps the final status of a job, not a return value,
+# and has no recycling setting.
+
+[library]
+name = "pgqueuer"
+version = "2.0.0"
+broker = "postgres"
+produce_module = "qbench_pgqueuer.produce"
+
+[[prepare]]
+argv = ["{bin}/pgq", "--pg-dsn", "{broker_url}", "install"]
+
+[[prepare]]
+argv = ["{bin}/pgq", "--pg-dsn", "{broker_url}", "autovac"]
+
+[[cell]]
+name = "a1"
+chart = "A1"
+tools = ["coroutines"]
+io_client = "none"
+results = "not_offered"
+recycle = "no_setting"
+note = "One pgq run process per job-running process. Each runs its jobs as tasks on its event loop, capped by --max-concurrent-tasks; batch size 10, the default. Pool: 2 x the cap, capped by the process's share of the 200-connection server limit; at 8 processes 24 per process, LISTEN included, 192 in all. Results are not kept: PgQueuer keeps the final status only."
+sources = [
+    "https://github.com/janbjorge/pgqueuer/blob/76dee1eb10350837b00d339896e7dfdb0b7d29cb/docs/guides/deployment.md#horizontal-scaling",
+    "https://github.com/janbjorge/pgqueuer/blob/76dee1eb10350837b00d339896e7dfdb0b7d29cb/docs/reference/cli.md#run",
+    "https://github.com/janbjorge/pgqueuer/blob/76dee1eb10350837b00d339896e7dfdb0b7d29cb/docs/guides/performance-tuning.md#connection-pooling",
+    "https://github.com/janbjorge/pgqueuer/blob/76dee1eb10350837b00d339896e7dfdb0b7d29cb/docs/guides/deployment.md#deployment-checklist",
+    "https://github.com/janbjorge/pgqueuer/blob/76dee1eb10350837b00d339896e7dfdb0b7d29cb/docs/guides/performance-tuning.md#autovacuum-tuning",
+]
+env = {}
+
+[[cell.worker]]
+argv = ["{bin}/pgq", "run", "qbench_pgqueuer.app:create_noop", "--max-concurrent-tasks", "{per_process}", "--shutdown-on-listener-failure", "--log-level", "WARNING"]
+env = { QBENCH_PGQUEUER_PG_SHARE = "{pg_share}" }
+replicas = "{processes}"
+
+[[cell]]
+name = "p1"
+chart = "P1"
+tools = ["worker processes"]
+io_client = "none"
+results = "not_offered"
+recycle = "no_setting"
+note = "One pgq run process per job-running process, --max-concurrent-tasks 2 and --batch-size 1. 2 is the lowest cap, twice the batch, so each process holds up to 2 jobs. Pool 4, 2 x the cap; 32 in all at 8 processes, inside the 200-connection server limit. Results are not kept."
+sources = [
+    "https://github.com/janbjorge/pgqueuer/blob/76dee1eb10350837b00d339896e7dfdb0b7d29cb/docs/guides/deployment.md#one-process-per-cpu-core",
+    "https://github.com/janbjorge/pgqueuer/blob/76dee1eb10350837b00d339896e7dfdb0b7d29cb/docs/reference/cli.md#run",
+    "https://github.com/janbjorge/pgqueuer/blob/76dee1eb10350837b00d339896e7dfdb0b7d29cb/docs/guides/performance-tuning.md#connection-pooling",
+    "https://github.com/janbjorge/pgqueuer/blob/76dee1eb10350837b00d339896e7dfdb0b7d29cb/docs/guides/performance-tuning.md#batch-size",
+    "https://github.com/janbjorge/pgqueuer/blob/76dee1eb10350837b00d339896e7dfdb0b7d29cb/docs/guides/deployment.md#deployment-checklist",
+    "https://github.com/janbjorge/pgqueuer/blob/76dee1eb10350837b00d339896e7dfdb0b7d29cb/docs/guides/performance-tuning.md#autovacuum-tuning",
+]
+env = {}
+
+[[cell.worker]]
+argv = ["{bin}/pgq", "run", "qbench_pgqueuer.app:create_noop", "--max-concurrent-tasks", "2", "--batch-size", "1", "--shutdown-on-listener-failure", "--log-level", "WARNING"]
+env = { QBENCH_PGQUEUER_PG_SHARE = "{pg_share}" }
+replicas = "{processes}"
+
+[[cell]]
+name = "m"
+chart = "M"
+tools = ["coroutines", "worker processes"]
+io_client = "async"
+results = "not_offered"
+recycle = "no_setting"
+note = "Two process groups with two factories. 1 process runs the I/O entrypoint with --max-concurrent-tasks 100, its jobs on its event loop; its pool is 164, the rest of the 196 connections (2 x the cap would be 200). 8 processes run the CPU entrypoint with --max-concurrent-tasks 2, --batch-size 1 (the lowest cap) and a pool of 4. 196 in all, the cell's part of the 200-connection server limit. Results are not kept."
+sources = [
+    "https://github.com/janbjorge/pgqueuer/blob/76dee1eb10350837b00d339896e7dfdb0b7d29cb/docs/guides/deployment.md#one-process-per-cpu-core",
+    "https://github.com/janbjorge/pgqueuer/blob/76dee1eb10350837b00d339896e7dfdb0b7d29cb/docs/guides/deployment.md#horizontal-scaling",
+    "https://github.com/janbjorge/pgqueuer/blob/76dee1eb10350837b00d339896e7dfdb0b7d29cb/docs/getting-started/core-concepts.md#entrypoints",
+    "https://github.com/janbjorge/pgqueuer/blob/76dee1eb10350837b00d339896e7dfdb0b7d29cb/docs/reference/cli.md#run",
+    "https://github.com/janbjorge/pgqueuer/blob/76dee1eb10350837b00d339896e7dfdb0b7d29cb/docs/guides/performance-tuning.md#connection-pooling",
+    "https://github.com/janbjorge/pgqueuer/blob/76dee1eb10350837b00d339896e7dfdb0b7d29cb/docs/guides/performance-tuning.md#batch-size",
+    "https://github.com/janbjorge/pgqueuer/blob/76dee1eb10350837b00d339896e7dfdb0b7d29cb/docs/guides/deployment.md#deployment-checklist",
+    "https://github.com/janbjorge/pgqueuer/blob/76dee1eb10350837b00d339896e7dfdb0b7d29cb/docs/guides/performance-tuning.md#autovacuum-tuning",
+]
+env = {}
+
+[[cell.worker]]
+argv = ["{bin}/pgq", "run", "qbench_pgqueuer.app:create_io_async", "--max-concurrent-tasks", "100", "--shutdown-on-listener-failure", "--log-level", "WARNING"]
+env = { QBENCH_PGQUEUER_PG_SHARE = "164" }
+replicas = 1
+
+[[cell.worker]]
+argv = ["{bin}/pgq", "run", "qbench_pgqueuer.app:create_cpu_py", "--max-concurrent-tasks", "2", "--batch-size", "1", "--shutdown-on-listener-failure", "--log-level", "WARNING"]
+env = { QBENCH_PGQUEUER_PG_SHARE = "4" }
+replicas = 8

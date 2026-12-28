@@ -1,0 +1,78 @@
+# Dramatiq 2 with Redis: worker processes x worker threads (greenlets under dramatiq-gevent). The Results
+# middleware with a Redis backend, and `store_results=True` on every actor, keep every actor's return value
+# (qbench_dramatiq.tasks). Dramatiq has no setting that renews a process after N tasks. It also has no
+# log-level flag (INFO by default, DEBUG with -v): --skip-logging stops Dramatiq from calling
+# logging.basicConfig, so Python's default level, WARNING, applies. QBENCH_DRAMATIQ_ROUTING: `one_queue`
+# puts every actor on Dramatiq's default queue; `by_kind` puts the I/O actor on queue `io` and every other
+# actor on queue `cpu`.
+
+[library]
+name = "dramatiq"
+version = "2.2.1"
+broker = "redis"
+produce_module = "qbench_dramatiq.produce"
+
+[[cell]]
+name = "a1"
+chart = "A1"
+tools = ["gevent"]
+io_client = "none"
+results = "kept"
+recycle = "no_setting"
+note = "Worker processes run under gevent (dramatiq-gevent), with greenlets as worker threads. Results kept in Redis (Results middleware). Dramatiq has no recycling setting. --skip-logging leaves Python's default log level, WARNING."
+sources = [
+  "https://github.com/Bogdanp/dramatiq/blob/v2.2.1/docs/source/advanced.rst#using-gevent",
+  "https://github.com/Bogdanp/dramatiq/blob/v2.2.1/docs/source/guide.rst#workers",
+  "https://github.com/Bogdanp/dramatiq/blob/v2.2.1/docs/source/cookbook.rst#storing-message-results",
+  "https://github.com/Bogdanp/dramatiq/blob/v2.2.1/dramatiq/cli.py#L223",
+]
+env = { QBENCH_DRAMATIQ_ROUTING = "one_queue" }
+
+[[cell.worker]]
+argv = [
+  "{bin}/dramatiq-gevent", "qbench_dramatiq.tasks", "-p", "{processes}", "-t", "{per_process}",
+  "--skip-logging",
+]
+
+[[cell]]
+name = "p1"
+chart = "P1"
+tools = ["processes"]
+io_client = "none"
+results = "kept"
+recycle = "no_setting"
+note = "Worker processes with one thread each, so each process runs one job at a time. Results kept in Redis (Results middleware). Dramatiq has no recycling setting. --skip-logging leaves Python's default log level, WARNING."
+sources = [
+  "https://github.com/Bogdanp/dramatiq/blob/v2.2.1/docs/source/guide.rst#workers",
+  "https://github.com/Bogdanp/dramatiq/blob/v2.2.1/docs/source/cookbook.rst#storing-message-results",
+  "https://github.com/Bogdanp/dramatiq/blob/v2.2.1/dramatiq/cli.py#L223",
+]
+env = { QBENCH_DRAMATIQ_ROUTING = "one_queue" }
+
+[[cell.worker]]
+argv = [
+  "{bin}/dramatiq", "qbench_dramatiq.tasks", "-p", "{processes}", "-t", "{per_process}", "--skip-logging",
+]
+
+[[cell]]
+name = "m"
+chart = "M"
+tools = ["gevent", "processes"]
+io_client = "sync"
+results = "kept"
+recycle = "no_setting"
+note = "Two worker groups, one per queue (-Q): dramatiq-gevent with 1 process x 100 greenlets for the I/O jobs, and 8 processes x 1 thread for the CPU jobs. Results kept in Redis (Results middleware). Dramatiq has no recycling setting. --skip-logging leaves Python's default log level, WARNING."
+sources = [
+  "https://github.com/Bogdanp/dramatiq/blob/v2.2.1/docs/source/cookbook.rst#binding-worker-groups-to-queues",
+  "https://github.com/Bogdanp/dramatiq/blob/v2.2.1/docs/source/advanced.rst#using-gevent",
+  "https://github.com/Bogdanp/dramatiq/blob/v2.2.1/docs/source/guide.rst#workers",
+  "https://github.com/Bogdanp/dramatiq/blob/v2.2.1/docs/source/cookbook.rst#storing-message-results",
+  "https://github.com/Bogdanp/dramatiq/blob/v2.2.1/dramatiq/cli.py#L223",
+]
+env = { QBENCH_DRAMATIQ_ROUTING = "by_kind" }
+
+[[cell.worker]]
+argv = ["{bin}/dramatiq-gevent", "qbench_dramatiq.tasks", "-p", "1", "-t", "100", "-Q", "io", "--skip-logging"]
+
+[[cell.worker]]
+argv = ["{bin}/dramatiq", "qbench_dramatiq.tasks", "-p", "8", "-t", "1", "-Q", "cpu", "--skip-logging"]

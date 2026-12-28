@@ -1,0 +1,110 @@
+# Celery 5.7 with Redis as the broker and the result backend: every task's return value (the job id) is
+# kept. QBENCH_CELERY_ROUTING: `one_queue` keeps every task on Celery's default queue; `by_kind` sends the
+# I/O task to queue `io` and every other task to queue `cpu` through `task_routes` (qbench_celery.app).
+# `--loglevel WARNING` is Celery's default; the commands write it out.
+
+[library]
+name = "celery"
+version = "5.7.0"
+broker = "redis"
+produce_module = "qbench_celery.produce"
+
+[[cell]]
+name = "a1"
+chart = "A1"
+tools = ["gevent"]
+io_client = "none"
+results = "kept"
+recycle = "no_setting"
+note = "One gevent worker per process, each with its own node name (-n). Results kept in Redis. The gevent pool has no recycling setting. Tasks are acknowledged after they run, and re-queued if their worker process dies. Each worker has 10 broker connections plus one per slot (broker_pool_limit and the Redis channel's max_connections, both 10 by default); Celery's docs advise a higher limit for many threads or greenlets."
+sources = [
+  "https://docs.celeryq.dev/en/v5.7.0/userguide/concurrency/index.html#overview-of-concurrency-options",
+  "https://docs.celeryq.dev/en/v5.7.0/userguide/concurrency/gevent.html#enabling-gevent",
+  "https://docs.celeryq.dev/en/v5.7.0/userguide/workers.html#starting-the-worker",
+  "https://docs.celeryq.dev/en/v5.7.0/userguide/workers.html#concurrency",
+  "https://docs.celeryq.dev/en/v5.7.0/userguide/configuration.html#conf-redis-result-backend",
+    "https://docs.celeryq.dev/en/v5.7.0/userguide/configuration.html#task-acks-late",
+    "https://docs.celeryq.dev/en/v5.7.0/userguide/configuration.html#task-reject-on-worker-lost",
+    "https://docs.celeryq.dev/en/v5.7.0/faq.html#faq-acks-late-vs-retry",
+    "https://docs.celeryq.dev/en/v5.7.0/userguide/configuration.html#broker-pool-limit",
+    "https://docs.celeryq.dev/en/v5.7.0/userguide/configuration.html#broker-transport-options",
+    "https://github.com/celery/kombu/blob/703e96f22fb7a9c8da9a560b8b01f8766e654265/kombu/transport/redis.py#L63",
+    "https://github.com/celery/kombu/blob/703e96f22fb7a9c8da9a560b8b01f8766e654265/kombu/transport/redis.py#L1077",
+]
+env = { QBENCH_CELERY_ROUTING = "one_queue" }
+
+[[cell.worker]]
+argv = [
+  "{bin}/celery", "-A", "qbench_celery.app", "worker", "-P", "gevent", "-c", "{per_process}",
+  "-n", "gevent{index}@%h", "--loglevel", "WARNING",
+]
+replicas = "{processes}"
+
+[[cell]]
+name = "p1"
+chart = "P1"
+tools = ["prefork"]
+io_client = "none"
+results = "kept"
+recycle = "per_slot"
+note = "One prefork worker with one child per process. Prefetch multiplier 64, the docs' value for many short tasks. Each child is replaced after 500 tasks. Results kept in Redis. Tasks are acknowledged after they run, and re-queued if their worker process dies. Each worker has 10 broker connections plus one per slot (broker_pool_limit and the Redis channel's max_connections, both 10 by default); Celery's docs advise a higher limit for many threads or greenlets."
+sources = [
+  "https://docs.celeryq.dev/en/v5.7.0/userguide/concurrency/index.html#overview-of-concurrency-options",
+  "https://docs.celeryq.dev/en/v5.7.0/userguide/workers.html#concurrency",
+  "https://docs.celeryq.dev/en/v5.7.0/userguide/optimizing.html#prefetch-limits",
+  "https://docs.celeryq.dev/en/v5.7.0/userguide/workers.html#max-tasks-per-child-setting",
+  "https://docs.celeryq.dev/en/v5.7.0/userguide/configuration.html#conf-redis-result-backend",
+    "https://docs.celeryq.dev/en/v5.7.0/userguide/configuration.html#task-acks-late",
+    "https://docs.celeryq.dev/en/v5.7.0/userguide/configuration.html#task-reject-on-worker-lost",
+    "https://docs.celeryq.dev/en/v5.7.0/faq.html#faq-acks-late-vs-retry",
+    "https://docs.celeryq.dev/en/v5.7.0/userguide/configuration.html#broker-pool-limit",
+    "https://docs.celeryq.dev/en/v5.7.0/userguide/configuration.html#broker-transport-options",
+    "https://github.com/celery/kombu/blob/703e96f22fb7a9c8da9a560b8b01f8766e654265/kombu/transport/redis.py#L63",
+    "https://github.com/celery/kombu/blob/703e96f22fb7a9c8da9a560b8b01f8766e654265/kombu/transport/redis.py#L1077",
+]
+env = { QBENCH_CELERY_ROUTING = "one_queue" }
+
+[[cell.worker]]
+argv = [
+  "{bin}/celery", "-A", "qbench_celery.app", "worker", "-P", "prefork", "-c", "{processes}",
+  "--prefetch-multiplier", "64", "--max-tasks-per-child", "{recycle_per_slot}", "--loglevel", "WARNING",
+]
+
+[[cell]]
+name = "m"
+chart = "M"
+tools = ["gevent", "prefork"]
+io_client = "sync"
+results = "kept"
+recycle = "per_slot"
+note = "Two workers, one per queue, as the docs advise for short and long tasks: gevent with 100 greenlets for the I/O jobs, prefork with 8 children for the CPU jobs. task_routes sends each kind to its queue. Prefork children are replaced after 500 tasks; gevent has no setting. Results kept in Redis. Tasks are acknowledged after they run, and re-queued if their worker process dies. Each worker has 10 broker connections plus one per slot (broker_pool_limit and the Redis channel's max_connections, both 10 by default); Celery's docs advise a higher limit for many threads or greenlets. With the default 10, the acknowledgements of the I/O greenlets fail and Celery runs those tasks again."
+sources = [
+  "https://docs.celeryq.dev/en/v5.7.0/userguide/optimizing.html#prefetch-limits",
+  "https://docs.celeryq.dev/en/v5.7.0/userguide/routing.html#automatic-routing",
+  "https://docs.celeryq.dev/en/v5.7.0/userguide/workers.html#queues",
+  "https://docs.celeryq.dev/en/v5.7.0/userguide/workers.html#starting-the-worker",
+  "https://docs.celeryq.dev/en/v5.7.0/userguide/concurrency/index.html#overview-of-concurrency-options",
+  "https://docs.celeryq.dev/en/v5.7.0/userguide/concurrency/gevent.html#enabling-gevent",
+  "https://docs.celeryq.dev/en/v5.7.0/userguide/workers.html#max-tasks-per-child-setting",
+  "https://docs.celeryq.dev/en/v5.7.0/userguide/configuration.html#conf-redis-result-backend",
+    "https://docs.celeryq.dev/en/v5.7.0/userguide/configuration.html#task-acks-late",
+    "https://docs.celeryq.dev/en/v5.7.0/userguide/configuration.html#task-reject-on-worker-lost",
+    "https://docs.celeryq.dev/en/v5.7.0/faq.html#faq-acks-late-vs-retry",
+    "https://docs.celeryq.dev/en/v5.7.0/userguide/configuration.html#broker-pool-limit",
+    "https://docs.celeryq.dev/en/v5.7.0/userguide/configuration.html#broker-transport-options",
+    "https://github.com/celery/kombu/blob/703e96f22fb7a9c8da9a560b8b01f8766e654265/kombu/transport/redis.py#L63",
+    "https://github.com/celery/kombu/blob/703e96f22fb7a9c8da9a560b8b01f8766e654265/kombu/transport/redis.py#L1077",
+]
+env = { QBENCH_CELERY_ROUTING = "by_kind" }
+
+[[cell.worker]]
+argv = [
+  "{bin}/celery", "-A", "qbench_celery.app", "worker", "-P", "gevent", "-c", "100", "-Q", "io",
+  "-n", "io@%h", "--loglevel", "WARNING",
+]
+
+[[cell.worker]]
+argv = [
+  "{bin}/celery", "-A", "qbench_celery.app", "worker", "-P", "prefork", "-c", "8", "-Q", "cpu",
+  "-n", "cpu@%h", "--max-tasks-per-child", "{recycle_per_slot}", "--loglevel", "WARNING",
+]

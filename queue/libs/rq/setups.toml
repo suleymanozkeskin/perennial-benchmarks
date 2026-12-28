@@ -1,0 +1,57 @@
+# RQ 3: each job runs in a work horse process that its worker forks for that job, so every job is a
+# restart by design. qbench_rq.preload_pool imports the job module, then starts the same pool as
+# `rq worker-pool` (the preload pattern of RQ's docs). Results are kept: RQ's default, 500 s.
+# QBENCH_RQ_ROUTING: `one_queue` sends every job to RQ's default queue; `by_kind` sends I/O jobs to queue
+# `io` and every other job to queue `cpu` (qbench_rq.produce).
+
+[library]
+name = "rq"
+version = "3.0.0"
+broker = "redis"
+produce_module = "qbench_rq.produce"
+
+[[cell]]
+name = "p1"
+chart = "P1"
+tools = ["fork per job"]
+io_client = "none"
+results = "kept"
+recycle = "every_job"
+note = "One worker pool with one worker per process. Each worker forks a new process for every job. A launcher imports the job module before the pool starts, the docs' preload pattern. Default Worker class. Results kept for 500 s (RQ's default)."
+sources = [
+  "https://github.com/rq/rq/blob/v3.0/docs/docs/workers.md#worker-pool",
+  "https://github.com/rq/rq/blob/v3.0/docs/docs/workers.md#performance-notes",
+]
+env = { QBENCH_RQ_ROUTING = "one_queue" }
+
+[[cell.worker]]
+argv = [
+  "{python}", "-m", "qbench_rq.preload_pool", "-n", "{processes}", "--logging-level", "WARNING",
+  "--url", "{broker_url}",
+]
+
+[[cell]]
+name = "m"
+chart = "M"
+tools = ["fork per job"]
+io_client = "sync"
+results = "kept"
+recycle = "every_job"
+note = "Two worker pools, one per queue: 100 workers for the I/O jobs and 8 for the CPU jobs, both preloaded. Each worker forks a new process for every job. Results kept for 500 s (RQ's default)."
+sources = [
+  "https://github.com/rq/rq/blob/v3.0/docs/docs/workers.md#worker-pool",
+  "https://github.com/rq/rq/blob/v3.0/docs/docs/workers.md#performance-notes",
+]
+env = { QBENCH_RQ_ROUTING = "by_kind" }
+
+[[cell.worker]]
+argv = [
+  "{python}", "-m", "qbench_rq.preload_pool", "io", "-n", "100", "--logging-level", "WARNING",
+  "--url", "{broker_url}",
+]
+
+[[cell.worker]]
+argv = [
+  "{python}", "-m", "qbench_rq.preload_pool", "cpu", "-n", "8", "--logging-level", "WARNING",
+  "--url", "{broker_url}",
+]

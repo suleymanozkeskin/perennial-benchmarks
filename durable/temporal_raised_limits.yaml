@@ -1,0 +1,17 @@
+# The request limits of temporalio/server:1.33.0, raised so far that this benchmark cannot reach them. Everything else keeps
+# its default. No setting here changes what the server writes or when it commits. The defaults stand in
+# common/dynamicconfig/constants.go of v1.33.0.
+frontend.rps: # default 2400
+  - value: 100000
+frontend.namespaceRPS: # default 2400
+  - value: 100000
+frontend.persistenceMaxQPS: # default 2000
+  - value: 100000
+history.rps: # default 3000
+  - value: 100000
+history.persistenceMaxQPS: # default 9000
+  - value: 100000
+matching.rps: # default 1200
+  - value: 100000
+matching.persistenceMaxQPS: # default 3000
+  - value: 100000

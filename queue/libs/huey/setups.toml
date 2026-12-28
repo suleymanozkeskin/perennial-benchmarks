@@ -1,0 +1,83 @@
+# Huey 3 with Redis. Three Huey instances (queues) share one pool: `huey` holds NOOP, `io_huey` holds
+# IO_BLOCKING, `cpu_huey` holds CPU_PY and CPU_NATIVE (qbench_huey.tasks). Each consumer serves one
+# instance. qbench_huey.greenlet_consumer starts huey_consumer after gevent's monkey-patch.
+# QBENCH_HUEY_POOL_WORKERS: the workers of the largest consumer in the cell; the Redis pool of each process
+# holds that many connections plus one, for the scheduler. Results are kept: Huey's default.
+# -q is Huey's WARNING log level.
+
+[library]
+name = "huey"
+version = "3.5.4"
+broker = "redis"
+produce_module = "qbench_huey.produce"
+
+[[cell]]
+name = "a1"
+chart = "A1"
+tools = ["greenlets"]
+io_client = "none"
+results = "kept"
+recycle = "per_slot"
+note = "One consumer per process, each with greenlet workers. A launcher applies gevent's patch first, as the docs require. Each worker is replaced after 500 tasks (-M; it needs the health check, which stays on). -n on every consumer: there are no periodic tasks. Redis pool: workers + 1. Results kept (Huey's default)."
+sources = [
+  "https://github.com/coleifer/huey/blob/3.5.4/docs/consumer.rst#worker-types",
+  "https://github.com/coleifer/huey/blob/3.5.4/docs/consumer.rst#using-gevent",
+  "https://github.com/coleifer/huey/blob/3.5.4/docs/consumer.rst#options-for-the-consumer",
+  "https://github.com/coleifer/huey/blob/3.5.4/docs/consumer.rst#multiple-consumers",
+]
+env = { QBENCH_HUEY_POOL_WORKERS = "{per_process}" }
+
+[[cell.worker]]
+argv = [
+  "{python}", "-m", "qbench_huey.greenlet_consumer", "qbench_huey.tasks.huey", "-k", "greenlet",
+  "-w", "{per_process}", "-n", "-M", "{recycle_per_slot}", "-q",
+]
+replicas = "{processes}"
+
+[[cell]]
+name = "p1"
+chart = "P1"
+tools = ["processes"]
+io_client = "none"
+results = "kept"
+recycle = "per_slot"
+note = "One consumer with one worker process per job slot. Each worker process is replaced after 500 tasks (-M; it needs the health check, which stays on). Results kept (Huey's default)."
+sources = [
+  "https://github.com/coleifer/huey/blob/3.5.4/docs/consumer.rst#worker-types",
+  "https://github.com/coleifer/huey/blob/3.5.4/docs/consumer.rst#options-for-the-consumer",
+]
+env = { QBENCH_HUEY_POOL_WORKERS = "{processes}" }
+
+[[cell.worker]]
+argv = [
+  "{bin}/huey_consumer", "qbench_huey.tasks.huey", "-k", "process", "-w", "{processes}",
+  "-M", "{recycle_per_slot}", "-q",
+]
+
+[[cell]]
+name = "m"
+chart = "M"
+tools = ["greenlets", "processes"]
+io_client = "sync"
+results = "kept"
+recycle = "per_slot"
+note = "Two consumers, one per queue, as in the docs' multiple-queues recipe: 100 greenlet workers for the I/O jobs (gevent patched first) and 8 worker processes for the CPU jobs. Each worker is replaced after 500 tasks (-M). Redis pool: 101 per process. Results kept (Huey's default)."
+sources = [
+  "https://github.com/coleifer/huey/blob/3.5.4/docs/recipes.rst#multiple-queues",
+  "https://github.com/coleifer/huey/blob/3.5.4/docs/consumer.rst#worker-types",
+  "https://github.com/coleifer/huey/blob/3.5.4/docs/consumer.rst#using-gevent",
+  "https://github.com/coleifer/huey/blob/3.5.4/docs/consumer.rst#options-for-the-consumer",
+]
+env = { QBENCH_HUEY_POOL_WORKERS = "100" }
+
+[[cell.worker]]
+argv = [
+  "{python}", "-m", "qbench_huey.greenlet_consumer", "qbench_huey.tasks.io_huey", "-k", "greenlet",
+  "-w", "100", "-M", "{recycle_per_slot}", "-q",
+]
+
+[[cell.worker]]
+argv = [
+  "{bin}/huey_consumer", "qbench_huey.tasks.cpu_huey", "-k", "process", "-w", "8",
+  "-M", "{recycle_per_slot}", "-q",
+]

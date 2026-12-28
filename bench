@@ -1,0 +1,76 @@
+#!/usr/bin/env bash
+# The one command of this repository. Run it as root on the Linux host, from any folder.
+#
+#   ./bench list                               the durable engines, the queue libraries and the charts
+#   ./bench check durable [engine...]          one short run of each engine; no measurement
+#   ./bench check queue [library...]           each cell once with a tenth of the jobs; no measurement
+#   ./bench run durable [engine...]            3 rounds with 8 and with 96 open runs, the engines mixed in each round
+#   ./bench run queue [library...]             3 rounds of the charts P1, A1 and M, in a shuffled order
+#   ./bench clean                              stops what a killed run left behind
+#
+# With no engine or library named, all of them run. OUT=<folder> chooses the result folder.
+# Exit codes: 0; 1 when a run failed; 2 for a wrong call.
+set -euo pipefail
+cd "$(dirname "$0")"
+
+ENGINES=(perennial_inline dbos temporal_local_activities perennial_queued temporal hatchet inngest_python temporal_raised_limits)
+LIBRARIES=(perennial ardiq asynctasq celery dramatiq huey pgqueuer procrastinate rq taskiq)
+ROUNDS=3
+WINDOW_S=30
+# Above the start of an engine, the wait for a quiet host and the longest window together.
+RUN_BOUND_S=900
+
+usage() { sed -n '2,13s/^# \{0,1\}//p' "$0" >&2; exit 2; }
+
+must_know() {  # must_know <name> <known...>
+  local name="$1" known; shift
+  for known in "$@"; do [ "$name" = "$known" ] && return; done
+  echo "bench: $name does not exist; known: $*" >&2; exit 2
+}
+
+one_durable_run() {  # one_durable_run <engine> <open runs> <seconds> <round> <folder>
+  timeout -k 60 "$RUN_BOUND_S" durable/run.sh --system "$1" --concurrency "$2" --seconds "$3" --round "$4" --dir "$5" || {
+    echo "bench: FAILED $1 with $2 open runs, round $4" >&2; failed=1; }
+}
+
+durable() {  # durable check|run <engine...>
+  local mode="$1" out engine open_runs round index; shift
+  local engines=("$@")
+  [ "$#" -gt 0 ] || engines=("${ENGINES[@]}")
+  for engine in "${engines[@]}"; do must_know "$engine" "${ENGINES[@]}"; done
+  out="${OUT:-results/durable-$mode-$(date -u +%Y%m%dT%H%M%SZ)}"
+  if [ "$mode" = check ]; then
+    for engine in "${engines[@]}"; do one_durable_run "$engine" 8 5 1 "$out"; done
+  else
+    for round in $(seq "$ROUNDS"); do
+      for open_runs in 8 96; do
+        for index in "${!engines[@]}"; do  # another order in each round, so that no engine always runs first
+          engine="${engines[$(((index + round * 3) % ${#engines[@]}))]}"
+          # With 8 open runs the default limits of Temporal refuse nothing, so the raised ones would be the same row.
+          if [ "$engine" = temporal_raised_limits ] && [ "$open_runs" = 8 ]; then continue; fi
+          one_durable_run "$engine" "$open_runs" "$WINDOW_S" "$round" "$out"
+        done
+      done
+    done
+  fi
+  python3 durable/summary.py "$out"
+}
+
+queue() {  # queue check|campaign <library...>
+  local mode="$1" library; shift
+  for library in "$@"; do must_know "$library" "${LIBRARIES[@]}"; done
+  ulimit -n 65536
+  eval "$(python3 host/cpu_layout.py)"
+  taskset -c "$QBENCH_CONTROL_CPUS" queue/harness/.venv/bin/qbench "$mode" --libraries "$(IFS=,; echo "$*")" --dir "${OUT:-}" || failed=1
+}
+
+failed=0
+case "${1:-} ${2:-}" in
+  "list ") echo "durable engines: ${ENGINES[*]}"; echo "queue libraries: ${LIBRARIES[*]}"; echo "queue charts:    P1 A1 M" ;;
+  "clean ") host/clean.sh ;;
+  "check durable" | "run durable") mode="$1"; shift 2; durable "$mode" "$@" ;;
+  "check queue") shift 2; queue check "$@" ;;
+  "run queue") shift 2; queue campaign "$@" ;;
+  *) usage ;;
+esac
+exit "$failed"
