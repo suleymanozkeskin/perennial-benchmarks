@@ -7,7 +7,7 @@ so there is no async actor.
 
 `QBENCH_DRAMATIQ_ROUTING` places the actors on queues:
 - `one_queue`: every actor on Dramatiq's default queue, `default`.
-- `by_kind`: the I/O actor on queue `io`, every other actor on queue `cpu`. Chart M runs one worker group
+- `by_kind`: the I/O actor on queue `io`, every other actor on queue `cpu`. The mixed chart runs one worker group
   per queue, each with `-Q`.
 A worker consumes every declared queue unless `-Q` names some, so `one_queue` keeps one queue in the cells
 that run one kind.
@@ -41,7 +41,7 @@ class Routing(enum.StrEnum):
 
 
 class KindQueue(enum.StrEnum):
-    """The queues of the `by_kind` routing. The worker commands of chart M name them with `-Q`."""
+    """The queues of the `by_kind` routing. The worker commands of the mixed chart name them with `-Q`."""
 
     IO = "io"
     CPU = "cpu"

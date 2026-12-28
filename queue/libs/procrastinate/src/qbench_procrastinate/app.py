@@ -5,7 +5,7 @@ loop's default executor (asgiref `sync_to_async` with `thread_sensitive=False`):
 threads, 12 with the harness's `PYTHON_CPU_COUNT=8`. `--concurrency` caps the jobs of one worker, sync
 jobs too. Each task returns its job id; Procrastinate does not store return values.
 
-The I/O tasks go to the queue `io` and the CPU tasks to the queue `cpu`, so chart M can run one worker
+The I/O tasks go to the queue `io` and the CPU tasks to the queue `cpu`, so the mixed chart can run one worker
 group per queue (`--queues`). The NOOP task stays on the default queue. A worker started without
 `--queues` takes jobs from every queue.
 
@@ -32,7 +32,7 @@ from bench_common.result import Err, Ok, Result
 from procrastinate import App, PsycopgConnector
 
 ENV_PG_SHARE = "QBENCH_PROCRASTINATE_PG_SHARE"
-"""A worker's share of the server's connections: `{pg_share}` in a shaped chart, a number in chart M."""
+"""A worker's share of the server's connections: `{pg_share}` in a shaped chart, a number in the mixed chart."""
 
 ENV_WORKER_CONCURRENCY = "PROCRASTINATE_WORKER_CONCURRENCY"
 """Procrastinate's variable form of `worker --concurrency`; its CLI takes it as the option's value."""
@@ -172,13 +172,13 @@ app = App(connector=connector_for(required_url(ENV_PG_URL, PG_SCHEME), POOL_SETT
 
 @app.task(name="qb_noop")
 async def qb_noop(job_id: int) -> int:
-    """NOOP on the event loop, as the original benchmark's task (A1, P1)."""
+    """NOOP on the event loop (both charts with no work)."""
     return await run_async(TaskKind.NOOP, job_id)
 
 
 @app.task(name="qb_io_async", queue=IO_QUEUE)
 async def qb_io_async(job_id: int) -> int:
-    """IO_ASYNC on the event loop, with the async client (M)."""
+    """IO_ASYNC on the event loop, with the async client (the mixed chart)."""
     return await run_async(TaskKind.IO_ASYNC, job_id)
 
 
@@ -190,7 +190,7 @@ def qb_io_blocking(job_id: int) -> int:
 
 @app.task(name="qb_cpu_py", queue=CPU_QUEUE)
 def qb_cpu_py(job_id: int) -> int:
-    """CPU_PY in a thread of the loop's default executor; one at a time with --concurrency 1 (M)."""
+    """CPU_PY in a thread of the loop's default executor; one at a time with --concurrency 1 (the mixed chart)."""
     return run_sync(TaskKind.CPU_PY, job_id)
 
 

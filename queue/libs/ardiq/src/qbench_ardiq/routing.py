@@ -1,11 +1,11 @@
 """Where each job kind goes, per routing: the queue and the ArdiQ task.
 
 The cell sets the routing in `QBENCH_ARDIQ_ROUTING`. A routing has one lane per queue. A lane names its queue and the task of each kind it takes:
-- `coroutines` (A1): the default queue; NOOP and IO_ASYNC as `async def` tasks, on the worker's
+- `coroutines` (100 jobs per process): the default queue; NOOP and IO_ASYNC as `async def` tasks, on the worker's
   event loop.
-- `thread_pool` (P1): the default queue; NOOP, IO_BLOCKING, CPU_PY and CPU_NATIVE as `def`
+- `thread_pool` (1 job per process): the default queue; NOOP, IO_BLOCKING, CPU_PY and CPU_NATIVE as `def`
   tasks, which ArdiQ runs on a thread of the event loop's default pool (`asyncio.to_thread`).
-- `by_kind` (M): queue `io`, IO_ASYNC as an `async def` task; queue `cpu`, CPU_PY as a `def` task.
+- `by_kind` (the mixed chart): queue `io`, IO_ASYNC as an `async def` task; queue `cpu`, CPU_PY as a `def` task.
 
 Each ArdiQ app works on one queue (`queue_name`). A worker app (`qbench_ardiq.tasks`) registers
 every task under its `TaskName` on the queue of `QBENCH_ARDIQ_QUEUE`; the producer sends each job

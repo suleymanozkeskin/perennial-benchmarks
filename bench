@@ -3,9 +3,9 @@
 #
 #   ./bench list                               the durable engines, the queue libraries and the charts
 #   ./bench check durable [engine...]          one short run of each engine; no measurement
-#   ./bench check queue [library...]           each cell once with a tenth of the jobs; no measurement
+#   ./bench check queue [library...]           each library once in each chart, with a tenth of the jobs; no measurement
 #   ./bench run durable [engine...]            3 rounds with 8 and with 96 open runs, the engines mixed in each round
-#   ./bench run queue [library...]             3 rounds of the charts P1, A1 and M, in a shuffled order
+#   ./bench run queue [library...]             3 rounds of the three charts, in a shuffled order
 #   ./bench clean                              stops what a killed run left behind
 #
 # With no engine or library named, all of them run. OUT=<folder> chooses the result folder.
@@ -66,7 +66,12 @@ queue() {  # queue check|campaign <library...>
 
 failed=0
 case "${1:-} ${2:-}" in
-  "list ") echo "durable engines: ${ENGINES[*]}"; echo "queue libraries: ${LIBRARIES[*]}"; echo "queue charts:    P1 A1 M" ;;
+  "list ") echo "durable engines: ${ENGINES[*]}"; echo "queue libraries: ${LIBRARIES[*]}"; cat <<'CHARTS' ;;
+queue charts, id and name:
+  no-work-1-per-process     No work, 8 processes × 1 job each
+  no-work-100-per-process   No work, 8 processes × 100 jobs each
+  mixed-io-and-cpu          Mixed I/O and CPU jobs
+CHARTS
   "clean ") host/clean.sh ;;
   "check durable" | "run durable") mode="$1"; shift 2; durable "$mode" "$@" ;;
   "check queue") shift 2; queue check "$@" ;;

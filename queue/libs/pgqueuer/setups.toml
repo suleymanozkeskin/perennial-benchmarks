@@ -26,8 +26,8 @@ argv = ["{bin}/pgq", "--pg-dsn", "{broker_url}", "install"]
 argv = ["{bin}/pgq", "--pg-dsn", "{broker_url}", "autovac"]
 
 [[cell]]
-name = "a1"
-chart = "A1"
+name = "no-work-100-per-process"
+chart = "no-work-100-per-process"
 tools = ["coroutines"]
 io_client = "none"
 results = "not_offered"
@@ -48,8 +48,8 @@ env = { QBENCH_PGQUEUER_PG_SHARE = "{pg_share}" }
 replicas = "{processes}"
 
 [[cell]]
-name = "p1"
-chart = "P1"
+name = "no-work-1-per-process"
+chart = "no-work-1-per-process"
 tools = ["worker processes"]
 io_client = "none"
 results = "not_offered"
@@ -71,8 +71,8 @@ env = { QBENCH_PGQUEUER_PG_SHARE = "{pg_share}" }
 replicas = "{processes}"
 
 [[cell]]
-name = "m"
-chart = "M"
+name = "mixed-io-and-cpu"
+chart = "mixed-io-and-cpu"
 tools = ["coroutines", "worker processes"]
 io_client = "async"
 results = "not_offered"

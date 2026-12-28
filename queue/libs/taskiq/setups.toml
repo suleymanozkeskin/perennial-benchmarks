@@ -3,11 +3,11 @@
 # `taskiq worker --workers N` starts N worker processes, each with one event loop and one pool for `def`
 # tasks: a thread pool, or a process pool with --use-process-pool. --max-async-tasks limits every job of
 # one process, sync jobs too.
-# QBENCH_TASKIQ_ROUTING picks the task (and in chart M the queue) of each job kind (qbench_taskiq.routing).
+# QBENCH_TASKIQ_ROUTING picks the task (and in the mixed chart the queue) of each job kind (qbench_taskiq.routing).
 # QBENCH_TASKIQ_QUEUE names the stream of each process's broker: "default" (taskiq-redis's own) everywhere,
-# "io" and "cpu" for chart M's two workers, set in each worker's env.
+# "io" and "cpu" for the two workers of the mixed chart, set in each worker's env.
 # Recycling: --max-tasks-per-child restarts a worker process after 500 tasks per slot. The process pool
-# has no such setting, so P1 and M run without restarts.
+# has no such setting, so the charts that use it run without restarts.
 # Log level WARNING (--log-level).
 
 [library]
@@ -17,8 +17,8 @@ broker = "redis"
 produce_module = "qbench_taskiq.produce"
 
 [[cell]]
-name = "a1"
-chart = "A1"
+name = "no-work-100-per-process"
+chart = "no-work-100-per-process"
 tools = ["coroutines"]
 io_client = "none"
 results = "kept"
@@ -36,8 +36,8 @@ argv = ["{bin}/taskiq", "worker", "qbench_taskiq.tasks:broker", "--workers", "{p
         "--log-level", "WARNING"]
 
 [[cell]]
-name = "p1"
-chart = "P1"
+name = "no-work-1-per-process"
+chart = "no-work-1-per-process"
 tools = ["process pool"]
 io_client = "none"
 results = "kept"
@@ -57,8 +57,8 @@ argv = ["{bin}/taskiq", "worker", "qbench_taskiq.tasks:broker", "--workers", "1"
         "--log-level", "WARNING"]
 
 [[cell]]
-name = "m"
-chart = "M"
+name = "mixed-io-and-cpu"
+chart = "mixed-io-and-cpu"
 tools = ["coroutines", "process pool"]
 io_client = "async"
 results = "kept"

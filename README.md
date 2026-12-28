@@ -71,23 +71,23 @@ Speed is one half. The other half is what an engine records, and what it does wi
 A producer puts 20,000 jobs into the queue. Then the workers start and empty it.
 
 **Measured part.** The rate between the moment when 10 % of the jobs have ended and the moment when 90 % have ended ("steady
-jobs per second"). The start of the workers and the time to send the jobs are not in it. Each cell has 3
-rounds. A cell whose rounds differ by more than 10 % gets up to 3 more.
+jobs per second"). The start of the workers and the time to send the jobs are not in it. Each library has 3
+rounds in each chart. When they differ by more than 10 %, it gets up to 3 more.
 
-| Chart | Jobs | Shape |
-|---|---|---|
-| P1 | no work | 8 processes, 1 job at a time in each |
-| A1 | no work | 8 processes, 100 jobs at a time in each (coroutines or greenlets) |
-| M | 18,000 I/O jobs of 100 ms and 2,000 CPU jobs of about 100 ms, mixed | set by each library |
+| Chart | Id | What the jobs do | Shape |
+|---|---|---|---|
+| No work, 8 processes × 1 job each | `no-work-1-per-process` | nothing | 1 job at a time in each process |
+| No work, 8 processes × 100 jobs each | `no-work-100-per-process` | nothing | 100 jobs at a time in each process (coroutines or greenlets) |
+| Mixed I/O and CPU jobs | `mixed-io-and-cpu` | 18,000 I/O jobs wait 100 ms, 2,000 CPU jobs compute for about 100 ms | set by each library |
 
 Each library uses the settings that its own docs give for speed. `queue/libs/<library>/setups.toml` has every setting with a link to
 its source.
 
 ### Our result
 
-Steady jobs per second, the best valid run of each library, the fastest in P1 first:
+Steady jobs per second, the best valid run of each library, the fastest with 1 job per process first:
 
-| Library | Version | Broker | P1 | A1 | M |
+| Library | Version | Broker | No work, 8 processes × 1 job each | No work, 8 processes × 100 jobs each | Mixed I/O and CPU jobs |
 |---|---|---|---:|---:|---:|
 | ArdiQ | 1.2.1 | Redis | 7,255 | 28,616 | 981 |
 | Perennial | 0.9.0 | PostgreSQL | 6,450 | 19,628 | 946 |
@@ -100,8 +100,8 @@ Steady jobs per second, the best valid run of each library, the fastest in P1 fi
 | RQ | 3.0.0 | Redis | 565 |  | 430 |
 | Huey | 3.5.4 | Redis | 398 | 18,598 | 703 |
 
-Perennial: P1 and A1 with commit `f43a6eb52e` on 27 December, M with commit `0c08938a42` on 28 December.
-RQ runs one job in each process, so it has no A1. The other libraries ran in an earlier session than Perennial, on another server
+Perennial: the two charts with no work with commit `f43a6eb52e` on 27 December, the mixed chart with commit `0c08938a42` on 28 December.
+RQ runs one job in each process, so it has no number for 100 jobs in each process. The other libraries ran in an earlier session than Perennial, on another server
 of the same type.
 
 ## Run it

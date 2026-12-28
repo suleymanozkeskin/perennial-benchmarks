@@ -64,17 +64,17 @@ def _parse(text: str) -> Result[LibrarySpec, SpecError]:
 
 
 def test_a_shaped_cell_parses() -> None:
-    match _parse(HEADER + _cell("A1", "none")):
+    match _parse(HEADER + _cell("no-work-100-per-process", "none")):
         case Ok(value=spec):
             cell = spec.cells[0]
-            assert cell.chart is Chart.A1
+            assert cell.chart is Chart.NO_WORK_100_PER_PROCESS
             assert isinstance(cell.workers[0].replicas, ProcessesReplicas)
         case other:
             raise AssertionError(other)
 
 
 def test_an_io_client_that_the_chart_does_not_take_is_refused() -> None:
-    match _parse(HEADER + _cell("P1", "async")):
+    match _parse(HEADER + _cell("no-work-1-per-process", "async")):
         case Err(error=SpecInvalid(field=field)):
             assert field.endswith("io_client")
         case other:
@@ -82,7 +82,7 @@ def test_an_io_client_that_the_chart_does_not_take_is_refused() -> None:
 
 
 def test_a_shaped_placeholder_in_an_unshaped_chart_is_refused() -> None:
-    text = HEADER + _cell("M", "sync").replace('replicas = "{processes}"', "replicas = 1")
+    text = HEADER + _cell("mixed-io-and-cpu", "sync").replace('replicas = "{processes}"', "replicas = 1")
     match _parse(text):
         case Err(error=SpecInvalid(reason=reason)):
             assert "per_process" in reason
@@ -91,7 +91,7 @@ def test_a_shaped_placeholder_in_an_unshaped_chart_is_refused() -> None:
 
 
 def test_processes_replicas_in_an_unshaped_chart_is_refused() -> None:
-    text = HEADER + _cell("M", "sync", argv='["{python}"]')
+    text = HEADER + _cell("mixed-io-and-cpu", "sync", argv='["{python}"]')
     match _parse(text):
         case Err(error=SpecInvalid(field=field)):
             assert field.endswith("replicas")
@@ -99,8 +99,8 @@ def test_processes_replicas_in_an_unshaped_chart_is_refused() -> None:
             raise AssertionError(other)
 
 
-def test_slots_per_process_outside_a1_is_refused() -> None:
-    match _parse(HEADER + _cell("P1", "none", extra="slots_per_process = 12")):
+def test_slots_per_process_outside_the_100_job_chart_is_refused() -> None:
+    match _parse(HEADER + _cell("no-work-1-per-process", "none", extra="slots_per_process = 12")):
         case Err(error=SpecInvalid(field=field)):
             assert field.endswith("slots_per_process")
         case other:
@@ -108,7 +108,7 @@ def test_slots_per_process_outside_a1_is_refused() -> None:
 
 
 def test_two_cells_in_one_chart_are_refused() -> None:
-    text = HEADER + _cell("A1", "none") + _cell("A1", "none").replace('name = "c"', 'name = "d"')
+    text = HEADER + _cell("no-work-100-per-process", "none") + _cell("no-work-100-per-process", "none").replace('name = "c"', 'name = "d"')
     match _parse(text):
         case Err(error=SpecInvalid(reason=reason)):
             assert "one cell per chart" in reason
@@ -162,22 +162,22 @@ def test_worker_copies_sum_the_replicas_of_every_command() -> None:
 
 
 def test_shapes() -> None:
-    assert shape_of(Chart.A1) == Shape(8, 100)
-    assert shape_of(Chart.P1) == Shape(8, 1)
-    assert isinstance(shape_of(Chart.M), Unshaped)
+    assert shape_of(Chart.NO_WORK_100_PER_PROCESS) == Shape(8, 100)
+    assert shape_of(Chart.NO_WORK_1_PER_PROCESS) == Shape(8, 1)
+    assert isinstance(shape_of(Chart.MIXED_IO_AND_CPU), Unshaped)
 
 
 def test_schedules() -> None:
-    a1 = schedule_for(Chart.A1, IoClient.NONE, JobCount(20_000), 1)
-    assert len(a1) == 20_000 and {job.kind for job in a1} == {TaskKind.NOOP}
-    p1 = schedule_for(Chart.P1, IoClient.NONE, CheckScale(), 1)
-    assert len(p1) == 2_000 and [job.job_id for job in p1[:3]] == [1, 2, 3]
+    many = schedule_for(Chart.NO_WORK_100_PER_PROCESS, IoClient.NONE, JobCount(20_000), 1)
+    assert len(many) == 20_000 and {job.kind for job in many} == {TaskKind.NOOP}
+    single = schedule_for(Chart.NO_WORK_1_PER_PROCESS, IoClient.NONE, CheckScale(), 1)
+    assert len(single) == 2_000 and [job.job_id for job in single[:3]] == [1, 2, 3]
 
 
 def test_the_mixed_schedule_is_shuffled_the_same_for_every_library() -> None:
-    first = schedule_for(Chart.M, IoClient.SYNC, JobCount(20_000), 7)
-    again = schedule_for(Chart.M, IoClient.SYNC, JobCount(20_000), 7)
-    other_client = schedule_for(Chart.M, IoClient.ASYNC, JobCount(20_000), 7)
+    first = schedule_for(Chart.MIXED_IO_AND_CPU, IoClient.SYNC, JobCount(20_000), 7)
+    again = schedule_for(Chart.MIXED_IO_AND_CPU, IoClient.SYNC, JobCount(20_000), 7)
+    other_client = schedule_for(Chart.MIXED_IO_AND_CPU, IoClient.ASYNC, JobCount(20_000), 7)
     kinds = [job.kind for job in first]
     assert kinds.count(TaskKind.IO_BLOCKING) == 18_000 and kinds.count(TaskKind.CPU_PY) == 2_000
     assert first == again
@@ -197,7 +197,7 @@ def test_a_relative_result_dir_becomes_absolute(tmp_path: Path, monkeypatch: pyt
 def test_an_empty_choice_is_every_name_and_an_unknown_name_is_refused() -> None:
     assert chosen("", Chart) == Ok(frozenset(Chart))
     assert chosen("celery, rq", LibraryName) == Ok(frozenset({LibraryName.CELERY, LibraryName.RQ}))
-    assert chosen("P1,X9", Chart) == Err(UnknownName("X9", ("P1", "A1", "M")))
+    assert chosen("no-work-1-per-process,nope", Chart) == Err(UnknownName("nope", tuple(chart.value for chart in Chart)))
 
 
 @pytest.mark.parametrize("library", list(LibraryName))
@@ -205,6 +205,6 @@ def test_the_spec_of_every_library_loads(library: LibraryName) -> None:
     match load_library_spec(library):
         case Ok(value=spec):
             charts = {cell.chart for cell in spec.cells}
-            assert charts == ({Chart.P1, Chart.M} if library is LibraryName.RQ else set(Chart))
+            assert charts == ({Chart.NO_WORK_1_PER_PROCESS, Chart.MIXED_IO_AND_CPU} if library is LibraryName.RQ else set(Chart))
         case Err(error=error):
             raise AssertionError(error)

@@ -18,7 +18,7 @@ its own `-c`, before it connects.
 
 `QBENCH_CELERY_ROUTING` places the tasks on queues:
 - `one_queue`: no routes, so every task goes to Celery's default queue, `celery`.
-- `by_kind`: `task_routes` sends the I/O task to queue `io` and every other task to queue `cpu`. Chart M
+- `by_kind`: `task_routes` sends the I/O task to queue `io` and every other task to queue `cpu`. The mixed chart
   runs one worker per queue, each with `-Q`.
 """
 

@@ -136,7 +136,7 @@ def test_connection_lines_read_back_and_other_lines_are_skipped() -> None:
 
 
 def test_round_order_is_fixed_by_the_seed_and_differs_per_round() -> None:
-    cells = [CellRef(LibraryName.CELERY, f"c{i}", Chart.A1) for i in range(12)]
+    cells = [CellRef(LibraryName.CELERY, f"c{i}", Chart.NO_WORK_100_PER_PROCESS) for i in range(12)]
     assert round_order(cells, 1, 7) == round_order(list(reversed(cells)), 1, 7)
     assert round_order(cells, 1, 7) != round_order(cells, 2, 7)
 
@@ -147,15 +147,15 @@ def test_spread() -> None:
 
 
 def test_the_check_runs_each_cell_once_at_the_small_size(tmp_path: Path) -> None:
-    cells = [CellRef(LibraryName.CELERY, "a1", Chart.A1), CellRef(LibraryName.CELERY, "p1", Chart.P1)]
+    cells = [CellRef(LibraryName.CELERY, "no-work-100-per-process", Chart.NO_WORK_100_PER_PROCESS), CellRef(LibraryName.CELERY, "no-work-1-per-process", Chart.NO_WORK_1_PER_PROCESS)]
     requests = check_requests(cells, tmp_path, 1)
-    assert [r.cell for r in requests] == ["a1", "p1"]
+    assert [r.cell for r in requests] == ["no-work-100-per-process", "no-work-1-per-process"]
     assert all(isinstance(r.size, CheckScale) for r in requests)
 
 
 def test_the_index_resumes_only_successful_runs(tmp_path: Path) -> None:
-    request = RunRequest(LibraryName.CELERY, "a1", JobCount(20_000), 1, 7, tmp_path)
-    failed = RunRequest(LibraryName.CELERY, "p1", JobCount(20_000), 1, 7, tmp_path)
+    request = RunRequest(LibraryName.CELERY, "no-work-100-per-process", JobCount(20_000), 1, 7, tmp_path)
+    failed = RunRequest(LibraryName.CELERY, "no-work-1-per-process", JobCount(20_000), 1, 7, tmp_path)
     outcome = Ok(
         RunOutcome(
             tmp_path / "r",
@@ -164,7 +164,7 @@ def test_the_index_resumes_only_successful_runs(tmp_path: Path) -> None:
     )
     _record(tmp_path, request, outcome)
     _record(tmp_path, failed, Err(NothingFinishedFailure(10)))
-    assert _done(tmp_path) == {"celery|a1|1"}
+    assert _done(tmp_path) == {"celery|no-work-100-per-process|1"}
 
 
 def test_a_drain_with_every_job_finished_is_all_finished() -> None:
@@ -180,7 +180,7 @@ def test_a_drain_with_recent_job_events_is_still_draining() -> None:
 
 
 def test_a_run_with_unfinished_jobs_is_incomplete_and_resumes(tmp_path: Path) -> None:
-    request = RunRequest(LibraryName.CELERY, "a1", JobCount(20_000), 1, 7, tmp_path)
+    request = RunRequest(LibraryName.CELERY, "no-work-100-per-process", JobCount(20_000), 1, 7, tmp_path)
     metrics = DrainMetrics(10, 6, 4, 0, 0, 1.0, 6.0, SteadyRate(5.0), 0.1, 0.2, (("NOOP", 1.0),))
     _record(tmp_path, request, Ok(RunOutcome(tmp_path / "r", metrics)))
     line = json.loads((tmp_path / "index.jsonl").read_text().splitlines()[-1])

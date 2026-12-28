@@ -4,7 +4,7 @@ Every body comes from `bench_common.bodies`. The cell sets these, and this modul
 import: `ardiq run` imports this module to get `app`, and ArdiQ fixes both when it builds the app.
 A missing or invalid value stops the worker (`AdapterConfigDefect`).
 - `QBENCH_ARDIQ_QUEUE`: the app's `queue_name` (`qbench_ardiq.routing.Queue`); `default` is ArdiQ's
-  own default queue. Chart M's two worker groups use `io` and `cpu`.
+  own default queue. The two worker groups of the mixed chart use `io` and `cpu`.
 - `QBENCH_ARDIQ_CONCURRENCY`: `concurrency`, the tasks one worker process runs at once.
 The producer does not import this module; it sends jobs by task name.
 

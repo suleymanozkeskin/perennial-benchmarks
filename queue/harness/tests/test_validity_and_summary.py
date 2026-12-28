@@ -18,7 +18,7 @@ def _document(library: str, rate: object, *, free: bool = True, quiet: bool = Tr
         "library": library,
         "version": "1.0",
         "broker": "redis",
-        "cell": {"chart": "P1", "tools": ["processes"]},
+        "cell": {"chart": "no-work-1-per-process", "tools": ["processes"]},
         "quiet": {"quiet": quiet},
         "other_work": {"host_was_free": free, "cpus": 0.1},
         "drain": {"lost": lost, "duplicated": twice, "steady_jobs_per_s": rate},

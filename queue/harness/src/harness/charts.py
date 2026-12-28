@@ -1,7 +1,7 @@
 """The charts: the work, the job count and the process shape of each.
 
-A shaped chart (A1, P1) fixes the job-running processes and the jobs in flight per process for every
-library. M leaves both to the cell's commands, which state them as numbers.
+The two charts with no work fix the job-running processes and the jobs in flight per process for every
+library (a shaped chart). The mixed chart leaves both to the cell's commands, which state them as numbers.
 """
 
 import random
@@ -55,14 +55,27 @@ class CheckScale:
 type RunSize = JobCount | CheckScale
 
 
+def header_of(chart: Chart) -> str:
+    """The name of `chart` in a table for a reader."""
+    match chart:
+        case Chart.NO_WORK_1_PER_PROCESS:
+            return "No work, 8 processes × 1 job each"
+        case Chart.NO_WORK_100_PER_PROCESS:
+            return "No work, 8 processes × 100 jobs each"
+        case Chart.MIXED_IO_AND_CPU:
+            return "Mixed I/O and CPU jobs"
+        case _:
+            assert_never(chart)
+
+
 def shape_of(chart: Chart) -> ChartShape:
     """The process shape of `chart`."""
     match chart:
-        case Chart.A1:
+        case Chart.NO_WORK_100_PER_PROCESS:
             return Shape(processes=8, per_process=100)
-        case Chart.P1:
+        case Chart.NO_WORK_1_PER_PROCESS:
             return Shape(processes=8, per_process=1)
-        case Chart.M:
+        case Chart.MIXED_IO_AND_CPU:
             return Unshaped()
         case _:
             assert_never(chart)
@@ -71,16 +84,16 @@ def shape_of(chart: Chart) -> ChartShape:
 def schedule_for(chart: Chart, io_client: IoClient, size: RunSize, seed: int) -> tuple[ScheduledJob, ...]:
     """The jobs of one run, in send order. Job ids start at 1. Does no I/O.
 
-    M shuffles its I/O and CPU jobs with `seed`, so every library gets the same order.
+    The mixed chart shuffles its I/O and CPU jobs with `seed`, so every library gets the same order.
     """
     divisor = CHECK_SCALE_DIVISOR if isinstance(size, CheckScale) else 1
     match chart:
-        case Chart.M:
+        case Chart.MIXED_IO_AND_CPU:
             kinds = [io_kind(io_client)] * (MIXED_IO_JOBS // divisor) + [TaskKind.CPU_PY] * (
                 MIXED_CPU_JOBS // divisor
             )
             random.Random(seed).shuffle(kinds)
-        case Chart.A1 | Chart.P1:
+        case Chart.NO_WORK_100_PER_PROCESS | Chart.NO_WORK_1_PER_PROCESS:
             total = size.jobs if isinstance(size, JobCount) else DRAIN_JOBS // divisor
             kinds = [TaskKind.NOOP] * total
         case _:
@@ -104,9 +117,9 @@ def io_kind(io_client: IoClient) -> TaskKind:
 def needs_fake_api(chart: Chart) -> bool:
     """Whether the jobs of `chart` call the fake API."""
     match chart:
-        case Chart.M:
+        case Chart.MIXED_IO_AND_CPU:
             return True
-        case Chart.A1 | Chart.P1:
+        case Chart.NO_WORK_100_PER_PROCESS | Chart.NO_WORK_1_PER_PROCESS:
             return False
         case _:
             assert_never(chart)

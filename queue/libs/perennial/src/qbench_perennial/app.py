@@ -1,9 +1,9 @@
-"""The Perennial app of the charts A1, P1 and M. Every body comes from `bench_common.bodies`.
+"""The Perennial app of the three charts. Every body comes from `bench_common.bodies`.
 
 The cell states its child processes in up to two variables; an absent one means no child processes of that mode:
 
-- `QBENCH_PERENNIAL_ASYNC` = "<count>x<seats>": shared async child processes (A1, M);
-- `QBENCH_PERENNIAL_ISOLATED` = "<count>": isolated child processes, one task at a time each (P1, M).
+- `QBENCH_PERENNIAL_ASYNC` = "<count>x<seats>": shared async child processes (100 jobs per process, and the mixed chart);
+- `QBENCH_PERENNIAL_ISOLATED` = "<count>": isolated child processes, one task at a time each (1 job per process, and the mixed chart).
 
 `QBENCH_PERENNIAL_RECYCLE_PER_SLOT` = "<tasks>" and `QBENCH_PERENNIAL_PARENT_CPU` = "SHARED" | "OWN_CORE" are required.
 """
@@ -34,25 +34,25 @@ MAX_DRAIN_TIME: Final = timedelta(seconds=30)
 
 @perennial.task("qb_noop_shared", execution=perennial.Execution.SHARED, timeout=TIMEOUT)
 async def noop_shared(attempt: perennial.AsyncAttempt, job_id: int) -> perennial.TaskResult[int]:
-    """NOOP on a shared async seat (A1)."""
+    """NOOP on a shared async seat (100 jobs per process)."""
     return perennial.Ok(await run_async(TaskKind.NOOP, job_id))
 
 
 @perennial.task("qb_io_shared", execution=perennial.Execution.SHARED, timeout=TIMEOUT)
 async def io_shared(attempt: perennial.AsyncAttempt, job_id: int) -> perennial.TaskResult[int]:
-    """IO_ASYNC on a shared async seat (M)."""
+    """IO_ASYNC on a shared async seat (the mixed chart)."""
     return perennial.Ok(await run_async(TaskKind.IO_ASYNC, job_id))
 
 
 @perennial.task("qb_noop_isolated", execution=perennial.Execution.ISOLATED, timeout=TIMEOUT)
 def noop_isolated(attempt: perennial.Attempt, job_id: int) -> perennial.TaskResult[int]:
-    """NOOP in an isolated child process (P1)."""
+    """NOOP in an isolated child process (1 job per process)."""
     return perennial.Ok(run_sync(TaskKind.NOOP, job_id))
 
 
 @perennial.task("qb_cpu_isolated", execution=perennial.Execution.ISOLATED, timeout=TIMEOUT)
 def cpu_isolated(attempt: perennial.Attempt, job_id: int) -> perennial.TaskResult[int]:
-    """CPU_PY in an isolated child process (M)."""
+    """CPU_PY in an isolated child process (the mixed chart)."""
     return perennial.Ok(run_sync(TaskKind.CPU_PY, job_id))
 
 

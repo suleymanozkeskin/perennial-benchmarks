@@ -6,7 +6,7 @@ multiple-queues recipe). Three instances share one connection pool:
 - `io_huey` holds IO_BLOCKING;
 - `cpu_huey` holds CPU_PY and CPU_NATIVE.
 A consumer serves one instance, so each worker command names the instance that holds its cell's jobs.
-Chart M runs one consumer on `io_huey` and one on `cpu_huey`.
+The mixed chart runs one consumer on `io_huey` and one on `cpu_huey`.
 
 Every task returns its job id, which Huey keeps in its result store (`results=True` by default; Huey does
 not store `None`). Every Huey I/O cell uses the sync client, so there is no IO_ASYNC task.

@@ -7,7 +7,7 @@ no expiry).
 The cell sets `QBENCH_TASKIQ_QUEUE`, and this module reads it at import, because `taskiq worker`
 imports the broker as this module builds it. A missing or invalid value stops the process
 (`AdapterConfigDefect`). It names the stream that this process's broker reads (a worker) and writes
-when a job has no `queue_name` label: `default` (taskiq-redis's own stream), `io` or `cpu`. Chart M's
+when a job has no `queue_name` label: `default` (taskiq-redis's own stream), `io` or `cpu`. The mixed chart's
 two workers read `io` and `cpu`; its producer labels each job with its queue (`qbench_taskiq.routing`).
 
 `async def` tasks run on the event loop of a worker process. `def` tasks run in that process's

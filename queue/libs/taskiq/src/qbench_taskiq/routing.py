@@ -2,10 +2,10 @@
 
 The worker command decides where `def` tasks run: the thread pool, or the process pool under
 `--use-process-pool`. The routing picks the task form for each kind:
-- `coroutines` (A1): NOOP and IO_ASYNC as `async def` tasks.
+- `coroutines` (100 jobs per process): NOOP and IO_ASYNC as `async def` tasks.
 - `thread_pool` (jobs on threads; no chart here runs it): IO_BLOCKING and CPU_NATIVE as `def` tasks.
-- `process_pool` (P1): NOOP and CPU_PY as `def` tasks.
-- `by_kind` (M): IO_ASYNC as an `async def` task on queue `io`; CPU_PY as a `def` task on queue
+- `process_pool` (1 job per process): NOOP and CPU_PY as `def` tasks.
+- `by_kind` (the mixed chart): IO_ASYNC as an `async def` task on queue `io`; CPU_PY as a `def` task on queue
   `cpu`. Each job carries its queue as the `queue_name` label, which taskiq-redis's broker writes
   to in place of its own stream ("Dynamic queue names").
 The other routings send to the producer broker's own stream (`QBENCH_TASKIQ_QUEUE`, `default`).

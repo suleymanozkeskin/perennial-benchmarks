@@ -9,7 +9,7 @@ The pool driver keeps one connection of the pool for LISTEN, so the share covers
 The cap comes from the worker's own command line: `pgq run` has no environment form of
 `--max-concurrent-tasks`, and the factory reads the same command line, so the cap and the pool use one
 value. The share comes from `QBENCH_PGQUEUER_PG_SHARE`: `{pg_share}` in a shaped chart, a number in
-chart M.
+the mixed chart.
 """
 
 import enum

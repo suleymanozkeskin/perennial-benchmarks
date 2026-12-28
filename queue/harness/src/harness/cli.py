@@ -1,6 +1,6 @@
 """The `qbench` command (Linux, as root). `../bench` in the root of the repository calls it with the CPU split.
 
-    qbench check [--libraries celery,rq,...] [--charts P1,...] [--dir DIR]
+    qbench check [--libraries celery,rq,...] [--charts mixed-io-and-cpu,...] [--dir DIR]
     qbench campaign [--libraries ...] [--charts ...] [--seed S] [--dir DIR]
     qbench summary --dir DIR
 
@@ -24,7 +24,7 @@ from harness.spec import Chart, LibraryName
 from harness.summary import write_summary
 
 DEFAULT_SEED = 20261112
-"""The seed of the published numbers: M then has the same order of jobs."""
+"""The seed of the published numbers: the mixed chart then has the same order of jobs."""
 CALIBRATION_FILE = "calibration.json"
 
 
@@ -99,7 +99,7 @@ def _parser() -> argparse.ArgumentParser:
     check = commands.add_parser("check", help="every cell once with a tenth of the jobs; no measurement")
     campaign = commands.add_parser("campaign", help="the measurement: shuffled rounds and the spread limit")
     for sub in (check, campaign):
-        _ = sub.add_argument("--charts", default="", help="comma-separated charts (default: P1, A1, M)")
+        _ = sub.add_argument("--charts", default="", help=f"comma-separated charts (default: {', '.join(Chart)})")
         _ = sub.add_argument("--libraries", default="", help="comma-separated libraries (default: every library)")
         _ = sub.add_argument("--seed", type=int, default=DEFAULT_SEED)
         _ = sub.add_argument("--dir", default="")

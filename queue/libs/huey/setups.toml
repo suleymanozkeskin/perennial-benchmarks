@@ -12,8 +12,8 @@ broker = "redis"
 produce_module = "qbench_huey.produce"
 
 [[cell]]
-name = "a1"
-chart = "A1"
+name = "no-work-100-per-process"
+chart = "no-work-100-per-process"
 tools = ["greenlets"]
 io_client = "none"
 results = "kept"
@@ -35,8 +35,8 @@ argv = [
 replicas = "{processes}"
 
 [[cell]]
-name = "p1"
-chart = "P1"
+name = "no-work-1-per-process"
+chart = "no-work-1-per-process"
 tools = ["processes"]
 io_client = "none"
 results = "kept"
@@ -55,8 +55,8 @@ argv = [
 ]
 
 [[cell]]
-name = "m"
-chart = "M"
+name = "mixed-io-and-cpu"
+chart = "mixed-io-and-cpu"
 tools = ["greenlets", "processes"]
 io_client = "sync"
 results = "kept"

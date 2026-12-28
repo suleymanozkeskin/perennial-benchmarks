@@ -8,6 +8,9 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from harness.charts import header_of
+from harness.spec import Chart
+
 SUMMARY_FILE = "summary.md"
 
 
@@ -15,7 +18,7 @@ SUMMARY_FILE = "summary.md"
 class Row:
     """One library in one chart."""
 
-    chart: str
+    chart: Chart
     library: str
     version: str
     mode: str
@@ -48,7 +51,7 @@ def rows_of(documents: list[dict[str, Any]]) -> list[Row]:
         steady = tuple(float(run["drain"]["steady_jobs_per_s"]) for run in runs if counts(run))
         first = runs[0]
         rows.append(
-            Row(chart, library, first["version"], " + ".join(first["cell"]["tools"]), first["broker"], steady, len(runs) - len(steady))
+            Row(Chart(chart), library, first["version"], " + ".join(first["cell"]["tools"]), first["broker"], steady, len(runs) - len(steady))
         )
     return sorted(rows, key=lambda row: (row.chart, -max(row.steady, default=0.0)))
 
@@ -62,7 +65,7 @@ def table(rows: list[Row]) -> str:
     for row in rows:
         rate = " | ".join(f"{pick(row.steady):,.0f}" if row.steady else "none" for pick in (max, statistics.median, min))
         lines.append(
-            f"| {row.chart} | {row.library} | {row.version} | {row.mode} | {row.broker} | {rate} | {len(row.steady)} | {row.not_counted} |"
+            f"| {header_of(row.chart)} | {row.library} | {row.version} | {row.mode} | {row.broker} | {rate} | {len(row.steady)} | {row.not_counted} |"
         )
     return "\n".join(lines) + "\n"
 

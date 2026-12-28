@@ -4,7 +4,7 @@
 # loop's default thread pool (asyncio.to_thread: 12 threads with 8 CPUs, no ArdiQ setting).
 # Cell settings: QBENCH_ARDIQ_ROUTING = the queue and the task of each job kind (qbench_ardiq.routing);
 # QBENCH_ARDIQ_QUEUE = the worker app's queue_name ("default" is ArdiQ's own); QBENCH_ARDIQ_CONCURRENCY =
-# concurrency (qbench_ardiq.tasks; ArdiQ has no CLI flag for it). Chart M runs two worker groups, one per
+# concurrency (qbench_ardiq.tasks; ArdiQ has no CLI flag for it). The mixed chart runs two worker groups, one per
 # queue (io, cpu), each with its own settings in the worker's env.
 # Defaults otherwise: prefetch = concurrency x 2; results kept 5 min (result_ttl_ms). No recycle setting.
 # Log level: `ardiq run` logs at INFO, or DEBUG with --verbose; it has no WARNING option. At INFO it logs
@@ -17,8 +17,8 @@ broker = "redis"
 produce_module = "qbench_ardiq.produce"
 
 [[cell]]
-name = "a1"
-chart = "A1"
+name = "no-work-100-per-process"
+chart = "no-work-100-per-process"
 tools = ["coroutines"]
 io_client = "none"
 results = "kept"
@@ -36,8 +36,8 @@ env = { QBENCH_ARDIQ_ROUTING = "coroutines", QBENCH_ARDIQ_QUEUE = "default", QBE
 argv = ["{bin}/ardiq", "run", "qbench_ardiq.tasks:app", "--workers", "{processes}"]
 
 [[cell]]
-name = "p1"
-chart = "P1"
+name = "no-work-1-per-process"
+chart = "no-work-1-per-process"
 tools = ["worker processes"]
 io_client = "none"
 results = "kept"
@@ -56,8 +56,8 @@ env = { QBENCH_ARDIQ_ROUTING = "thread_pool", QBENCH_ARDIQ_QUEUE = "default", QB
 argv = ["{bin}/ardiq", "run", "qbench_ardiq.tasks:app", "--workers", "{processes}"]
 
 [[cell]]
-name = "m"
-chart = "M"
+name = "mixed-io-and-cpu"
+chart = "mixed-io-and-cpu"
 tools = ["coroutines", "worker processes"]
 io_client = "async"
 results = "kept"

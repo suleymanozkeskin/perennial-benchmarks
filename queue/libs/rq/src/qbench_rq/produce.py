@@ -2,7 +2,7 @@
 
 `QBENCH_RQ_ROUTING` picks the queue of each job:
 - `one_queue`: every job on RQ's default queue, `default`.
-- `by_kind`: I/O jobs on queue `io`, every other job on queue `cpu`. Chart M runs one worker pool per
+- `by_kind`: I/O jobs on queue `io`, every other job on queue `cpu`. The mixed chart runs one worker pool per
   queue, each naming its queue.
 """
 
@@ -45,7 +45,7 @@ class Routing(enum.StrEnum):
 
 
 class KindQueue(enum.StrEnum):
-    """The queues of the `by_kind` routing. The worker pools of chart M name them."""
+    """The queues of the `by_kind` routing. The worker pools of the mixed chart name them."""
 
     IO = "io"
     CPU = "cpu"

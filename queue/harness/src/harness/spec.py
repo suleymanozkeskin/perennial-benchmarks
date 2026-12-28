@@ -63,11 +63,11 @@ class BrokerKind(enum.StrEnum):
 class Chart(enum.StrEnum):
     """The three workloads. See `harness.charts` for the work and the shape of each."""
 
-    P1 = "P1"
-    """Jobs with no work, in processes that run one job each."""
-    A1 = "A1"
-    """Jobs with no work, many at a time in each process (coroutines or greenlets)."""
-    M = "M"
+    NO_WORK_1_PER_PROCESS = "no-work-1-per-process"
+    """Jobs with no work, in 8 processes that run one job each."""
+    NO_WORK_100_PER_PROCESS = "no-work-100-per-process"
+    """Jobs with no work, in 8 processes that run 100 jobs each at a time (coroutines or greenlets)."""
+    MIXED_IO_AND_CPU = "mixed-io-and-cpu"
     """I/O jobs and CPU jobs, mixed."""
 
 
@@ -484,18 +484,18 @@ def _cell_labels(
 def has_process_shape(chart: Chart) -> bool:
     """Whether the chart fixes one process count and one in-flight count (and so the shaped placeholders)."""
     match chart:
-        case Chart.A1 | Chart.P1:
+        case Chart.NO_WORK_100_PER_PROCESS | Chart.NO_WORK_1_PER_PROCESS:
             return True
-        case Chart.M:
+        case Chart.MIXED_IO_AND_CPU:
             return False
 
 
 def allowed_io_clients(chart: Chart) -> frozenset[IoClient]:
     """The HTTP clients a cell of `chart` may declare."""
     match chart:
-        case Chart.M:
+        case Chart.MIXED_IO_AND_CPU:
             return frozenset({IoClient.ASYNC, IoClient.SYNC})
-        case Chart.A1 | Chart.P1:
+        case Chart.NO_WORK_100_PER_PROCESS | Chart.NO_WORK_1_PER_PROCESS:
             return frozenset({IoClient.NONE})
 
 
@@ -519,14 +519,14 @@ def _slots(
     match value:
         case None:
             return Ok(ChartSlots())
-        case int() as slots if 1 <= slots <= MAX_SLOTS_PER_PROCESS and chart is Chart.A1:
+        case int() as slots if 1 <= slots <= MAX_SLOTS_PER_PROCESS and chart is Chart.NO_WORK_100_PER_PROCESS:
             return Ok(slots)
         case _:
             return Err(
                 SpecInvalid(
                     path,
                     f"{field}.slots_per_process",
-                    f"an integer from 1 to {MAX_SLOTS_PER_PROCESS}, only in A1 (a library's own cap)",
+                    f"an integer from 1 to {MAX_SLOTS_PER_PROCESS}, only in {Chart.NO_WORK_100_PER_PROCESS} (a library's own cap)",
                 )
             )
 

@@ -9,7 +9,7 @@ kinds run in the loop's default thread pool: min(32, CPUs + 4) threads, 12 with 
 the docs' advice for high throughput, sized from the worker's own `--max-concurrent-tasks` and
 capped by its share of the server's connections (`qbench_pgqueuer.pool`), and registers the one
 entrypoint of its kind. The pool driver keeps one connection of the pool for LISTEN and borrows the
-others for queries. A queue manager takes only the jobs of its registered entrypoints, so chart M runs
+others for queries. A queue manager takes only the jobs of its registered entrypoints, so the mixed chart runs
 two process groups with two factories.
 
 PgQueuer types an entrypoint as returning `None` and keeps only the final status of a job, so each
@@ -35,12 +35,12 @@ type Entrypoint = Callable[[Job], Awaitable[None]]
 
 
 async def qb_noop(job: Job) -> None:
-    """NOOP on the event loop (A1, P1)."""
+    """NOOP on the event loop (both charts with no work)."""
     _ = await run_async(TaskKind.NOOP, decode_job_id(job.payload))
 
 
 async def qb_io_async(job: Job) -> None:
-    """IO_ASYNC on the event loop, with the async client (M)."""
+    """IO_ASYNC on the event loop, with the async client (the mixed chart)."""
     _ = await run_async(TaskKind.IO_ASYNC, decode_job_id(job.payload))
 
 
@@ -50,7 +50,7 @@ async def qb_io_blocking(job: Job) -> None:
 
 
 async def qb_cpu_py(job: Job) -> None:
-    """CPU_PY in a thread of the loop's default pool (M)."""
+    """CPU_PY in a thread of the loop's default pool (the mixed chart)."""
     _ = await asyncio.to_thread(run_sync, TaskKind.CPU_PY, decode_job_id(job.payload))
 
 
@@ -93,7 +93,7 @@ async def queue_manager_for(kind: TaskKind, pool_size: WorkerPoolSize) -> AsyncG
 
 
 def create_noop() -> AbstractAsyncContextManager[PgQueuer]:
-    """`pgq run` factory: the NOOP entrypoint (A1, P1).
+    """`pgq run` factory: the NOOP entrypoint (both charts with no work).
 
     Raises `AdapterConfigDefect` without a valid cap and share.
     """
@@ -101,7 +101,7 @@ def create_noop() -> AbstractAsyncContextManager[PgQueuer]:
 
 
 def create_io_async() -> AbstractAsyncContextManager[PgQueuer]:
-    """`pgq run` factory: the IO_ASYNC entrypoint (the I/O group of M). Raises as `create_noop`."""
+    """`pgq run` factory: the IO_ASYNC entrypoint (the I/O group of the mixed chart). Raises as `create_noop`."""
     return queue_manager_for(TaskKind.IO_ASYNC, pool_size_from_process())
 
 
@@ -111,7 +111,7 @@ def create_io_blocking() -> AbstractAsyncContextManager[PgQueuer]:
 
 
 def create_cpu_py() -> AbstractAsyncContextManager[PgQueuer]:
-    """`pgq run` factory: the CPU_PY entrypoint (the CPU group of M). Raises as `create_noop`."""
+    """`pgq run` factory: the CPU_PY entrypoint (the CPU group of the mixed chart). Raises as `create_noop`."""
     return queue_manager_for(TaskKind.CPU_PY, pool_size_from_process())
 
 
