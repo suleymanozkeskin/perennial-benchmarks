@@ -7,3 +7,6 @@ __pycache__/
 results/*
 !results/published-*/
 !results/published.py
+engine
+target/
+node_modules/
