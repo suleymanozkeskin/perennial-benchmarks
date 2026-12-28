@@ -13,6 +13,10 @@ IN_THE_PROCESS: Final = "in the process of the function"
 DISPATCHED: Final = "dispatched to a worker"
 SYSTEMS: Final = {
     "perennial_inline": ("Perennial, inline steps", IN_THE_PROCESS),
+    "perennial_typescript_inline": ("Perennial, TypeScript client (Bun), inline steps", IN_THE_PROCESS),
+    "perennial_rust_inline": ("Perennial, Rust client, inline steps", IN_THE_PROCESS),
+    "perennial_typescript_queued": ("Perennial, TypeScript client (Bun), queued steps", DISPATCHED),
+    "perennial_rust_queued": ("Perennial, Rust client, queued steps", DISPATCHED),
     "dbos": ("DBOS", IN_THE_PROCESS),
     "temporal_local_activities": ("Temporal, local activities", IN_THE_PROCESS),
     "perennial_queued": ("Perennial, queued steps", DISPATCHED),

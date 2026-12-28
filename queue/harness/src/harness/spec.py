@@ -8,6 +8,7 @@ source of each setting.
 Placeholders, in an argv token or an environment value:
 - `{python}`, a whole token: the interpreter of the library's environment;
 - `{bin}/<script>`, a token prefix: a console script of the library's environment;
+- `{library}/<file>`, a token prefix: a file of the library's folder, for a library that is no Python package;
 - `{broker_url}`: the URL of the running broker;
 - `{processes}`: the job-running processes of the run (the chart's value);
 - `{per_process}`: the jobs in flight per process (`slots_per_process`, or the chart's in flight / processes);
@@ -42,6 +43,8 @@ class LibraryName(enum.StrEnum):
     """The libraries of the queue benchmark."""
 
     PERENNIAL = "perennial"
+    PERENNIAL_TYPESCRIPT = "perennial_typescript"
+    PERENNIAL_RUST = "perennial_rust"
     ARDIQ = "ardiq"
     ASYNCTASQ = "asynctasq"
     CELERY = "celery"
@@ -171,7 +174,10 @@ class LibrarySpec:
     name: LibraryName
     version: str
     broker: BrokerKind
-    produce_module: str
+    produce: tuple[str, ...]
+    """The producer command; the harness adds `--schedule PATH`."""
+    calibrate: tuple[str, ...]
+    """The command that prints `{"cpu_loops": N}` for a library in another language. Empty: the CPU job is the Python one."""
     directory: Path
     prepare: tuple[CommandTemplate, ...]
     cells: tuple[Cell, ...]
@@ -238,7 +244,7 @@ PG_USABLE_CONNECTIONS = POSTGRES_MAX_CONNECTIONS - POSTGRES_SUPERUSER_RESERVED -
 """The connections that a cell's workers may open together."""
 
 PLACEHOLDER = re.compile(r"\{([a-z_]+)\}")
-ALWAYS = frozenset({"python", "bin", "broker_url", "recycle_per_slot", "index"})
+ALWAYS = frozenset({"python", "bin", "library", "broker_url", "recycle_per_slot", "index"})
 SHAPED = frozenset({"processes", "per_process", "recycle_per_process", "pg_share"})
 
 
@@ -308,7 +314,8 @@ def _parse_cells_from(
                     name=name,
                     version=fields["version"],
                     broker=source_spec.broker,
-                    produce_module=source_spec.produce_module,
+                    produce=source_spec.produce,
+                    calibrate=source_spec.calibrate,
                     directory=path.parent,
                     prepare=source_spec.prepare,
                     cells=source_spec.cells,
@@ -360,6 +367,8 @@ def _fill_token(token: str, context: RenderContext) -> str:
         return str(context.python)
     if token.startswith("{bin}/"):
         return str(context.bin_dir / token.removeprefix("{bin}/"))
+    if token.startswith("{library}/"):
+        return str(context.python.parents[2] / token.removeprefix("{library}/"))
     return _fill_text(token, context)
 
 
@@ -411,7 +420,7 @@ def _parse_spec(path: Path, name: LibraryName, raw: dict[str, object]) -> Result
         case _:
             return Err(SpecInvalid(path, "library.cells_from", "must be the name of another library"))
     fields: dict[str, str] = {}
-    for key in ("name", "version", "broker", "produce_module"):
+    for key in ("name", "version", "broker"):
         match _string(path, library, f"library.{key}", key):
             case Err() as failed:
                 return failed
@@ -421,6 +430,16 @@ def _parse_spec(path: Path, name: LibraryName, raw: dict[str, object]) -> Result
         return Err(SpecInvalid(path, "library.name", f"must be {name.value!r}"))
     if fields["broker"] not in BrokerKind:
         return Err(SpecInvalid(path, "library.broker", f"must be one of {[b.value for b in BrokerKind]}"))
+    match _producer(path, library):
+        case Err() as failed:
+            return failed
+        case Ok(value=produce):
+            pass
+    match _string_list(path, library.get("calibrate", []), "library.calibrate"):
+        case Err() as failed:
+            return failed
+        case Ok(value=calibrate):
+            pass
     match _commands(path, raw.get("prepare", []), "prepare", shaped=False):
         case Err() as failed:
             return failed
@@ -435,12 +454,24 @@ def _parse_spec(path: Path, name: LibraryName, raw: dict[str, object]) -> Result
                     name=name,
                     version=fields["version"],
                     broker=BrokerKind(fields["broker"]),
-                    produce_module=fields["produce_module"],
+                    produce=produce,
+                    calibrate=calibrate,
                     directory=path.parent,
                     prepare=prepare,
                     cells=cells,
                 )
             )
+
+
+def _producer(path: Path, library: dict[str, object]) -> Result[tuple[str, ...], SpecInvalid]:
+    """The producer command: `produce_module` of a Python library, or the words of `produce` of another one."""
+    match library.get("produce_module"), library.get("produce"):
+        case str() as module, None:
+            return Ok(("{python}", "-m", module))
+        case None, list() as words:  # pyright: ignore[reportUnknownVariableType]
+            return _string_list(path, words, "library.produce")  # pyright: ignore[reportUnknownArgumentType]
+        case _:
+            return Err(SpecInvalid(path, "library.produce", "give produce_module or produce, one of them"))
 
 
 def _cells(path: Path, raw: object) -> Result[tuple[Cell, ...], SpecInvalid]:
@@ -682,9 +713,9 @@ def _command(
 
 
 def _placeholders_valid(path: Path, field: str, text: str, shaped: bool) -> Result[None, SpecInvalid]:
-    rest = text.removeprefix("{bin}/") if text.startswith("{bin}/") else text
+    rest = text.removeprefix("{bin}/").removeprefix("{library}/")
     for name in PLACEHOLDER.findall(rest):
-        if name in ALWAYS - {"bin"} or (shaped and name in SHAPED):
+        if name in ALWAYS - {"bin", "library"} or (shaped and name in SHAPED):
             continue
         return Err(
             SpecInvalid(

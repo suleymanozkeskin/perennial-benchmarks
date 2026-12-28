@@ -219,9 +219,9 @@ def test_a_cells_from_spec_runs_the_cells_of_its_source_with_its_own_environment
     assert variant.name == LibraryName.PGQUEUER_2_4_0
     assert variant.version == "2.4.0"
     assert variant.directory.name == "pgqueuer_2_4_0"
-    assert (variant.broker, variant.produce_module, variant.prepare) == (
+    assert (variant.broker, variant.produce, variant.prepare) == (
         source.broker,
-        source.produce_module,
+        source.produce,
         source.prepare,
     )
     assert variant.cells == source.cells

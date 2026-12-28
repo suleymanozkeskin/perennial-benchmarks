@@ -85,7 +85,7 @@ from harness.sampler import (
     Sampler,
     Watched,
 )
-from harness.session import Calibration, Pinning
+from harness.session import Calibration, CalibrationFailed, Pinning, library_calibration
 from harness.spec import (
     BrokerKind,
     Cell,
@@ -142,6 +142,13 @@ class CellFailure:
     """The library has no such cell."""
 
     error: CellNotFound
+
+
+@dataclass(frozen=True, slots=True)
+class LibraryCalibrationFailure:
+    """The CPU job of a library in another language could not be calibrated."""
+
+    error: CalibrationFailed
 
 
 @dataclass(frozen=True, slots=True)
@@ -218,6 +225,7 @@ type RunFailure = (
     UnsupportedHost
     | SpecFailure
     | CellFailure
+    | LibraryCalibrationFailure
     | RunFilesFailure
     | CgroupFailure
     | BrokerFailure
@@ -259,7 +267,7 @@ class _Started:
         self.fake_api: list[ProcessGroup] = []
 
 
-def run_cell(request: RunRequest, pinning: Pinning, calibration: Calibration) -> Result[RunOutcome, RunFailure]:
+def run_cell(request: RunRequest, pinning: Pinning, python_calibration: Calibration) -> Result[RunOutcome, RunFailure]:
     """Run one cell once and write its result file. See the module docstring for the steps.
 
     A failed run keeps its files and a `failure.txt` in its run directory, and frees its event file in
@@ -274,6 +282,11 @@ def run_cell(request: RunRequest, pinning: Pinning, calibration: Calibration) ->
         case Err() as failed:
             return failed
         case Ok(value=plan):
+            pass
+    match library_calibration(plan.spec, python_calibration, pinning, request.campaign_dir):
+        case Err(error=failure):
+            return Err(LibraryCalibrationFailure(failure))
+        case Ok(value=calibration):
             pass
     outcome = _run_planned(request, plan, pinning, calibration)
     match outcome:
@@ -526,7 +539,7 @@ def _prepare_and_produce(
             case Ok():
                 pass
     producer = CommandTemplate(
-        ("{python}", "-m", plan.spec.produce_module, "--schedule", str(plan.schedule_file)), ()
+        (*plan.spec.produce, "--schedule", str(plan.schedule_file)), ()
     )
     argv, _ = render(producer, context)
     match run_command(

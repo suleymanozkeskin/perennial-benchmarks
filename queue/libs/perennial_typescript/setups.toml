@@ -1,0 +1,57 @@
+# Perennial, TypeScript client on Bun. The same worker settings and the same three charts as libs/perennial (the Python client).
+# The CPU job has the loop count that takes 100 ms in this language: `calibrate` measures it.
+
+[library]
+name = "perennial_typescript"
+version = "0.9.0"
+broker = "postgres"
+produce = ["bun", "{library}/src/tool.ts", "produce"]
+calibrate = ["bun", "{library}/src/tool.ts", "calibrate"]
+
+[[prepare]]
+argv = ["bun", "{library}/src/tool.ts", "prepare"]
+
+[[cell]]
+name = "no-work-100-per-process"
+chart = "no-work-100-per-process"
+tools = ["shared async"]
+io_client = "none"
+results = "kept"
+recycle = "per_slot"
+note = "One worker. Each job-running process is a shared async child process; its seats run the jobs as coroutines. A child is replaced after 500 tasks per seat. Results are kept in Postgres. Claim buffer 3 x the child processes, claim lease 120 s. The parent process has a physical core of its own (ParentCpu.OWN_CORE)."
+sources = ["https://github.com/suleymanozkeskin/perennial"]
+env = { QBENCH_PERENNIAL_ASYNC = "{processes}x{per_process}", QBENCH_PERENNIAL_RECYCLE_PER_SLOT = "{recycle_per_slot}", QBENCH_PERENNIAL_PARENT_CPU = "OWN_CORE" }
+
+[[cell.worker]]
+argv = ["bun", "{library}/node_modules/perennial-engine/dist/tools/bin.js", "worker", "{library}/src/queue_app.ts"]
+replicas = 1
+
+[[cell]]
+name = "no-work-1-per-process"
+chart = "no-work-1-per-process"
+tools = ["isolated"]
+io_client = "none"
+results = "kept"
+recycle = "per_slot"
+note = "One worker. Each job-running process is an isolated child process that runs one job at a time. A child is replaced after 500 tasks. Results are kept in Postgres. Claim buffer 3 x the child processes, claim lease 120 s. The parent process has a physical core of its own (ParentCpu.OWN_CORE)."
+sources = ["https://github.com/suleymanozkeskin/perennial"]
+env = { QBENCH_PERENNIAL_ISOLATED = "{processes}", QBENCH_PERENNIAL_RECYCLE_PER_SLOT = "{recycle_per_slot}", QBENCH_PERENNIAL_PARENT_CPU = "OWN_CORE" }
+
+[[cell.worker]]
+argv = ["bun", "{library}/node_modules/perennial-engine/dist/tools/bin.js", "worker", "{library}/src/queue_app.ts"]
+replicas = 1
+
+[[cell]]
+name = "mixed-io-and-cpu"
+chart = "mixed-io-and-cpu"
+tools = ["shared async", "isolated"]
+io_client = "async"
+results = "kept"
+recycle = "per_slot"
+note = "One worker with two modes. 1 shared async child process with 100 seats runs the I/O jobs as coroutines. 8 isolated child processes run the CPU jobs, one job each. A child is replaced after 500 tasks per slot. Results are kept in Postgres. Claim buffer 3 x the child processes, claim lease 120 s. The parent process shares every CPU with its child processes (ParentCpu.SHARED, the default): the CPU jobs need every CPU."
+sources = ["https://github.com/suleymanozkeskin/perennial"]
+env = { QBENCH_PERENNIAL_ISOLATED = "8", QBENCH_PERENNIAL_ASYNC = "1x100", QBENCH_PERENNIAL_RECYCLE_PER_SLOT = "{recycle_per_slot}", QBENCH_PERENNIAL_PARENT_CPU = "SHARED" }
+
+[[cell.worker]]
+argv = ["bun", "{library}/node_modules/perennial-engine/dist/tools/bin.js", "worker", "{library}/src/queue_app.ts"]
+replicas = 1

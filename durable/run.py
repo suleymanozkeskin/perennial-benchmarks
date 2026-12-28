@@ -105,6 +105,12 @@ import marks
 class System(StrEnum):
     PERENNIAL_INLINE = "perennial_inline"
     PERENNIAL_QUEUED = "perennial_queued"
+    PERENNIAL_TYPESCRIPT_INLINE = "perennial_typescript_inline"
+    PERENNIAL_TYPESCRIPT_QUEUED = "perennial_typescript_queued"
+    """The TypeScript client on Bun (queue/libs/perennial_typescript)."""
+    PERENNIAL_RUST_INLINE = "perennial_rust_inline"
+    PERENNIAL_RUST_QUEUED = "perennial_rust_queued"
+    """The Rust client (queue/libs/perennial_rust)."""
     DBOS = "dbos"
     HATCHET = "hatchet"
     TEMPORAL = "temporal"
@@ -396,6 +402,23 @@ def commands(system: System) -> Commands:
                 {"DURABLE_STEPS": steps},
                 1,
             )
+        case System.PERENNIAL_TYPESCRIPT_INLINE | System.PERENNIAL_TYPESCRIPT_QUEUED:
+            source = ROOT / "queue/libs/perennial_typescript/src"
+            perennial = str(source.parent / "node_modules/perennial-engine/dist/tools/bin.js")
+            return Commands(
+                (["bun", perennial, "worker", str(source / "durable_app.ts")],),
+                (["bun", str(source / "tool.ts"), "drive"],),
+                {"DURABLE_STEPS": system.value.removeprefix("perennial_typescript_")},
+                1,
+            )
+        case System.PERENNIAL_RUST_INLINE | System.PERENNIAL_RUST_QUEUED:
+            binary = str(ROOT / "queue/libs/perennial_rust/target/release/perennial-bench")
+            return Commands(
+                ([binary, "durable", "worker"],),
+                ([binary, "durable", "drive"],),
+                {"DURABLE_STEPS": system.value.removeprefix("perennial_rust_")},
+                1,
+            )
         case System.DBOS:
             python = str(ROOT / "durable/envs/dbos/.venv/bin/python")
             return Commands(
@@ -470,6 +493,15 @@ COMPLETED: Final[dict[System, tuple[LiteralString, str]]] = {
     System.PERENNIAL_QUEUED: (
         "SELECT state::text, count(*) FROM perennial.perennial_workflow_runs GROUP BY 1",
         "7",
+    ),
+    **dict.fromkeys(
+        (
+            System.PERENNIAL_TYPESCRIPT_INLINE,
+            System.PERENNIAL_TYPESCRIPT_QUEUED,
+            System.PERENNIAL_RUST_INLINE,
+            System.PERENNIAL_RUST_QUEUED,
+        ),
+        ("SELECT state::text, count(*) FROM perennial.perennial_workflow_runs GROUP BY 1", "7"),
     ),
     System.DBOS: ("SELECT status, count(*) FROM dbos.workflow_status GROUP BY 1", "SUCCESS"),
     System.HATCHET: (
@@ -784,12 +816,21 @@ def group_of(container_id: str) -> Path:
             raise RunFailed(f"no cgroup of a container: {error}")
 
 
+def library_version(library: str) -> str:
+    """The version line of the adapter in queue/libs."""
+    text = (ROOT / "queue/libs" / library / "setups.toml").read_text()
+    return text.split('version = "', 1)[1].split('"', 1)[0]
+
+
 def versions(system: System) -> dict[str, str]:
     found = {"postgres": docker("image", "inspect", PG_IMAGE, "--format", "{{index .RepoDigests 0}}")}
     match system:
         case System.PERENNIAL_INLINE | System.PERENNIAL_QUEUED:
-            text = (ROOT / "queue/libs/perennial/setups.toml").read_text()
-            found["perennial"] = text.split('version = "', 1)[1].split('"', 1)[0]
+            found["perennial"] = library_version("perennial")
+        case System.PERENNIAL_TYPESCRIPT_INLINE | System.PERENNIAL_TYPESCRIPT_QUEUED:
+            found["perennial"] = library_version("perennial_typescript")
+        case System.PERENNIAL_RUST_INLINE | System.PERENNIAL_RUST_QUEUED:
+            found["perennial"] = library_version("perennial_rust")
         case System.DBOS:
             found["dbos"] = "3.9.0"
         case System.HATCHET:

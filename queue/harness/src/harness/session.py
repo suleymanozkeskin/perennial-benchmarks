@@ -1,6 +1,6 @@
 """Settings that hold for a whole campaign: CPU pinning and the calibrated CPU work.
 
-Pinning comes from the environment that `infra/cpu_layout.py` prints. The
+Pinning comes from the environment that `host/cpu_layout.py` prints. The
 calibration runs once per campaign on a worker CPU and is saved, so every run
 of the campaign does the same CPU work per job.
 """
@@ -14,6 +14,8 @@ from pathlib import Path
 
 from bench_common.calibration import CPU_TARGET_MS
 from bench_common.result import Err, Ok, Result
+
+from harness.spec import CommandTemplate, LibrarySpec, RenderContext, render
 
 ENV_WORKER_CPUS = "QBENCH_WORKER_CPUS"
 ENV_CONTROL_CPUS = "QBENCH_CONTROL_CPUS"
@@ -97,6 +99,38 @@ def load_or_calibrate(path: Path, pinning: Pinning) -> Result[Calibration, Calib
     except OSError as exc:
         return Err(CalibrationFailed(f"cannot save {path}: {exc!r}"))
     return Ok(calibration)
+
+
+def library_calibration(
+    spec: LibrarySpec, python: Calibration, pinning: Pinning, folder: Path
+) -> Result[Calibration, CalibrationFailed]:
+    """The CPU work per job in the language of the library: its own loop count for the same time on the processor.
+
+    A Python library takes `python`. Another one prints its count (`library.calibrate`), measured once per campaign on the first
+    worker CPU and kept in `folder`.
+    """
+    if not spec.calibrate:
+        return Ok(python)
+    path = folder / f"calibration-{spec.name.value}.json"
+    if not path.is_file():
+        argv, _ = render(CommandTemplate(spec.calibrate, ()), RenderContext(spec.python, spec.bin_dir, "", None, None, 0))
+        try:
+            done = subprocess.run(
+                ["taskset", "-c", str(pinning.worker_cpus[0]), *argv],
+                capture_output=True,
+                text=True,
+                timeout=CALIBRATION_TIMEOUT_S,
+                check=True,
+                cwd=spec.directory,
+            )
+            _ = path.write_text(done.stdout, encoding="utf-8")
+        except (OSError, subprocess.SubprocessError) as exc:
+            return Err(CalibrationFailed(f"{spec.name.value}: {exc!r}"))
+    try:
+        loops = int(json.loads(path.read_text(encoding="utf-8"))["cpu_loops"])
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        return Err(CalibrationFailed(f"{path}: {exc!r}"))
+    return Ok(Calibration(loops, python.cpu_native_rounds, python.target_ms))
 
 
 def _as_dict(calibration: Calibration) -> dict[str, int]:
