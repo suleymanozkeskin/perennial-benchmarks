@@ -1,365 +1,6 @@
 [
  {
-  "library": "ardiq",
-  "version": "1.2.1",
-  "chart": "no-work-100-per-process",
-  "mode": "coroutines",
-  "broker": "redis",
-  "round": 1,
-  "jobs": 20000,
-  "steady_jobs_per_s": 28615.81,
-  "whole_drain_jobs_per_s": 27257.21,
-  "lost": 0,
-  "duplicated": 0,
-  "worker_cpu_ms_per_job": 0.1497,
-  "broker_cpu_ms_per_job": 0.0345
- },
- {
-  "library": "ardiq",
-  "version": "1.2.1",
-  "chart": "no-work-100-per-process",
-  "mode": "coroutines",
-  "broker": "redis",
-  "round": 2,
-  "jobs": 20000,
-  "steady_jobs_per_s": 27105.6,
-  "whole_drain_jobs_per_s": 26694.87,
-  "lost": 0,
-  "duplicated": 0,
-  "worker_cpu_ms_per_job": 0.1512,
-  "broker_cpu_ms_per_job": 0.0354
- },
- {
-  "library": "ardiq",
-  "version": "1.2.1",
-  "chart": "no-work-100-per-process",
-  "mode": "coroutines",
-  "broker": "redis",
-  "round": 3,
-  "jobs": 20000,
-  "steady_jobs_per_s": 28216.05,
-  "whole_drain_jobs_per_s": 27814.91,
-  "lost": 0,
-  "duplicated": 0,
-  "worker_cpu_ms_per_job": 0.1486,
-  "broker_cpu_ms_per_job": 0.034
- },
- {
-  "library": "asynctasq",
-  "version": "1.7.0",
-  "chart": "no-work-100-per-process",
-  "mode": "coroutines",
-  "broker": "redis",
-  "round": 1,
-  "jobs": 20000,
-  "steady_jobs_per_s": 31692.59,
-  "whole_drain_jobs_per_s": 29291.14,
-  "lost": 0,
-  "duplicated": 0,
-  "worker_cpu_ms_per_job": 0.2504,
-  "broker_cpu_ms_per_job": 0.0279
- },
- {
-  "library": "asynctasq",
-  "version": "1.7.0",
-  "chart": "no-work-100-per-process",
-  "mode": "coroutines",
-  "broker": "redis",
-  "round": 2,
-  "jobs": 20000,
-  "steady_jobs_per_s": 30447.26,
-  "whole_drain_jobs_per_s": 29174.19,
-  "lost": 0,
-  "duplicated": 0,
-  "worker_cpu_ms_per_job": 0.2495,
-  "broker_cpu_ms_per_job": 0.0283
- },
- {
-  "library": "asynctasq",
-  "version": "1.7.0",
-  "chart": "no-work-100-per-process",
-  "mode": "coroutines",
-  "broker": "redis",
-  "round": 3,
-  "jobs": 20000,
-  "steady_jobs_per_s": 32860.62,
-  "whole_drain_jobs_per_s": 30330.17,
-  "lost": 0,
-  "duplicated": 0,
-  "worker_cpu_ms_per_job": 0.2435,
-  "broker_cpu_ms_per_job": 0.0252
- },
- {
-  "library": "celery",
-  "version": "5.7.0",
-  "chart": "no-work-100-per-process",
-  "mode": "gevent",
-  "broker": "redis",
-  "round": 1,
-  "jobs": 20000,
-  "steady_jobs_per_s": 2192.44,
-  "whole_drain_jobs_per_s": 2167.52,
-  "lost": 0,
-  "duplicated": 0,
-  "worker_cpu_ms_per_job": 3.6095,
-  "broker_cpu_ms_per_job": 0.2514
- },
- {
-  "library": "celery",
-  "version": "5.7.0",
-  "chart": "no-work-100-per-process",
-  "mode": "gevent",
-  "broker": "redis",
-  "round": 2,
-  "jobs": 20000,
-  "steady_jobs_per_s": 2231.89,
-  "whole_drain_jobs_per_s": 2221.49,
-  "lost": 0,
-  "duplicated": 0,
-  "worker_cpu_ms_per_job": 3.5371,
-  "broker_cpu_ms_per_job": 0.2568
- },
- {
-  "library": "celery",
-  "version": "5.7.0",
-  "chart": "no-work-100-per-process",
-  "mode": "gevent",
-  "broker": "redis",
-  "round": 3,
-  "jobs": 20000,
-  "steady_jobs_per_s": 2395.86,
-  "whole_drain_jobs_per_s": 2373.9,
-  "lost": 0,
-  "duplicated": 0,
-  "worker_cpu_ms_per_job": 3.2968,
-  "broker_cpu_ms_per_job": 0.2372
- },
- {
-  "library": "dramatiq",
-  "version": "2.2.1",
-  "chart": "no-work-100-per-process",
-  "mode": "gevent",
-  "broker": "redis",
-  "round": 1,
-  "jobs": 20000,
-  "steady_jobs_per_s": 21354.45,
-  "whole_drain_jobs_per_s": 17028.57,
-  "lost": 0,
-  "duplicated": 0,
-  "worker_cpu_ms_per_job": 0.4395,
-  "broker_cpu_ms_per_job": 0.0454
- },
- {
-  "library": "dramatiq",
-  "version": "2.2.1",
-  "chart": "no-work-100-per-process",
-  "mode": "gevent",
-  "broker": "redis",
-  "round": 2,
-  "jobs": 20000,
-  "steady_jobs_per_s": 21247.43,
-  "whole_drain_jobs_per_s": 16714.13,
-  "lost": 0,
-  "duplicated": 0,
-  "worker_cpu_ms_per_job": 0.4397,
-  "broker_cpu_ms_per_job": 0.0487
- },
- {
-  "library": "dramatiq",
-  "version": "2.2.1",
-  "chart": "no-work-100-per-process",
-  "mode": "gevent",
-  "broker": "redis",
-  "round": 3,
-  "jobs": 20000,
-  "steady_jobs_per_s": 20739.86,
-  "whole_drain_jobs_per_s": 16644.72,
-  "lost": 0,
-  "duplicated": 0,
-  "worker_cpu_ms_per_job": 0.4127,
-  "broker_cpu_ms_per_job": 0.0455
- },
- {
-  "library": "huey",
-  "version": "3.5.4",
-  "chart": "no-work-100-per-process",
-  "mode": "greenlets",
-  "broker": "redis",
-  "round": 1,
-  "jobs": 20000,
-  "steady_jobs_per_s": 18434.49,
-  "whole_drain_jobs_per_s": 17580.19,
-  "lost": 0,
-  "duplicated": 0,
-  "worker_cpu_ms_per_job": 0.4382,
-  "broker_cpu_ms_per_job": 0.0511
- },
- {
-  "library": "huey",
-  "version": "3.5.4",
-  "chart": "no-work-100-per-process",
-  "mode": "greenlets",
-  "broker": "redis",
-  "round": 2,
-  "jobs": 20000,
-  "steady_jobs_per_s": 18598.11,
-  "whole_drain_jobs_per_s": 17677.12,
-  "lost": 0,
-  "duplicated": 0,
-  "worker_cpu_ms_per_job": 0.4361,
-  "broker_cpu_ms_per_job": 0.0476
- },
- {
-  "library": "huey",
-  "version": "3.5.4",
-  "chart": "no-work-100-per-process",
-  "mode": "greenlets",
-  "broker": "redis",
-  "round": 3,
-  "jobs": 20000,
-  "steady_jobs_per_s": 17986.99,
-  "whole_drain_jobs_per_s": 17206.2,
-  "lost": 0,
-  "duplicated": 0,
-  "worker_cpu_ms_per_job": 0.4396,
-  "broker_cpu_ms_per_job": 0.0485
- },
- {
-  "library": "pgqueuer",
-  "version": "2.0.0",
-  "chart": "no-work-100-per-process",
-  "mode": "coroutines",
-  "broker": "postgres",
-  "round": 1,
-  "jobs": 20000,
-  "steady_jobs_per_s": 10389.25,
-  "whole_drain_jobs_per_s": 9707.05,
-  "lost": 0,
-  "duplicated": 0,
-  "worker_cpu_ms_per_job": 0.3986,
-  "broker_cpu_ms_per_job": 0.4971
- },
- {
-  "library": "pgqueuer",
-  "version": "2.0.0",
-  "chart": "no-work-100-per-process",
-  "mode": "coroutines",
-  "broker": "postgres",
-  "round": 2,
-  "jobs": 20000,
-  "steady_jobs_per_s": 10126.52,
-  "whole_drain_jobs_per_s": 9550.39,
-  "lost": 0,
-  "duplicated": 0,
-  "worker_cpu_ms_per_job": 0.3968,
-  "broker_cpu_ms_per_job": 0.5092
- },
- {
-  "library": "pgqueuer",
-  "version": "2.0.0",
-  "chart": "no-work-100-per-process",
-  "mode": "coroutines",
-  "broker": "postgres",
-  "round": 3,
-  "jobs": 20000,
-  "steady_jobs_per_s": 10669.94,
-  "whole_drain_jobs_per_s": 9961.09,
-  "lost": 0,
-  "duplicated": 0,
-  "worker_cpu_ms_per_job": 0.3831,
-  "broker_cpu_ms_per_job": 0.483
- },
- {
-  "library": "procrastinate",
-  "version": "3.11.0",
-  "chart": "no-work-100-per-process",
-  "mode": "coroutines",
-  "broker": "postgres",
-  "round": 1,
-  "jobs": 20000,
-  "steady_jobs_per_s": 4126.17,
-  "whole_drain_jobs_per_s": 4072.81,
-  "lost": 0,
-  "duplicated": 0,
-  "worker_cpu_ms_per_job": 0.9286,
-  "broker_cpu_ms_per_job": 0.8638
- },
- {
-  "library": "procrastinate",
-  "version": "3.11.0",
-  "chart": "no-work-100-per-process",
-  "mode": "coroutines",
-  "broker": "postgres",
-  "round": 2,
-  "jobs": 20000,
-  "steady_jobs_per_s": 4068.28,
-  "whole_drain_jobs_per_s": 3992.86,
-  "lost": 0,
-  "duplicated": 0,
-  "worker_cpu_ms_per_job": 0.9368,
-  "broker_cpu_ms_per_job": 0.8624
- },
- {
-  "library": "procrastinate",
-  "version": "3.11.0",
-  "chart": "no-work-100-per-process",
-  "mode": "coroutines",
-  "broker": "postgres",
-  "round": 3,
-  "jobs": 20000,
-  "steady_jobs_per_s": 4059.14,
-  "whole_drain_jobs_per_s": 4011.47,
-  "lost": 0,
-  "duplicated": 0,
-  "worker_cpu_ms_per_job": 0.9277,
-  "broker_cpu_ms_per_job": 0.8611
- },
- {
-  "library": "taskiq",
-  "version": "0.13.0",
-  "chart": "no-work-100-per-process",
-  "mode": "coroutines",
-  "broker": "redis",
-  "round": 1,
-  "jobs": 20000,
-  "steady_jobs_per_s": 12073.3,
-  "whole_drain_jobs_per_s": 11717.06,
-  "lost": 0,
-  "duplicated": 0,
-  "worker_cpu_ms_per_job": 0.664,
-  "broker_cpu_ms_per_job": 0.0356
- },
- {
-  "library": "taskiq",
-  "version": "0.13.0",
-  "chart": "no-work-100-per-process",
-  "mode": "coroutines",
-  "broker": "redis",
-  "round": 2,
-  "jobs": 20000,
-  "steady_jobs_per_s": 12096.74,
-  "whole_drain_jobs_per_s": 11761.77,
-  "lost": 0,
-  "duplicated": 0,
-  "worker_cpu_ms_per_job": 0.6561,
-  "broker_cpu_ms_per_job": 0.0306
- },
- {
-  "library": "taskiq",
-  "version": "0.13.0",
-  "chart": "no-work-100-per-process",
-  "mode": "coroutines",
-  "broker": "redis",
-  "round": 3,
-  "jobs": 20000,
-  "steady_jobs_per_s": 12032.49,
-  "whole_drain_jobs_per_s": 11394.07,
-  "lost": 0,
-  "duplicated": 0,
-  "worker_cpu_ms_per_job": 0.6744,
-  "broker_cpu_ms_per_job": 0.0374
- },
- {
+  "window": "earlier campaign",
   "library": "ardiq",
   "version": "1.2.1",
   "chart": "mixed-io-and-cpu",
@@ -375,6 +16,7 @@
   "broker_cpu_ms_per_job": 0.2572
  },
  {
+  "window": "earlier campaign",
   "library": "ardiq",
   "version": "1.2.1",
   "chart": "mixed-io-and-cpu",
@@ -390,6 +32,7 @@
   "broker_cpu_ms_per_job": 0.2482
  },
  {
+  "window": "earlier campaign",
   "library": "ardiq",
   "version": "1.2.1",
   "chart": "mixed-io-and-cpu",
@@ -405,6 +48,7 @@
   "broker_cpu_ms_per_job": 0.2515
  },
  {
+  "window": "earlier campaign",
   "library": "asynctasq",
   "version": "1.7.0",
   "chart": "mixed-io-and-cpu",
@@ -420,6 +64,7 @@
   "broker_cpu_ms_per_job": 0.129
  },
  {
+  "window": "earlier campaign",
   "library": "asynctasq",
   "version": "1.7.0",
   "chart": "mixed-io-and-cpu",
@@ -435,6 +80,7 @@
   "broker_cpu_ms_per_job": 0.1292
  },
  {
+  "window": "earlier campaign",
   "library": "asynctasq",
   "version": "1.7.0",
   "chart": "mixed-io-and-cpu",
@@ -450,6 +96,7 @@
   "broker_cpu_ms_per_job": 0.1273
  },
  {
+  "window": "earlier campaign",
   "library": "celery",
   "version": "5.7.0",
   "chart": "mixed-io-and-cpu",
@@ -465,6 +112,7 @@
   "broker_cpu_ms_per_job": 0.5054
  },
  {
+  "window": "earlier campaign",
   "library": "celery",
   "version": "5.7.0",
   "chart": "mixed-io-and-cpu",
@@ -480,6 +128,7 @@
   "broker_cpu_ms_per_job": 0.4837
  },
  {
+  "window": "earlier campaign",
   "library": "celery",
   "version": "5.7.0",
   "chart": "mixed-io-and-cpu",
@@ -495,6 +144,7 @@
   "broker_cpu_ms_per_job": 0.4933
  },
  {
+  "window": "earlier campaign",
   "library": "dramatiq",
   "version": "2.2.1",
   "chart": "mixed-io-and-cpu",
@@ -510,6 +160,7 @@
   "broker_cpu_ms_per_job": 0.178
  },
  {
+  "window": "earlier campaign",
   "library": "dramatiq",
   "version": "2.2.1",
   "chart": "mixed-io-and-cpu",
@@ -525,6 +176,7 @@
   "broker_cpu_ms_per_job": 0.1789
  },
  {
+  "window": "earlier campaign",
   "library": "dramatiq",
   "version": "2.2.1",
   "chart": "mixed-io-and-cpu",
@@ -540,6 +192,7 @@
   "broker_cpu_ms_per_job": 0.1706
  },
  {
+  "window": "earlier campaign",
   "library": "huey",
   "version": "3.5.4",
   "chart": "mixed-io-and-cpu",
@@ -555,6 +208,7 @@
   "broker_cpu_ms_per_job": 0.1823
  },
  {
+  "window": "earlier campaign",
   "library": "huey",
   "version": "3.5.4",
   "chart": "mixed-io-and-cpu",
@@ -570,6 +224,7 @@
   "broker_cpu_ms_per_job": 0.1842
  },
  {
+  "window": "earlier campaign",
   "library": "huey",
   "version": "3.5.4",
   "chart": "mixed-io-and-cpu",
@@ -585,6 +240,55 @@
   "broker_cpu_ms_per_job": 0.1813
  },
  {
+  "window": "2026-12-23",
+  "library": "pgqueuer",
+  "version": "2.0.0",
+  "chart": "mixed-io-and-cpu",
+  "mode": "coroutines + worker processes",
+  "broker": "postgres",
+  "round": 1,
+  "jobs": 20000,
+  "steady_jobs_per_s": 941.02,
+  "whole_drain_jobs_per_s": 454.19,
+  "lost": 0,
+  "duplicated": 0,
+  "worker_cpu_ms_per_job": 17.2876,
+  "broker_cpu_ms_per_job": 1.2421
+ },
+ {
+  "window": "2026-12-23",
+  "library": "pgqueuer",
+  "version": "2.0.0",
+  "chart": "mixed-io-and-cpu",
+  "mode": "coroutines + worker processes",
+  "broker": "postgres",
+  "round": 2,
+  "jobs": 20000,
+  "steady_jobs_per_s": 951.65,
+  "whole_drain_jobs_per_s": 439.47,
+  "lost": 0,
+  "duplicated": 0,
+  "worker_cpu_ms_per_job": 16.3893,
+  "broker_cpu_ms_per_job": 1.0038
+ },
+ {
+  "window": "2026-12-23",
+  "library": "pgqueuer",
+  "version": "2.0.0",
+  "chart": "mixed-io-and-cpu",
+  "mode": "coroutines + worker processes",
+  "broker": "postgres",
+  "round": 3,
+  "jobs": 20000,
+  "steady_jobs_per_s": 950.19,
+  "whole_drain_jobs_per_s": 417.22,
+  "lost": 0,
+  "duplicated": 0,
+  "worker_cpu_ms_per_job": 15.5413,
+  "broker_cpu_ms_per_job": 1.0376
+ },
+ {
+  "window": "earlier campaign",
   "library": "pgqueuer",
   "version": "2.0.0",
   "chart": "mixed-io-and-cpu",
@@ -600,6 +304,7 @@
   "broker_cpu_ms_per_job": 1.8007
  },
  {
+  "window": "earlier campaign",
   "library": "pgqueuer",
   "version": "2.0.0",
   "chart": "mixed-io-and-cpu",
@@ -615,6 +320,7 @@
   "broker_cpu_ms_per_job": 1.6075
  },
  {
+  "window": "earlier campaign",
   "library": "pgqueuer",
   "version": "2.0.0",
   "chart": "mixed-io-and-cpu",
@@ -630,6 +336,55 @@
   "broker_cpu_ms_per_job": 1.8401
  },
  {
+  "window": "2026-12-23",
+  "library": "procrastinate",
+  "version": "3.11.0",
+  "chart": "mixed-io-and-cpu",
+  "mode": "coroutines + worker processes",
+  "broker": "postgres",
+  "round": 1,
+  "jobs": 20000,
+  "steady_jobs_per_s": 406.74,
+  "whole_drain_jobs_per_s": 408.14,
+  "lost": 0,
+  "duplicated": 0,
+  "worker_cpu_ms_per_job": 17.5667,
+  "broker_cpu_ms_per_job": 1.162
+ },
+ {
+  "window": "2026-12-23",
+  "library": "procrastinate",
+  "version": "3.11.0",
+  "chart": "mixed-io-and-cpu",
+  "mode": "coroutines + worker processes",
+  "broker": "postgres",
+  "round": 2,
+  "jobs": 20000,
+  "steady_jobs_per_s": 410.41,
+  "whole_drain_jobs_per_s": 408.81,
+  "lost": 0,
+  "duplicated": 0,
+  "worker_cpu_ms_per_job": 17.5127,
+  "broker_cpu_ms_per_job": 1.1546
+ },
+ {
+  "window": "2026-12-23",
+  "library": "procrastinate",
+  "version": "3.11.0",
+  "chart": "mixed-io-and-cpu",
+  "mode": "coroutines + worker processes",
+  "broker": "postgres",
+  "round": 3,
+  "jobs": 20000,
+  "steady_jobs_per_s": 402.59,
+  "whole_drain_jobs_per_s": 404.98,
+  "lost": 0,
+  "duplicated": 0,
+  "worker_cpu_ms_per_job": 17.6486,
+  "broker_cpu_ms_per_job": 1.1544
+ },
+ {
+  "window": "earlier campaign",
   "library": "procrastinate",
   "version": "3.11.0",
   "chart": "mixed-io-and-cpu",
@@ -645,6 +400,7 @@
   "broker_cpu_ms_per_job": 1.8725
  },
  {
+  "window": "earlier campaign",
   "library": "procrastinate",
   "version": "3.11.0",
   "chart": "mixed-io-and-cpu",
@@ -660,6 +416,7 @@
   "broker_cpu_ms_per_job": 1.7689
  },
  {
+  "window": "earlier campaign",
   "library": "procrastinate",
   "version": "3.11.0",
   "chart": "mixed-io-and-cpu",
@@ -675,6 +432,7 @@
   "broker_cpu_ms_per_job": 1.8934
  },
  {
+  "window": "earlier campaign",
   "library": "rq",
   "version": "3.0.0",
   "chart": "mixed-io-and-cpu",
@@ -690,6 +448,7 @@
   "broker_cpu_ms_per_job": 1.1632
  },
  {
+  "window": "earlier campaign",
   "library": "rq",
   "version": "3.0.0",
   "chart": "mixed-io-and-cpu",
@@ -705,6 +464,7 @@
   "broker_cpu_ms_per_job": 1.2015
  },
  {
+  "window": "earlier campaign",
   "library": "rq",
   "version": "3.0.0",
   "chart": "mixed-io-and-cpu",
@@ -720,6 +480,7 @@
   "broker_cpu_ms_per_job": 1.1417
  },
  {
+  "window": "earlier campaign",
   "library": "taskiq",
   "version": "0.13.0",
   "chart": "mixed-io-and-cpu",
@@ -735,6 +496,7 @@
   "broker_cpu_ms_per_job": 0.1241
  },
  {
+  "window": "earlier campaign",
   "library": "taskiq",
   "version": "0.13.0",
   "chart": "mixed-io-and-cpu",
@@ -750,6 +512,7 @@
   "broker_cpu_ms_per_job": 0.1192
  },
  {
+  "window": "earlier campaign",
   "library": "taskiq",
   "version": "0.13.0",
   "chart": "mixed-io-and-cpu",
@@ -765,6 +528,7 @@
   "broker_cpu_ms_per_job": 0.1154
  },
  {
+  "window": "earlier campaign",
   "library": "ardiq",
   "version": "1.2.1",
   "chart": "no-work-1-per-process",
@@ -780,6 +544,7 @@
   "broker_cpu_ms_per_job": 0.1612
  },
  {
+  "window": "earlier campaign",
   "library": "ardiq",
   "version": "1.2.1",
   "chart": "no-work-1-per-process",
@@ -795,6 +560,7 @@
   "broker_cpu_ms_per_job": 0.1391
  },
  {
+  "window": "earlier campaign",
   "library": "ardiq",
   "version": "1.2.1",
   "chart": "no-work-1-per-process",
@@ -810,6 +576,7 @@
   "broker_cpu_ms_per_job": 0.1582
  },
  {
+  "window": "earlier campaign",
   "library": "ardiq",
   "version": "1.2.1",
   "chart": "no-work-1-per-process",
@@ -825,6 +592,7 @@
   "broker_cpu_ms_per_job": 0.1692
  },
  {
+  "window": "earlier campaign",
   "library": "ardiq",
   "version": "1.2.1",
   "chart": "no-work-1-per-process",
@@ -840,6 +608,7 @@
   "broker_cpu_ms_per_job": 0.1625
  },
  {
+  "window": "earlier campaign",
   "library": "ardiq",
   "version": "1.2.1",
   "chart": "no-work-1-per-process",
@@ -855,6 +624,7 @@
   "broker_cpu_ms_per_job": 0.1599
  },
  {
+  "window": "earlier campaign",
   "library": "asynctasq",
   "version": "1.7.0",
   "chart": "no-work-1-per-process",
@@ -870,6 +640,7 @@
   "broker_cpu_ms_per_job": 0.0936
  },
  {
+  "window": "earlier campaign",
   "library": "asynctasq",
   "version": "1.7.0",
   "chart": "no-work-1-per-process",
@@ -885,6 +656,7 @@
   "broker_cpu_ms_per_job": 0.0962
  },
  {
+  "window": "earlier campaign",
   "library": "asynctasq",
   "version": "1.7.0",
   "chart": "no-work-1-per-process",
@@ -900,6 +672,7 @@
   "broker_cpu_ms_per_job": 0.0929
  },
  {
+  "window": "earlier campaign",
   "library": "asynctasq",
   "version": "1.7.0",
   "chart": "no-work-1-per-process",
@@ -915,6 +688,7 @@
   "broker_cpu_ms_per_job": 0.0908
  },
  {
+  "window": "earlier campaign",
   "library": "asynctasq",
   "version": "1.7.0",
   "chart": "no-work-1-per-process",
@@ -930,6 +704,7 @@
   "broker_cpu_ms_per_job": 0.0953
  },
  {
+  "window": "earlier campaign",
   "library": "asynctasq",
   "version": "1.7.0",
   "chart": "no-work-1-per-process",
@@ -945,6 +720,7 @@
   "broker_cpu_ms_per_job": 0.0912
  },
  {
+  "window": "earlier campaign",
   "library": "celery",
   "version": "5.7.0",
   "chart": "no-work-1-per-process",
@@ -960,6 +736,7 @@
   "broker_cpu_ms_per_job": 0.2367
  },
  {
+  "window": "earlier campaign",
   "library": "celery",
   "version": "5.7.0",
   "chart": "no-work-1-per-process",
@@ -975,6 +752,7 @@
   "broker_cpu_ms_per_job": 0.242
  },
  {
+  "window": "earlier campaign",
   "library": "celery",
   "version": "5.7.0",
   "chart": "no-work-1-per-process",
@@ -990,6 +768,7 @@
   "broker_cpu_ms_per_job": 0.2541
  },
  {
+  "window": "earlier campaign",
   "library": "dramatiq",
   "version": "2.2.1",
   "chart": "no-work-1-per-process",
@@ -1005,6 +784,7 @@
   "broker_cpu_ms_per_job": 0.1729
  },
  {
+  "window": "earlier campaign",
   "library": "dramatiq",
   "version": "2.2.1",
   "chart": "no-work-1-per-process",
@@ -1020,6 +800,7 @@
   "broker_cpu_ms_per_job": 0.1722
  },
  {
+  "window": "earlier campaign",
   "library": "dramatiq",
   "version": "2.2.1",
   "chart": "no-work-1-per-process",
@@ -1035,6 +816,7 @@
   "broker_cpu_ms_per_job": 0.1686
  },
  {
+  "window": "earlier campaign",
   "library": "huey",
   "version": "3.5.4",
   "chart": "no-work-1-per-process",
@@ -1050,6 +832,7 @@
   "broker_cpu_ms_per_job": 0.0871
  },
  {
+  "window": "earlier campaign",
   "library": "huey",
   "version": "3.5.4",
   "chart": "no-work-1-per-process",
@@ -1065,6 +848,7 @@
   "broker_cpu_ms_per_job": 0.0856
  },
  {
+  "window": "earlier campaign",
   "library": "huey",
   "version": "3.5.4",
   "chart": "no-work-1-per-process",
@@ -1080,6 +864,55 @@
   "broker_cpu_ms_per_job": 0.0893
  },
  {
+  "window": "2026-12-23",
+  "library": "pgqueuer",
+  "version": "2.0.0",
+  "chart": "no-work-1-per-process",
+  "mode": "worker processes",
+  "broker": "postgres",
+  "round": 1,
+  "jobs": 20000,
+  "steady_jobs_per_s": 1177.49,
+  "whole_drain_jobs_per_s": 1167.01,
+  "lost": 0,
+  "duplicated": 0,
+  "worker_cpu_ms_per_job": 1.5776,
+  "broker_cpu_ms_per_job": 4.5361
+ },
+ {
+  "window": "2026-12-23",
+  "library": "pgqueuer",
+  "version": "2.0.0",
+  "chart": "no-work-1-per-process",
+  "mode": "worker processes",
+  "broker": "postgres",
+  "round": 2,
+  "jobs": 20000,
+  "steady_jobs_per_s": 1263.55,
+  "whole_drain_jobs_per_s": 1259.41,
+  "lost": 0,
+  "duplicated": 0,
+  "worker_cpu_ms_per_job": 1.5161,
+  "broker_cpu_ms_per_job": 4.1516
+ },
+ {
+  "window": "2026-12-23",
+  "library": "pgqueuer",
+  "version": "2.0.0",
+  "chart": "no-work-1-per-process",
+  "mode": "worker processes",
+  "broker": "postgres",
+  "round": 3,
+  "jobs": 20000,
+  "steady_jobs_per_s": 1239.76,
+  "whole_drain_jobs_per_s": 1237.35,
+  "lost": 0,
+  "duplicated": 0,
+  "worker_cpu_ms_per_job": 1.5061,
+  "broker_cpu_ms_per_job": 4.2183
+ },
+ {
+  "window": "earlier campaign",
   "library": "pgqueuer",
   "version": "2.0.0",
   "chart": "no-work-1-per-process",
@@ -1095,6 +928,7 @@
   "broker_cpu_ms_per_job": 4.0778
  },
  {
+  "window": "earlier campaign",
   "library": "pgqueuer",
   "version": "2.0.0",
   "chart": "no-work-1-per-process",
@@ -1110,6 +944,7 @@
   "broker_cpu_ms_per_job": 3.9847
  },
  {
+  "window": "earlier campaign",
   "library": "pgqueuer",
   "version": "2.0.0",
   "chart": "no-work-1-per-process",
@@ -1125,6 +960,55 @@
   "broker_cpu_ms_per_job": 3.952
  },
  {
+  "window": "2026-12-23",
+  "library": "procrastinate",
+  "version": "3.11.0",
+  "chart": "no-work-1-per-process",
+  "mode": "worker processes",
+  "broker": "postgres",
+  "round": 1,
+  "jobs": 20000,
+  "steady_jobs_per_s": 2872.97,
+  "whole_drain_jobs_per_s": 2868.07,
+  "lost": 0,
+  "duplicated": 0,
+  "worker_cpu_ms_per_job": 1.0719,
+  "broker_cpu_ms_per_job": 1.2552
+ },
+ {
+  "window": "2026-12-23",
+  "library": "procrastinate",
+  "version": "3.11.0",
+  "chart": "no-work-1-per-process",
+  "mode": "worker processes",
+  "broker": "postgres",
+  "round": 2,
+  "jobs": 20000,
+  "steady_jobs_per_s": 2925.25,
+  "whole_drain_jobs_per_s": 2922.52,
+  "lost": 0,
+  "duplicated": 0,
+  "worker_cpu_ms_per_job": 1.0311,
+  "broker_cpu_ms_per_job": 1.2338
+ },
+ {
+  "window": "2026-12-23",
+  "library": "procrastinate",
+  "version": "3.11.0",
+  "chart": "no-work-1-per-process",
+  "mode": "worker processes",
+  "broker": "postgres",
+  "round": 3,
+  "jobs": 20000,
+  "steady_jobs_per_s": 2885.73,
+  "whole_drain_jobs_per_s": 2865.46,
+  "lost": 0,
+  "duplicated": 0,
+  "worker_cpu_ms_per_job": 1.0586,
+  "broker_cpu_ms_per_job": 1.2761
+ },
+ {
+  "window": "earlier campaign",
   "library": "procrastinate",
   "version": "3.11.0",
   "chart": "no-work-1-per-process",
@@ -1140,6 +1024,7 @@
   "broker_cpu_ms_per_job": 0.8448
  },
  {
+  "window": "earlier campaign",
   "library": "procrastinate",
   "version": "3.11.0",
   "chart": "no-work-1-per-process",
@@ -1155,6 +1040,7 @@
   "broker_cpu_ms_per_job": 1.1458
  },
  {
+  "window": "earlier campaign",
   "library": "procrastinate",
   "version": "3.11.0",
   "chart": "no-work-1-per-process",
@@ -1170,6 +1056,7 @@
   "broker_cpu_ms_per_job": 0.8269
  },
  {
+  "window": "earlier campaign",
   "library": "procrastinate",
   "version": "3.11.0",
   "chart": "no-work-1-per-process",
@@ -1185,6 +1072,7 @@
   "broker_cpu_ms_per_job": 0.8413
  },
  {
+  "window": "earlier campaign",
   "library": "procrastinate",
   "version": "3.11.0",
   "chart": "no-work-1-per-process",
@@ -1200,6 +1088,7 @@
   "broker_cpu_ms_per_job": 0.8674
  },
  {
+  "window": "earlier campaign",
   "library": "procrastinate",
   "version": "3.11.0",
   "chart": "no-work-1-per-process",
@@ -1215,6 +1104,7 @@
   "broker_cpu_ms_per_job": 0.8374
  },
  {
+  "window": "earlier campaign",
   "library": "rq",
   "version": "3.0.0",
   "chart": "no-work-1-per-process",
@@ -1230,6 +1120,7 @@
   "broker_cpu_ms_per_job": 0.7699
  },
  {
+  "window": "earlier campaign",
   "library": "rq",
   "version": "3.0.0",
   "chart": "no-work-1-per-process",
@@ -1245,6 +1136,7 @@
   "broker_cpu_ms_per_job": 0.725
  },
  {
+  "window": "earlier campaign",
   "library": "rq",
   "version": "3.0.0",
   "chart": "no-work-1-per-process",
@@ -1260,6 +1152,7 @@
   "broker_cpu_ms_per_job": 0.714
  },
  {
+  "window": "earlier campaign",
   "library": "taskiq",
   "version": "0.13.0",
   "chart": "no-work-1-per-process",
@@ -1275,6 +1168,7 @@
   "broker_cpu_ms_per_job": 0.1098
  },
  {
+  "window": "earlier campaign",
   "library": "taskiq",
   "version": "0.13.0",
   "chart": "no-work-1-per-process",
@@ -1290,6 +1184,7 @@
   "broker_cpu_ms_per_job": 0.107
  },
  {
+  "window": "earlier campaign",
   "library": "taskiq",
   "version": "0.13.0",
   "chart": "no-work-1-per-process",
@@ -1303,5 +1198,485 @@
   "duplicated": 0,
   "worker_cpu_ms_per_job": 1.3989,
   "broker_cpu_ms_per_job": 0.1058
+ },
+ {
+  "window": "earlier campaign",
+  "library": "ardiq",
+  "version": "1.2.1",
+  "chart": "no-work-100-per-process",
+  "mode": "coroutines",
+  "broker": "redis",
+  "round": 1,
+  "jobs": 20000,
+  "steady_jobs_per_s": 28615.81,
+  "whole_drain_jobs_per_s": 27257.21,
+  "lost": 0,
+  "duplicated": 0,
+  "worker_cpu_ms_per_job": 0.1497,
+  "broker_cpu_ms_per_job": 0.0345
+ },
+ {
+  "window": "earlier campaign",
+  "library": "ardiq",
+  "version": "1.2.1",
+  "chart": "no-work-100-per-process",
+  "mode": "coroutines",
+  "broker": "redis",
+  "round": 2,
+  "jobs": 20000,
+  "steady_jobs_per_s": 27105.6,
+  "whole_drain_jobs_per_s": 26694.87,
+  "lost": 0,
+  "duplicated": 0,
+  "worker_cpu_ms_per_job": 0.1512,
+  "broker_cpu_ms_per_job": 0.0354
+ },
+ {
+  "window": "earlier campaign",
+  "library": "ardiq",
+  "version": "1.2.1",
+  "chart": "no-work-100-per-process",
+  "mode": "coroutines",
+  "broker": "redis",
+  "round": 3,
+  "jobs": 20000,
+  "steady_jobs_per_s": 28216.05,
+  "whole_drain_jobs_per_s": 27814.91,
+  "lost": 0,
+  "duplicated": 0,
+  "worker_cpu_ms_per_job": 0.1486,
+  "broker_cpu_ms_per_job": 0.034
+ },
+ {
+  "window": "earlier campaign",
+  "library": "asynctasq",
+  "version": "1.7.0",
+  "chart": "no-work-100-per-process",
+  "mode": "coroutines",
+  "broker": "redis",
+  "round": 1,
+  "jobs": 20000,
+  "steady_jobs_per_s": 31692.59,
+  "whole_drain_jobs_per_s": 29291.14,
+  "lost": 0,
+  "duplicated": 0,
+  "worker_cpu_ms_per_job": 0.2504,
+  "broker_cpu_ms_per_job": 0.0279
+ },
+ {
+  "window": "earlier campaign",
+  "library": "asynctasq",
+  "version": "1.7.0",
+  "chart": "no-work-100-per-process",
+  "mode": "coroutines",
+  "broker": "redis",
+  "round": 2,
+  "jobs": 20000,
+  "steady_jobs_per_s": 30447.26,
+  "whole_drain_jobs_per_s": 29174.19,
+  "lost": 0,
+  "duplicated": 0,
+  "worker_cpu_ms_per_job": 0.2495,
+  "broker_cpu_ms_per_job": 0.0283
+ },
+ {
+  "window": "earlier campaign",
+  "library": "asynctasq",
+  "version": "1.7.0",
+  "chart": "no-work-100-per-process",
+  "mode": "coroutines",
+  "broker": "redis",
+  "round": 3,
+  "jobs": 20000,
+  "steady_jobs_per_s": 32860.62,
+  "whole_drain_jobs_per_s": 30330.17,
+  "lost": 0,
+  "duplicated": 0,
+  "worker_cpu_ms_per_job": 0.2435,
+  "broker_cpu_ms_per_job": 0.0252
+ },
+ {
+  "window": "earlier campaign",
+  "library": "celery",
+  "version": "5.7.0",
+  "chart": "no-work-100-per-process",
+  "mode": "gevent",
+  "broker": "redis",
+  "round": 1,
+  "jobs": 20000,
+  "steady_jobs_per_s": 2192.44,
+  "whole_drain_jobs_per_s": 2167.52,
+  "lost": 0,
+  "duplicated": 0,
+  "worker_cpu_ms_per_job": 3.6095,
+  "broker_cpu_ms_per_job": 0.2514
+ },
+ {
+  "window": "earlier campaign",
+  "library": "celery",
+  "version": "5.7.0",
+  "chart": "no-work-100-per-process",
+  "mode": "gevent",
+  "broker": "redis",
+  "round": 2,
+  "jobs": 20000,
+  "steady_jobs_per_s": 2231.89,
+  "whole_drain_jobs_per_s": 2221.49,
+  "lost": 0,
+  "duplicated": 0,
+  "worker_cpu_ms_per_job": 3.5371,
+  "broker_cpu_ms_per_job": 0.2568
+ },
+ {
+  "window": "earlier campaign",
+  "library": "celery",
+  "version": "5.7.0",
+  "chart": "no-work-100-per-process",
+  "mode": "gevent",
+  "broker": "redis",
+  "round": 3,
+  "jobs": 20000,
+  "steady_jobs_per_s": 2395.86,
+  "whole_drain_jobs_per_s": 2373.9,
+  "lost": 0,
+  "duplicated": 0,
+  "worker_cpu_ms_per_job": 3.2968,
+  "broker_cpu_ms_per_job": 0.2372
+ },
+ {
+  "window": "earlier campaign",
+  "library": "dramatiq",
+  "version": "2.2.1",
+  "chart": "no-work-100-per-process",
+  "mode": "gevent",
+  "broker": "redis",
+  "round": 1,
+  "jobs": 20000,
+  "steady_jobs_per_s": 21354.45,
+  "whole_drain_jobs_per_s": 17028.57,
+  "lost": 0,
+  "duplicated": 0,
+  "worker_cpu_ms_per_job": 0.4395,
+  "broker_cpu_ms_per_job": 0.0454
+ },
+ {
+  "window": "earlier campaign",
+  "library": "dramatiq",
+  "version": "2.2.1",
+  "chart": "no-work-100-per-process",
+  "mode": "gevent",
+  "broker": "redis",
+  "round": 2,
+  "jobs": 20000,
+  "steady_jobs_per_s": 21247.43,
+  "whole_drain_jobs_per_s": 16714.13,
+  "lost": 0,
+  "duplicated": 0,
+  "worker_cpu_ms_per_job": 0.4397,
+  "broker_cpu_ms_per_job": 0.0487
+ },
+ {
+  "window": "earlier campaign",
+  "library": "dramatiq",
+  "version": "2.2.1",
+  "chart": "no-work-100-per-process",
+  "mode": "gevent",
+  "broker": "redis",
+  "round": 3,
+  "jobs": 20000,
+  "steady_jobs_per_s": 20739.86,
+  "whole_drain_jobs_per_s": 16644.72,
+  "lost": 0,
+  "duplicated": 0,
+  "worker_cpu_ms_per_job": 0.4127,
+  "broker_cpu_ms_per_job": 0.0455
+ },
+ {
+  "window": "earlier campaign",
+  "library": "huey",
+  "version": "3.5.4",
+  "chart": "no-work-100-per-process",
+  "mode": "greenlets",
+  "broker": "redis",
+  "round": 1,
+  "jobs": 20000,
+  "steady_jobs_per_s": 18434.49,
+  "whole_drain_jobs_per_s": 17580.19,
+  "lost": 0,
+  "duplicated": 0,
+  "worker_cpu_ms_per_job": 0.4382,
+  "broker_cpu_ms_per_job": 0.0511
+ },
+ {
+  "window": "earlier campaign",
+  "library": "huey",
+  "version": "3.5.4",
+  "chart": "no-work-100-per-process",
+  "mode": "greenlets",
+  "broker": "redis",
+  "round": 2,
+  "jobs": 20000,
+  "steady_jobs_per_s": 18598.11,
+  "whole_drain_jobs_per_s": 17677.12,
+  "lost": 0,
+  "duplicated": 0,
+  "worker_cpu_ms_per_job": 0.4361,
+  "broker_cpu_ms_per_job": 0.0476
+ },
+ {
+  "window": "earlier campaign",
+  "library": "huey",
+  "version": "3.5.4",
+  "chart": "no-work-100-per-process",
+  "mode": "greenlets",
+  "broker": "redis",
+  "round": 3,
+  "jobs": 20000,
+  "steady_jobs_per_s": 17986.99,
+  "whole_drain_jobs_per_s": 17206.2,
+  "lost": 0,
+  "duplicated": 0,
+  "worker_cpu_ms_per_job": 0.4396,
+  "broker_cpu_ms_per_job": 0.0485
+ },
+ {
+  "window": "2026-12-23",
+  "library": "pgqueuer",
+  "version": "2.0.0",
+  "chart": "no-work-100-per-process",
+  "mode": "coroutines",
+  "broker": "postgres",
+  "round": 1,
+  "jobs": 20000,
+  "steady_jobs_per_s": 11449.07,
+  "whole_drain_jobs_per_s": 10159.53,
+  "lost": 0,
+  "duplicated": 0,
+  "worker_cpu_ms_per_job": 0.1843,
+  "broker_cpu_ms_per_job": 0.5235
+ },
+ {
+  "window": "2026-12-23",
+  "library": "pgqueuer",
+  "version": "2.0.0",
+  "chart": "no-work-100-per-process",
+  "mode": "coroutines",
+  "broker": "postgres",
+  "round": 2,
+  "jobs": 20000,
+  "steady_jobs_per_s": 11266.25,
+  "whole_drain_jobs_per_s": 9998.53,
+  "lost": 0,
+  "duplicated": 0,
+  "worker_cpu_ms_per_job": 0.1968,
+  "broker_cpu_ms_per_job": 0.5417
+ },
+ {
+  "window": "2026-12-23",
+  "library": "pgqueuer",
+  "version": "2.0.0",
+  "chart": "no-work-100-per-process",
+  "mode": "coroutines",
+  "broker": "postgres",
+  "round": 3,
+  "jobs": 20000,
+  "steady_jobs_per_s": 11702.57,
+  "whole_drain_jobs_per_s": 9990.78,
+  "lost": 0,
+  "duplicated": 0,
+  "worker_cpu_ms_per_job": 0.2037,
+  "broker_cpu_ms_per_job": 0.5423
+ },
+ {
+  "window": "earlier campaign",
+  "library": "pgqueuer",
+  "version": "2.0.0",
+  "chart": "no-work-100-per-process",
+  "mode": "coroutines",
+  "broker": "postgres",
+  "round": 1,
+  "jobs": 20000,
+  "steady_jobs_per_s": 10389.25,
+  "whole_drain_jobs_per_s": 9707.05,
+  "lost": 0,
+  "duplicated": 0,
+  "worker_cpu_ms_per_job": 0.3986,
+  "broker_cpu_ms_per_job": 0.4971
+ },
+ {
+  "window": "earlier campaign",
+  "library": "pgqueuer",
+  "version": "2.0.0",
+  "chart": "no-work-100-per-process",
+  "mode": "coroutines",
+  "broker": "postgres",
+  "round": 2,
+  "jobs": 20000,
+  "steady_jobs_per_s": 10126.52,
+  "whole_drain_jobs_per_s": 9550.39,
+  "lost": 0,
+  "duplicated": 0,
+  "worker_cpu_ms_per_job": 0.3968,
+  "broker_cpu_ms_per_job": 0.5092
+ },
+ {
+  "window": "earlier campaign",
+  "library": "pgqueuer",
+  "version": "2.0.0",
+  "chart": "no-work-100-per-process",
+  "mode": "coroutines",
+  "broker": "postgres",
+  "round": 3,
+  "jobs": 20000,
+  "steady_jobs_per_s": 10669.94,
+  "whole_drain_jobs_per_s": 9961.09,
+  "lost": 0,
+  "duplicated": 0,
+  "worker_cpu_ms_per_job": 0.3831,
+  "broker_cpu_ms_per_job": 0.483
+ },
+ {
+  "window": "2026-12-23",
+  "library": "procrastinate",
+  "version": "3.11.0",
+  "chart": "no-work-100-per-process",
+  "mode": "coroutines",
+  "broker": "postgres",
+  "round": 1,
+  "jobs": 20000,
+  "steady_jobs_per_s": 3401.3,
+  "whole_drain_jobs_per_s": 3370.51,
+  "lost": 0,
+  "duplicated": 0,
+  "worker_cpu_ms_per_job": 0.9863,
+  "broker_cpu_ms_per_job": 1.2909
+ },
+ {
+  "window": "2026-12-23",
+  "library": "procrastinate",
+  "version": "3.11.0",
+  "chart": "no-work-100-per-process",
+  "mode": "coroutines",
+  "broker": "postgres",
+  "round": 2,
+  "jobs": 20000,
+  "steady_jobs_per_s": 3389.92,
+  "whole_drain_jobs_per_s": 3363.12,
+  "lost": 0,
+  "duplicated": 0,
+  "worker_cpu_ms_per_job": 1.0103,
+  "broker_cpu_ms_per_job": 1.2956
+ },
+ {
+  "window": "2026-12-23",
+  "library": "procrastinate",
+  "version": "3.11.0",
+  "chart": "no-work-100-per-process",
+  "mode": "coroutines",
+  "broker": "postgres",
+  "round": 3,
+  "jobs": 20000,
+  "steady_jobs_per_s": 3405.53,
+  "whole_drain_jobs_per_s": 3367.95,
+  "lost": 0,
+  "duplicated": 0,
+  "worker_cpu_ms_per_job": 0.9883,
+  "broker_cpu_ms_per_job": 1.2962
+ },
+ {
+  "window": "earlier campaign",
+  "library": "procrastinate",
+  "version": "3.11.0",
+  "chart": "no-work-100-per-process",
+  "mode": "coroutines",
+  "broker": "postgres",
+  "round": 1,
+  "jobs": 20000,
+  "steady_jobs_per_s": 4126.17,
+  "whole_drain_jobs_per_s": 4072.81,
+  "lost": 0,
+  "duplicated": 0,
+  "worker_cpu_ms_per_job": 0.9286,
+  "broker_cpu_ms_per_job": 0.8638
+ },
+ {
+  "window": "earlier campaign",
+  "library": "procrastinate",
+  "version": "3.11.0",
+  "chart": "no-work-100-per-process",
+  "mode": "coroutines",
+  "broker": "postgres",
+  "round": 2,
+  "jobs": 20000,
+  "steady_jobs_per_s": 4068.28,
+  "whole_drain_jobs_per_s": 3992.86,
+  "lost": 0,
+  "duplicated": 0,
+  "worker_cpu_ms_per_job": 0.9368,
+  "broker_cpu_ms_per_job": 0.8624
+ },
+ {
+  "window": "earlier campaign",
+  "library": "procrastinate",
+  "version": "3.11.0",
+  "chart": "no-work-100-per-process",
+  "mode": "coroutines",
+  "broker": "postgres",
+  "round": 3,
+  "jobs": 20000,
+  "steady_jobs_per_s": 4059.14,
+  "whole_drain_jobs_per_s": 4011.47,
+  "lost": 0,
+  "duplicated": 0,
+  "worker_cpu_ms_per_job": 0.9277,
+  "broker_cpu_ms_per_job": 0.8611
+ },
+ {
+  "window": "earlier campaign",
+  "library": "taskiq",
+  "version": "0.13.0",
+  "chart": "no-work-100-per-process",
+  "mode": "coroutines",
+  "broker": "redis",
+  "round": 1,
+  "jobs": 20000,
+  "steady_jobs_per_s": 12073.3,
+  "whole_drain_jobs_per_s": 11717.06,
+  "lost": 0,
+  "duplicated": 0,
+  "worker_cpu_ms_per_job": 0.664,
+  "broker_cpu_ms_per_job": 0.0356
+ },
+ {
+  "window": "earlier campaign",
+  "library": "taskiq",
+  "version": "0.13.0",
+  "chart": "no-work-100-per-process",
+  "mode": "coroutines",
+  "broker": "redis",
+  "round": 2,
+  "jobs": 20000,
+  "steady_jobs_per_s": 12096.74,
+  "whole_drain_jobs_per_s": 11761.77,
+  "lost": 0,
+  "duplicated": 0,
+  "worker_cpu_ms_per_job": 0.6561,
+  "broker_cpu_ms_per_job": 0.0306
+ },
+ {
+  "window": "earlier campaign",
+  "library": "taskiq",
+  "version": "0.13.0",
+  "chart": "no-work-100-per-process",
+  "mode": "coroutines",
+  "broker": "redis",
+  "round": 3,
+  "jobs": 20000,
+  "steady_jobs_per_s": 12032.49,
+  "whole_drain_jobs_per_s": 11394.07,
+  "lost": 0,
+  "duplicated": 0,
+  "worker_cpu_ms_per_job": 0.6744,
+  "broker_cpu_ms_per_job": 0.0374
  }
 ]

@@ -1,5 +1,6 @@
 [
  {
+  "window": "2026-12-27",
   "library": "perennial",
   "version": "0.9.0@f43a6eb52e",
   "chart": "no-work-100-per-process",
@@ -17,6 +18,7 @@
   "broker_cpu_ms_per_job": 0.1641
  },
  {
+  "window": "2026-12-27",
   "library": "perennial",
   "version": "0.9.0@f43a6eb52e",
   "chart": "no-work-100-per-process",
@@ -34,6 +36,7 @@
   "broker_cpu_ms_per_job": 0.1587
  },
  {
+  "window": "2026-12-27",
   "library": "perennial",
   "version": "0.9.0@f43a6eb52e",
   "chart": "no-work-100-per-process",
@@ -51,6 +54,7 @@
   "broker_cpu_ms_per_job": 0.1572
  },
  {
+  "window": "2026-12-28",
   "library": "perennial",
   "version": "0.9.0@0c08938a42",
   "chart": "no-work-100-per-process",
@@ -68,6 +72,7 @@
   "broker_cpu_ms_per_job": 0.1731
  },
  {
+  "window": "2026-12-28",
   "library": "perennial",
   "version": "0.9.0@0c08938a42",
   "chart": "no-work-100-per-process",
@@ -85,6 +90,7 @@
   "broker_cpu_ms_per_job": 0.1658
  },
  {
+  "window": "2026-12-28",
   "library": "perennial",
   "version": "0.9.0@0c08938a42",
   "chart": "no-work-100-per-process",
@@ -102,6 +108,7 @@
   "broker_cpu_ms_per_job": 0.1624
  },
  {
+  "window": "2026-12-27",
   "library": "perennial",
   "version": "0.9.0@f43a6eb52e",
   "chart": "mixed-io-and-cpu",
@@ -119,6 +126,7 @@
   "broker_cpu_ms_per_job": 0.7999
  },
  {
+  "window": "2026-12-27",
   "library": "perennial",
   "version": "0.9.0@f43a6eb52e",
   "chart": "mixed-io-and-cpu",
@@ -136,6 +144,7 @@
   "broker_cpu_ms_per_job": 0.8404
  },
  {
+  "window": "2026-12-27",
   "library": "perennial",
   "version": "0.9.0@f43a6eb52e",
   "chart": "mixed-io-and-cpu",
@@ -153,6 +162,7 @@
   "broker_cpu_ms_per_job": 0.7564
  },
  {
+  "window": "2026-12-28",
   "library": "perennial",
   "version": "0.9.0@0c08938a42",
   "chart": "mixed-io-and-cpu",
@@ -170,6 +180,7 @@
   "broker_cpu_ms_per_job": 1.0028
  },
  {
+  "window": "2026-12-28",
   "library": "perennial",
   "version": "0.9.0@0c08938a42",
   "chart": "mixed-io-and-cpu",
@@ -187,6 +198,7 @@
   "broker_cpu_ms_per_job": 0.815
  },
  {
+  "window": "2026-12-28",
   "library": "perennial",
   "version": "0.9.0@0c08938a42",
   "chart": "mixed-io-and-cpu",
@@ -204,6 +216,7 @@
   "broker_cpu_ms_per_job": 0.8824
  },
  {
+  "window": "2026-12-27",
   "library": "perennial",
   "version": "0.9.0@f43a6eb52e",
   "chart": "no-work-1-per-process",
@@ -221,6 +234,7 @@
   "broker_cpu_ms_per_job": 0.4592
  },
  {
+  "window": "2026-12-27",
   "library": "perennial",
   "version": "0.9.0@f43a6eb52e",
   "chart": "no-work-1-per-process",
@@ -238,6 +252,7 @@
   "broker_cpu_ms_per_job": 0.4742
  },
  {
+  "window": "2026-12-27",
   "library": "perennial",
   "version": "0.9.0@f43a6eb52e",
   "chart": "no-work-1-per-process",
@@ -255,6 +270,7 @@
   "broker_cpu_ms_per_job": 0.47
  },
  {
+  "window": "2026-12-28",
   "library": "perennial",
   "version": "0.9.0@0c08938a42",
   "chart": "no-work-1-per-process",
@@ -272,6 +288,7 @@
   "broker_cpu_ms_per_job": 0.4891
  },
  {
+  "window": "2026-12-28",
   "library": "perennial",
   "version": "0.9.0@0c08938a42",
   "chart": "no-work-1-per-process",
@@ -289,6 +306,7 @@
   "broker_cpu_ms_per_job": 0.4787
  },
  {
+  "window": "2026-12-28",
   "library": "perennial",
   "version": "0.9.0@0c08938a42",
   "chart": "no-work-1-per-process",

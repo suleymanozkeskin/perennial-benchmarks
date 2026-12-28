@@ -1,5 +1,168 @@
 [
  {
+  "window": "2026-12-23",
+  "system": "dbos",
+  "started_at_utc": "20261223T211234Z",
+  "concurrency": 8,
+  "round": 1,
+  "steps": 10,
+  "processes": 8,
+  "versions": {
+   "postgres": "postgres@sha256:5bf055c7e002b432aea71501b03b09c53097f68e4456a87529efb48637fae579",
+   "dbos": "3.9.0"
+  },
+  "window_s": 29.801,
+  "runs_per_s": 391.1,
+  "steps_per_s": 3910.5,
+  "step_ms": {
+   "p50": 1.656,
+   "p95": 2.065,
+   "p99": 2.476,
+   "mean": 1.696,
+   "n": 104880
+  },
+  "run_ms_from_send_to_end": {
+   "p50": 18.912,
+   "p95": 21.697,
+   "p99": 24.05,
+   "mean": 19.1,
+   "n": 11655
+  },
+  "send_to_first_step_ms": {
+   "p50": 2.874,
+   "p95": 3.496,
+   "p99": 4.009,
+   "mean": 2.927,
+   "n": 11654
+  },
+  "commits_per_step": 4.379,
+  "cpu_ms_per_run": {
+   "postgres": 4.255,
+   "workers": 13.827,
+   "driver": 0.0
+  },
+  "cpus_used": {
+   "postgres": 1.66,
+   "workers": 5.41,
+   "driver": 0.0
+  },
+  "step_bodies_run_twice": 0,
+  "runs_started": 13726,
+  "runs_in_the_database": {
+   "SUCCESS": 13726
+  },
+  "quiet": "Quiet(waited_s=1.0085422589909285)"
+ },
+ {
+  "window": "2026-12-23",
+  "system": "dbos",
+  "started_at_utc": "20261223T212051Z",
+  "concurrency": 8,
+  "round": 2,
+  "steps": 10,
+  "processes": 8,
+  "versions": {
+   "postgres": "postgres@sha256:5bf055c7e002b432aea71501b03b09c53097f68e4456a87529efb48637fae579",
+   "dbos": "3.9.0"
+  },
+  "window_s": 29.801,
+  "runs_per_s": 384.32,
+  "steps_per_s": 3843.8,
+  "step_ms": {
+   "p50": 1.685,
+   "p95": 2.095,
+   "p99": 2.502,
+   "mean": 1.726,
+   "n": 103094
+  },
+  "run_ms_from_send_to_end": {
+   "p50": 19.204,
+   "p95": 21.901,
+   "p99": 24.256,
+   "mean": 19.431,
+   "n": 11453
+  },
+  "send_to_first_step_ms": {
+   "p50": 2.924,
+   "p95": 3.546,
+   "p99": 4.024,
+   "mean": 2.982,
+   "n": 11455
+  },
+  "commits_per_step": 4.355,
+  "cpu_ms_per_run": {
+   "postgres": 4.361,
+   "workers": 14.116,
+   "driver": 0.0
+  },
+  "cpus_used": {
+   "postgres": 1.68,
+   "workers": 5.42,
+   "driver": 0.0
+  },
+  "step_bodies_run_twice": 0,
+  "runs_started": 13447,
+  "runs_in_the_database": {
+   "SUCCESS": 13447
+  },
+  "quiet": "Quiet(waited_s=1.00434523797594)"
+ },
+ {
+  "window": "2026-12-23",
+  "system": "dbos",
+  "started_at_utc": "20261223T212615Z",
+  "concurrency": 8,
+  "round": 3,
+  "steps": 10,
+  "processes": 8,
+  "versions": {
+   "postgres": "postgres@sha256:5bf055c7e002b432aea71501b03b09c53097f68e4456a87529efb48637fae579",
+   "dbos": "3.9.0"
+  },
+  "window_s": 29.801,
+  "runs_per_s": 385.66,
+  "steps_per_s": 3857.1,
+  "step_ms": {
+   "p50": 1.682,
+   "p95": 2.116,
+   "p99": 2.497,
+   "mean": 1.722,
+   "n": 103449
+  },
+  "run_ms_from_send_to_end": {
+   "p50": 19.162,
+   "p95": 22.253,
+   "p99": 24.625,
+   "mean": 19.378,
+   "n": 11493
+  },
+  "send_to_first_step_ms": {
+   "p50": 2.905,
+   "p95": 3.584,
+   "p99": 4.078,
+   "mean": 2.964,
+   "n": 11494
+  },
+  "commits_per_step": 4.367,
+  "cpu_ms_per_run": {
+   "postgres": 4.252,
+   "workers": 14.175,
+   "driver": 0.0
+  },
+  "cpus_used": {
+   "postgres": 1.64,
+   "workers": 5.47,
+   "driver": 0.0
+  },
+  "step_bodies_run_twice": 0,
+  "runs_started": 13488,
+  "runs_in_the_database": {
+   "SUCCESS": 13488
+  },
+  "quiet": "Quiet(waited_s=1.0039534749812447)"
+ },
+ {
+  "window": "2026-12-28",
   "system": "dbos",
   "started_at_utc": "20261228T104827Z",
   "concurrency": 8,
@@ -55,6 +218,7 @@
   "quiet": "Quiet(waited_s=1.0059949139831588)"
  },
  {
+  "window": "2026-12-28",
   "system": "dbos",
   "started_at_utc": "20261228T105904Z",
   "concurrency": 8,
@@ -110,6 +274,7 @@
   "quiet": "Quiet(waited_s=1.0064515210688114)"
  },
  {
+  "window": "2026-12-28",
   "system": "dbos",
   "started_at_utc": "20261228T110926Z",
   "concurrency": 8,
@@ -165,6 +330,178 @@
   "quiet": "Quiet(waited_s=1.0080189539585263)"
  },
  {
+  "window": "2026-12-23",
+  "system": "hatchet",
+  "started_at_utc": "20261223T211401Z",
+  "concurrency": 8,
+  "round": 1,
+  "steps": 10,
+  "processes": 8,
+  "versions": {
+   "postgres": "postgres@sha256:5bf055c7e002b432aea71501b03b09c53097f68e4456a87529efb48637fae579",
+   "hatchet-sdk": "2.2.0",
+   "hatchet-lite": "ghcr.io/hatchet-dev/hatchet/hatchet-lite@sha256:de05db2be0287955b6c335fbdffe1af294caabc87d0a2ac343c0ef19bbce3f3a"
+  },
+  "window_s": 29.8,
+  "runs_per_s": 14.73,
+  "steps_per_s": 145.8,
+  "step_ms": {
+   "p50": 53.106,
+   "p95": 68.484,
+   "p99": 80.102,
+   "mean": 53.788,
+   "n": 3909
+  },
+  "run_ms_from_send_to_end": {
+   "p50": 542.435,
+   "p95": 629.928,
+   "p99": 771.381,
+   "mean": 547.297,
+   "n": 439
+  },
+  "send_to_first_step_ms": {
+   "p50": 35.709,
+   "p95": 47.238,
+   "p99": 54.901,
+   "mean": 36.436,
+   "n": 437
+  },
+  "commits_per_step": 59.212,
+  "cpu_ms_per_run": {
+   "postgres": 280.137,
+   "workers": 86.081,
+   "driver": 8.257,
+   "engine": 142.516
+  },
+  "cpus_used": {
+   "postgres": 4.13,
+   "workers": 1.27,
+   "driver": 0.12,
+   "engine": 2.1
+  },
+  "step_bodies_run_twice": 0,
+  "runs_started": 528,
+  "runs_in_the_database": {
+   "COMPLETED": 528
+  },
+  "quiet": "Quiet(waited_s=1.0042435989598744)"
+ },
+ {
+  "window": "2026-12-23",
+  "system": "hatchet",
+  "started_at_utc": "20261223T211920Z",
+  "concurrency": 8,
+  "round": 2,
+  "steps": 10,
+  "processes": 8,
+  "versions": {
+   "postgres": "postgres@sha256:5bf055c7e002b432aea71501b03b09c53097f68e4456a87529efb48637fae579",
+   "hatchet-sdk": "2.2.0",
+   "hatchet-lite": "ghcr.io/hatchet-dev/hatchet/hatchet-lite@sha256:de05db2be0287955b6c335fbdffe1af294caabc87d0a2ac343c0ef19bbce3f3a"
+  },
+  "window_s": 29.799,
+  "runs_per_s": 14.46,
+  "steps_per_s": 144.7,
+  "step_ms": {
+   "p50": 53.532,
+   "p95": 68.314,
+   "p99": 79.37,
+   "mean": 54.235,
+   "n": 3882
+  },
+  "run_ms_from_send_to_end": {
+   "p50": 548.074,
+   "p95": 617.144,
+   "p99": 706.866,
+   "mean": 551.585,
+   "n": 431
+  },
+  "send_to_first_step_ms": {
+   "p50": 35.693,
+   "p95": 47.15,
+   "p99": 52.855,
+   "mean": 36.421,
+   "n": 431
+  },
+  "commits_per_step": 59.108,
+  "cpu_ms_per_run": {
+   "postgres": 284.298,
+   "workers": 87.313,
+   "driver": 8.683,
+   "engine": 143.792
+  },
+  "cpus_used": {
+   "postgres": 4.11,
+   "workers": 1.26,
+   "driver": 0.13,
+   "engine": 2.08
+  },
+  "step_bodies_run_twice": 0,
+  "runs_started": 527,
+  "runs_in_the_database": {
+   "COMPLETED": 527
+  },
+  "quiet": "Quiet(waited_s=1.0040061899926513)"
+ },
+ {
+  "window": "2026-12-23",
+  "system": "hatchet",
+  "started_at_utc": "20261223T212443Z",
+  "concurrency": 8,
+  "round": 3,
+  "steps": 10,
+  "processes": 8,
+  "versions": {
+   "postgres": "postgres@sha256:5bf055c7e002b432aea71501b03b09c53097f68e4456a87529efb48637fae579",
+   "hatchet-sdk": "2.2.0",
+   "hatchet-lite": "ghcr.io/hatchet-dev/hatchet/hatchet-lite@sha256:de05db2be0287955b6c335fbdffe1af294caabc87d0a2ac343c0ef19bbce3f3a"
+  },
+  "window_s": 29.801,
+  "runs_per_s": 14.53,
+  "steps_per_s": 144.6,
+  "step_ms": {
+   "p50": 54.009,
+   "p95": 68.956,
+   "p99": 78.712,
+   "mean": 54.297,
+   "n": 3875
+  },
+  "run_ms_from_send_to_end": {
+   "p50": 547.98,
+   "p95": 623.817,
+   "p99": 751.256,
+   "mean": 551.215,
+   "n": 433
+  },
+  "send_to_first_step_ms": {
+   "p50": 35.699,
+   "p95": 46.577,
+   "p99": 53.827,
+   "mean": 36.267,
+   "n": 433
+  },
+  "commits_per_step": 59.629,
+  "cpu_ms_per_run": {
+   "postgres": 279.305,
+   "workers": 86.894,
+   "driver": 8.548,
+   "engine": 142.856
+  },
+  "cpus_used": {
+   "postgres": 4.06,
+   "workers": 1.26,
+   "driver": 0.12,
+   "engine": 2.08
+  },
+  "step_bodies_run_twice": 0,
+  "runs_started": 523,
+  "runs_in_the_database": {
+   "COMPLETED": 523
+  },
+  "quiet": "Quiet(waited_s=1.004509093996603)"
+ },
+ {
+  "window": "2026-12-28",
   "system": "hatchet",
   "started_at_utc": "20261228T104613Z",
   "concurrency": 8,
@@ -223,6 +560,7 @@
   "quiet": "Quiet(waited_s=1.007238124962896)"
  },
  {
+  "window": "2026-12-28",
   "system": "hatchet",
   "started_at_utc": "20261228T105648Z",
   "concurrency": 8,
@@ -281,6 +619,7 @@
   "quiet": "Quiet(waited_s=1.0096011430723593)"
  },
  {
+  "window": "2026-12-28",
   "system": "hatchet",
   "started_at_utc": "20261228T111259Z",
   "concurrency": 8,
@@ -339,6 +678,7 @@
   "quiet": "Quiet(waited_s=1.0083677771035582)"
  },
  {
+  "window": "2026-12-28",
   "system": "inngest_python",
   "started_at_utc": "20261228T104704Z",
   "concurrency": 8,
@@ -400,6 +740,7 @@
   "quiet": "Quiet(waited_s=1.0066311350092292)"
  },
  {
+  "window": "2026-12-28",
   "system": "inngest_python",
   "started_at_utc": "20261228T105740Z",
   "concurrency": 8,
@@ -461,6 +802,7 @@
   "quiet": "Quiet(waited_s=1.0064529540250078)"
  },
  {
+  "window": "2026-12-28",
   "system": "inngest_python",
   "started_at_utc": "20261228T111350Z",
   "concurrency": 8,
@@ -522,6 +864,178 @@
   "quiet": "Quiet(waited_s=1.0074297069804743)"
  },
  {
+  "window": "2026-12-27 15:57 UTC",
+  "system": "perennial_inline",
+  "started_at_utc": "20261227T155855Z",
+  "concurrency": 8,
+  "round": 1,
+  "steps": 10,
+  "processes": 8,
+  "seats_per_process": 100,
+  "versions": {
+   "postgres": "postgres@sha256:5bf055c7e002b432aea71501b03b09c53097f68e4456a87529efb48637fae579",
+   "perennial": "0.9.0@f43a6eb52e"
+  },
+  "window_s": 29.803,
+  "runs_per_s": 214.28,
+  "steps_per_s": 2143.3,
+  "step_ms": {
+   "p50": 2.638,
+   "p95": 3.805,
+   "p99": 4.749,
+   "mean": 2.783,
+   "n": 57486
+  },
+  "run_ms_from_send_to_end": {
+   "p50": 36.062,
+   "p95": 41.534,
+   "p99": 53.699,
+   "mean": 36.611,
+   "n": 6386
+  },
+  "send_to_first_step_ms": {
+   "p50": 10.02,
+   "p95": 12.981,
+   "p99": 15.973,
+   "mean": 10.279,
+   "n": 6389
+  },
+  "commits_per_step": 3.129,
+  "cpu_ms_per_run": {
+   "postgres": 19.437,
+   "workers": 9.955,
+   "driver": 0.998
+  },
+  "cpus_used": {
+   "postgres": 4.16,
+   "workers": 2.13,
+   "driver": 0.21
+  },
+  "step_bodies_run_twice": 0,
+  "postgres_own_mib": 279.0,
+  "postgres_sessions": 33,
+  "runs_started": 7518,
+  "runs_in_the_database": {
+   "7": 7518
+  },
+  "quiet": "Quiet(waited_s=1.0059834539424628)"
+ },
+ {
+  "window": "2026-12-27 15:57 UTC",
+  "system": "perennial_inline",
+  "started_at_utc": "20261227T160228Z",
+  "concurrency": 8,
+  "round": 2,
+  "steps": 10,
+  "processes": 8,
+  "seats_per_process": 100,
+  "versions": {
+   "postgres": "postgres@sha256:5bf055c7e002b432aea71501b03b09c53097f68e4456a87529efb48637fae579",
+   "perennial": "0.9.0@f43a6eb52e"
+  },
+  "window_s": 29.8,
+  "runs_per_s": 213.8,
+  "steps_per_s": 2138.0,
+  "step_ms": {
+   "p50": 2.62,
+   "p95": 3.856,
+   "p99": 4.883,
+   "mean": 2.773,
+   "n": 57336
+  },
+  "run_ms_from_send_to_end": {
+   "p50": 36.022,
+   "p95": 42.246,
+   "p99": 54.064,
+   "mean": 36.695,
+   "n": 6371
+  },
+  "send_to_first_step_ms": {
+   "p50": 10.161,
+   "p95": 13.442,
+   "p99": 16.949,
+   "mean": 10.455,
+   "n": 6375
+  },
+  "commits_per_step": 3.162,
+  "cpu_ms_per_run": {
+   "postgres": 19.452,
+   "workers": 9.996,
+   "driver": 0.992
+  },
+  "cpus_used": {
+   "postgres": 4.16,
+   "workers": 2.14,
+   "driver": 0.21
+  },
+  "step_bodies_run_twice": 0,
+  "postgres_own_mib": 289.8,
+  "postgres_sessions": 33,
+  "runs_started": 7513,
+  "runs_in_the_database": {
+   "7": 7513
+  },
+  "quiet": "Quiet(waited_s=1.0063831669976935)"
+ },
+ {
+  "window": "2026-12-27 15:57 UTC",
+  "system": "perennial_inline",
+  "started_at_utc": "20261227T160602Z",
+  "concurrency": 8,
+  "round": 3,
+  "steps": 10,
+  "processes": 8,
+  "seats_per_process": 100,
+  "versions": {
+   "postgres": "postgres@sha256:5bf055c7e002b432aea71501b03b09c53097f68e4456a87529efb48637fae579",
+   "perennial": "0.9.0@f43a6eb52e"
+  },
+  "window_s": 29.803,
+  "runs_per_s": 234.24,
+  "steps_per_s": 2342.2,
+  "step_ms": {
+   "p50": 2.362,
+   "p95": 3.444,
+   "p99": 4.413,
+   "mean": 2.5,
+   "n": 62823
+  },
+  "run_ms_from_send_to_end": {
+   "p50": 32.911,
+   "p95": 37.875,
+   "p99": 50.711,
+   "mean": 33.434,
+   "n": 6981
+  },
+  "send_to_first_step_ms": {
+   "p50": 9.509,
+   "p95": 12.666,
+   "p99": 15.526,
+   "mean": 9.775,
+   "n": 6981
+  },
+  "commits_per_step": 3.133,
+  "cpu_ms_per_run": {
+   "postgres": 17.731,
+   "workers": 8.664,
+   "driver": 0.867
+  },
+  "cpus_used": {
+   "postgres": 4.15,
+   "workers": 2.03,
+   "driver": 0.2
+  },
+  "step_bodies_run_twice": 0,
+  "postgres_own_mib": 287.5,
+  "postgres_sessions": 33,
+  "runs_started": 8202,
+  "runs_in_the_database": {
+   "7": 8202
+  },
+  "quiet": "Quiet(waited_s=1.0062076529720798)"
+ },
+ {
+  "window": "2026-12-27 16:29 UTC",
   "system": "perennial_inline",
   "started_at_utc": "20261227T163048Z",
   "concurrency": 8,
@@ -578,6 +1092,7 @@
   "quiet": "Quiet(waited_s=1.0068957539042458)"
  },
  {
+  "window": "2026-12-27 16:29 UTC",
   "system": "perennial_inline",
   "started_at_utc": "20261227T163501Z",
   "concurrency": 8,
@@ -634,6 +1149,7 @@
   "quiet": "Quiet(waited_s=1.005590889020823)"
  },
  {
+  "window": "2026-12-27 16:29 UTC",
   "system": "perennial_inline",
   "started_at_utc": "20261227T163912Z",
   "concurrency": 8,
@@ -690,6 +1206,7 @@
   "quiet": "Quiet(waited_s=1.0051226399373263)"
  },
  {
+  "window": "2026-12-28",
   "system": "perennial_inline",
   "started_at_utc": "20261228T104747Z",
   "concurrency": 8,
@@ -746,6 +1263,7 @@
   "quiet": "Quiet(waited_s=1.0089684600243345)"
  },
  {
+  "window": "2026-12-28",
   "system": "perennial_inline",
   "started_at_utc": "20261228T105823Z",
   "concurrency": 8,
@@ -802,6 +1320,7 @@
   "quiet": "Quiet(waited_s=1.0060751900309697)"
  },
  {
+  "window": "2026-12-28",
   "system": "perennial_inline",
   "started_at_utc": "20261228T111434Z",
   "concurrency": 8,
@@ -858,6 +1377,178 @@
   "quiet": "Quiet(waited_s=1.0054743690416217)"
  },
  {
+  "window": "2026-12-27 15:57 UTC",
+  "system": "perennial_queued",
+  "started_at_utc": "20261227T155732Z",
+  "concurrency": 8,
+  "round": 1,
+  "steps": 10,
+  "processes": 8,
+  "seats_per_process": 100,
+  "versions": {
+   "postgres": "postgres@sha256:5bf055c7e002b432aea71501b03b09c53097f68e4456a87529efb48637fae579",
+   "perennial": "0.9.0@f43a6eb52e"
+  },
+  "window_s": 29.801,
+  "runs_per_s": 59.43,
+  "steps_per_s": 593.4,
+  "step_ms": {
+   "p50": 12.265,
+   "p95": 15.971,
+   "p99": 18.023,
+   "mean": 12.646,
+   "n": 15915
+  },
+  "run_ms_from_send_to_end": {
+   "p50": 133.592,
+   "p95": 149.68,
+   "p99": 159.239,
+   "mean": 134.128,
+   "n": 1771
+  },
+  "send_to_first_step_ms": {
+   "p50": 13.711,
+   "p95": 17.725,
+   "p99": 19.791,
+   "mean": 14.042,
+   "n": 1769
+  },
+  "commits_per_step": 9.06,
+  "cpu_ms_per_run": {
+   "postgres": 66.482,
+   "workers": 39.143,
+   "driver": 2.344
+  },
+  "cpus_used": {
+   "postgres": 3.95,
+   "workers": 2.33,
+   "driver": 0.14
+  },
+  "step_bodies_run_twice": 0,
+  "postgres_own_mib": 336.0,
+  "postgres_sessions": 35,
+  "runs_started": 2103,
+  "runs_in_the_database": {
+   "7": 2103
+  },
+  "quiet": "Quiet(waited_s=1.0086414720863104)"
+ },
+ {
+  "window": "2026-12-27 15:57 UTC",
+  "system": "perennial_queued",
+  "started_at_utc": "20261227T160308Z",
+  "concurrency": 8,
+  "round": 2,
+  "steps": 10,
+  "processes": 8,
+  "seats_per_process": 100,
+  "versions": {
+   "postgres": "postgres@sha256:5bf055c7e002b432aea71501b03b09c53097f68e4456a87529efb48637fae579",
+   "perennial": "0.9.0@f43a6eb52e"
+  },
+  "window_s": 29.8,
+  "runs_per_s": 59.09,
+  "steps_per_s": 590.3,
+  "step_ms": {
+   "p50": 12.364,
+   "p95": 16.151,
+   "p99": 18.302,
+   "mean": 12.727,
+   "n": 15830
+  },
+  "run_ms_from_send_to_end": {
+   "p50": 133.991,
+   "p95": 149.8,
+   "p99": 166.319,
+   "mean": 134.901,
+   "n": 1761
+  },
+  "send_to_first_step_ms": {
+   "p50": 13.782,
+   "p95": 17.736,
+   "p99": 20.312,
+   "mean": 14.057,
+   "n": 1760
+  },
+  "commits_per_step": 9.071,
+  "cpu_ms_per_run": {
+   "postgres": 67.395,
+   "workers": 38.83,
+   "driver": 2.377
+  },
+  "cpus_used": {
+   "postgres": 3.98,
+   "workers": 2.29,
+   "driver": 0.14
+  },
+  "step_bodies_run_twice": 0,
+  "postgres_own_mib": 328.4,
+  "postgres_sessions": 34,
+  "runs_started": 2092,
+  "runs_in_the_database": {
+   "7": 2092
+  },
+  "quiet": "Quiet(waited_s=1.005356885958463)"
+ },
+ {
+  "window": "2026-12-27 15:57 UTC",
+  "system": "perennial_queued",
+  "started_at_utc": "20261227T160642Z",
+  "concurrency": 8,
+  "round": 3,
+  "steps": 10,
+  "processes": 8,
+  "seats_per_process": 100,
+  "versions": {
+   "postgres": "postgres@sha256:5bf055c7e002b432aea71501b03b09c53097f68e4456a87529efb48637fae579",
+   "perennial": "0.9.0@f43a6eb52e"
+  },
+  "window_s": 29.8,
+  "runs_per_s": 63.89,
+  "steps_per_s": 639.4,
+  "step_ms": {
+   "p50": 11.395,
+   "p95": 14.772,
+   "p99": 16.904,
+   "mean": 11.722,
+   "n": 17149
+  },
+  "run_ms_from_send_to_end": {
+   "p50": 123.354,
+   "p95": 137.65,
+   "p99": 157.063,
+   "mean": 124.499,
+   "n": 1904
+  },
+  "send_to_first_step_ms": {
+   "p50": 13.022,
+   "p95": 16.443,
+   "p99": 18.718,
+   "mean": 13.28,
+   "n": 1904
+  },
+  "commits_per_step": 9.212,
+  "cpu_ms_per_run": {
+   "postgres": 62.942,
+   "workers": 35.92,
+   "driver": 2.134
+  },
+  "cpus_used": {
+   "postgres": 4.02,
+   "workers": 2.3,
+   "driver": 0.14
+  },
+  "step_bodies_run_twice": 0,
+  "postgres_own_mib": 324.2,
+  "postgres_sessions": 35,
+  "runs_started": 2268,
+  "runs_in_the_database": {
+   "7": 2268
+  },
+  "quiet": "Quiet(waited_s=1.0047727470519021)"
+ },
+ {
+  "window": "2026-12-27 16:29 UTC",
   "system": "perennial_queued",
   "started_at_utc": "20261227T162926Z",
   "concurrency": 8,
@@ -914,6 +1605,7 @@
   "quiet": "Quiet(waited_s=1.0124644229654223)"
  },
  {
+  "window": "2026-12-27 16:29 UTC",
   "system": "perennial_queued",
   "started_at_utc": "20261227T163541Z",
   "concurrency": 8,
@@ -970,6 +1662,7 @@
   "quiet": "Quiet(waited_s=1.0053654660005122)"
  },
  {
+  "window": "2026-12-27 16:29 UTC",
   "system": "perennial_queued",
   "started_at_utc": "20261227T163952Z",
   "concurrency": 8,
@@ -1026,6 +1719,7 @@
   "quiet": "Quiet(waited_s=1.0054041200783104)"
  },
  {
+  "window": "2026-12-28",
   "system": "perennial_queued",
   "started_at_utc": "20261228T104451Z",
   "concurrency": 8,
@@ -1082,6 +1776,7 @@
   "quiet": "Quiet(waited_s=1.005834172014147)"
  },
  {
+  "window": "2026-12-28",
   "system": "perennial_queued",
   "started_at_utc": "20261228T110111Z",
   "concurrency": 8,
@@ -1138,6 +1833,7 @@
   "quiet": "Quiet(waited_s=1.0080461300676689)"
  },
  {
+  "window": "2026-12-28",
   "system": "perennial_queued",
   "started_at_utc": "20261228T111135Z",
   "concurrency": 8,
@@ -1194,6 +1890,376 @@
   "quiet": "Quiet(waited_s=1.0049191700527444)"
  },
  {
+  "window": "2026-12-27 morning",
+  "system": "temporal",
+  "started_at_utc": "20261227T090156Z",
+  "concurrency": 8,
+  "round": 1,
+  "steps": 10,
+  "processes": 8,
+  "versions": {
+   "postgres": "postgres@sha256:5bf055c7e002b432aea71501b03b09c53097f68e4456a87529efb48637fae579",
+   "temporalio": "1.38.0",
+   "temporal-server": "temporalio/server@sha256:fdcb7db9dddb7c15f4a43cbd32663817dada015933f26285264efea7b1e09dc7",
+   "temporal-admin-tools": "temporalio/admin-tools@sha256:a73ee0eed0333dd5f350a2362c6abce6938910b1f63891ccd882aa0faf9973d2",
+   "history_shards": "512"
+  },
+  "window_s": 29.801,
+  "runs_per_s": 52.15,
+  "steps_per_s": 521.7,
+  "step_ms": {
+   "p50": 12.917,
+   "p95": 19.555,
+   "p99": 23.181,
+   "mean": 13.713,
+   "n": 13994
+  },
+  "run_ms_from_send_to_end": {
+   "p50": 147.813,
+   "p95": 185.16,
+   "p99": 199.112,
+   "mean": 152.7,
+   "n": 1554
+  },
+  "send_to_first_step_ms": {
+   "p50": 19.448,
+   "p95": 28.156,
+   "p99": 32.711,
+   "mean": 20.501,
+   "n": 1553
+  },
+  "commits_per_step": 18.398,
+  "cpu_ms_per_run": {
+   "postgres": 42.727,
+   "workers": 37.869,
+   "driver": 2.729,
+   "engine": 81.809
+  },
+  "cpus_used": {
+   "postgres": 2.23,
+   "workers": 1.97,
+   "driver": 0.14,
+   "engine": 4.27
+  },
+  "step_bodies_run_twice": 0,
+  "postgres_own_mib": 117.8,
+  "runs_started": 1844,
+  "runs_in_the_database": {
+   "2": 1844
+  },
+  "quiet": "Quiet(waited_s=1.0040601539658383)"
+ },
+ {
+  "window": "2026-12-27 morning",
+  "system": "temporal",
+  "started_at_utc": "20261227T090530Z",
+  "concurrency": 8,
+  "round": 2,
+  "steps": 10,
+  "processes": 8,
+  "versions": {
+   "postgres": "postgres@sha256:5bf055c7e002b432aea71501b03b09c53097f68e4456a87529efb48637fae579",
+   "temporalio": "1.38.0",
+   "temporal-server": "temporalio/server@sha256:fdcb7db9dddb7c15f4a43cbd32663817dada015933f26285264efea7b1e09dc7",
+   "temporal-admin-tools": "temporalio/admin-tools@sha256:a73ee0eed0333dd5f350a2362c6abce6938910b1f63891ccd882aa0faf9973d2",
+   "history_shards": "512"
+  },
+  "window_s": 29.801,
+  "runs_per_s": 51.78,
+  "steps_per_s": 517.6,
+  "step_ms": {
+   "p50": 12.973,
+   "p95": 19.718,
+   "p99": 23.221,
+   "mean": 13.823,
+   "n": 13881
+  },
+  "run_ms_from_send_to_end": {
+   "p50": 148.876,
+   "p95": 187.712,
+   "p99": 199.004,
+   "mean": 153.914,
+   "n": 1543
+  },
+  "send_to_first_step_ms": {
+   "p50": 19.723,
+   "p95": 28.036,
+   "p99": 31.039,
+   "mean": 20.651,
+   "n": 1543
+  },
+  "commits_per_step": 18.35,
+  "cpu_ms_per_run": {
+   "postgres": 42.521,
+   "workers": 38.354,
+   "driver": 2.68,
+   "engine": 82.178
+  },
+  "cpus_used": {
+   "postgres": 2.2,
+   "workers": 1.99,
+   "driver": 0.14,
+   "engine": 4.25
+  },
+  "step_bodies_run_twice": 0,
+  "postgres_own_mib": 119.4,
+  "runs_started": 1829,
+  "runs_in_the_database": {
+   "2": 1829
+  },
+  "quiet": "Quiet(waited_s=1.0045519459526986)"
+ },
+ {
+  "window": "2026-12-27 morning",
+  "system": "temporal",
+  "started_at_utc": "20261227T091104Z",
+  "concurrency": 8,
+  "round": 3,
+  "steps": 10,
+  "processes": 8,
+  "versions": {
+   "postgres": "postgres@sha256:5bf055c7e002b432aea71501b03b09c53097f68e4456a87529efb48637fae579",
+   "temporalio": "1.38.0",
+   "temporal-server": "temporalio/server@sha256:fdcb7db9dddb7c15f4a43cbd32663817dada015933f26285264efea7b1e09dc7",
+   "temporal-admin-tools": "temporalio/admin-tools@sha256:a73ee0eed0333dd5f350a2362c6abce6938910b1f63891ccd882aa0faf9973d2",
+   "history_shards": "512"
+  },
+  "window_s": 29.801,
+  "runs_per_s": 51.88,
+  "steps_per_s": 518.1,
+  "step_ms": {
+   "p50": 13.016,
+   "p95": 19.68,
+   "p99": 23.465,
+   "mean": 13.815,
+   "n": 13894
+  },
+  "run_ms_from_send_to_end": {
+   "p50": 148.78,
+   "p95": 188.048,
+   "p99": 198.267,
+   "mean": 153.707,
+   "n": 1546
+  },
+  "send_to_first_step_ms": {
+   "p50": 19.638,
+   "p95": 28.205,
+   "p99": 32.95,
+   "mean": 20.625,
+   "n": 1545
+  },
+  "commits_per_step": 18.378,
+  "cpu_ms_per_run": {
+   "postgres": 42.817,
+   "workers": 38.526,
+   "driver": 2.705,
+   "engine": 82.18
+  },
+  "cpus_used": {
+   "postgres": 2.22,
+   "workers": 2.0,
+   "driver": 0.14,
+   "engine": 4.26
+  },
+  "step_bodies_run_twice": 0,
+  "postgres_own_mib": 113.9,
+  "runs_started": 1834,
+  "runs_in_the_database": {
+   "2": 1834
+  },
+  "quiet": "Quiet(waited_s=1.0045462659327313)"
+ },
+ {
+  "window": "2026-12-27 15:57 UTC",
+  "system": "temporal",
+  "started_at_utc": "20261227T155813Z",
+  "concurrency": 8,
+  "round": 1,
+  "steps": 10,
+  "processes": 8,
+  "versions": {
+   "postgres": "postgres@sha256:5bf055c7e002b432aea71501b03b09c53097f68e4456a87529efb48637fae579",
+   "temporalio": "1.38.0",
+   "temporal-server": "temporalio/server@sha256:fdcb7db9dddb7c15f4a43cbd32663817dada015933f26285264efea7b1e09dc7",
+   "temporal-admin-tools": "temporalio/admin-tools@sha256:a73ee0eed0333dd5f350a2362c6abce6938910b1f63891ccd882aa0faf9973d2",
+   "history_shards": "512"
+  },
+  "window_s": 29.8,
+  "runs_per_s": 46.88,
+  "steps_per_s": 468.4,
+  "step_ms": {
+   "p50": 14.354,
+   "p95": 21.487,
+   "p99": 27.641,
+   "mean": 15.308,
+   "n": 12557
+  },
+  "run_ms_from_send_to_end": {
+   "p50": 164.447,
+   "p95": 203.407,
+   "p99": 215.797,
+   "mean": 170.018,
+   "n": 1397
+  },
+  "send_to_first_step_ms": {
+   "p50": 21.411,
+   "p95": 30.726,
+   "p99": 41.542,
+   "mean": 22.629,
+   "n": 1400
+  },
+  "commits_per_step": 18.428,
+  "cpu_ms_per_run": {
+   "postgres": 45.754,
+   "workers": 44.693,
+   "driver": 3.048,
+   "engine": 87.912
+  },
+  "cpus_used": {
+   "postgres": 2.14,
+   "workers": 2.1,
+   "driver": 0.14,
+   "engine": 4.12
+  },
+  "step_bodies_run_twice": 0,
+  "postgres_own_mib": 124.6,
+  "postgres_sessions": 57,
+  "runs_started": 1657,
+  "runs_in_the_database": {
+   "2": 1657
+  },
+  "log_lines_with_a_refused_request": 0,
+  "allowed_requests_per_s": 2400,
+  "quiet": "Quiet(waited_s=1.0054547420004383)"
+ },
+ {
+  "window": "2026-12-27 15:57 UTC",
+  "system": "temporal",
+  "started_at_utc": "20261227T160146Z",
+  "concurrency": 8,
+  "round": 2,
+  "steps": 10,
+  "processes": 8,
+  "versions": {
+   "postgres": "postgres@sha256:5bf055c7e002b432aea71501b03b09c53097f68e4456a87529efb48637fae579",
+   "temporalio": "1.38.0",
+   "temporal-server": "temporalio/server@sha256:fdcb7db9dddb7c15f4a43cbd32663817dada015933f26285264efea7b1e09dc7",
+   "temporal-admin-tools": "temporalio/admin-tools@sha256:a73ee0eed0333dd5f350a2362c6abce6938910b1f63891ccd882aa0faf9973d2",
+   "history_shards": "512"
+  },
+  "window_s": 29.8,
+  "runs_per_s": 46.85,
+  "steps_per_s": 468.6,
+  "step_ms": {
+   "p50": 14.349,
+   "p95": 21.43,
+   "p99": 27.82,
+   "mean": 15.312,
+   "n": 12567
+  },
+  "run_ms_from_send_to_end": {
+   "p50": 164.294,
+   "p95": 205.163,
+   "p99": 221.55,
+   "mean": 170.167,
+   "n": 1396
+  },
+  "send_to_first_step_ms": {
+   "p50": 21.363,
+   "p95": 31.182,
+   "p99": 36.677,
+   "mean": 22.641,
+   "n": 1397
+  },
+  "commits_per_step": 18.4,
+  "cpu_ms_per_run": {
+   "postgres": 45.779,
+   "workers": 44.091,
+   "driver": 3.047,
+   "engine": 87.751
+  },
+  "cpus_used": {
+   "postgres": 2.14,
+   "workers": 2.07,
+   "driver": 0.14,
+   "engine": 4.11
+  },
+  "step_bodies_run_twice": 0,
+  "postgres_own_mib": 122.7,
+  "postgres_sessions": 56,
+  "runs_started": 1658,
+  "runs_in_the_database": {
+   "2": 1658
+  },
+  "log_lines_with_a_refused_request": 0,
+  "allowed_requests_per_s": 2400,
+  "quiet": "Quiet(waited_s=1.0056000130716711)"
+ },
+ {
+  "window": "2026-12-27 15:57 UTC",
+  "system": "temporal",
+  "started_at_utc": "20261227T160722Z",
+  "concurrency": 8,
+  "round": 3,
+  "steps": 10,
+  "processes": 8,
+  "versions": {
+   "postgres": "postgres@sha256:5bf055c7e002b432aea71501b03b09c53097f68e4456a87529efb48637fae579",
+   "temporalio": "1.38.0",
+   "temporal-server": "temporalio/server@sha256:fdcb7db9dddb7c15f4a43cbd32663817dada015933f26285264efea7b1e09dc7",
+   "temporal-admin-tools": "temporalio/admin-tools@sha256:a73ee0eed0333dd5f350a2362c6abce6938910b1f63891ccd882aa0faf9973d2",
+   "history_shards": "512"
+  },
+  "window_s": 29.801,
+  "runs_per_s": 50.47,
+  "steps_per_s": 504.3,
+  "step_ms": {
+   "p50": 13.236,
+   "p95": 20.263,
+   "p99": 25.885,
+   "mean": 14.165,
+   "n": 13524
+  },
+  "run_ms_from_send_to_end": {
+   "p50": 151.938,
+   "p95": 192.893,
+   "p99": 207.521,
+   "mean": 157.936,
+   "n": 1504
+  },
+  "send_to_first_step_ms": {
+   "p50": 20.157,
+   "p95": 29.912,
+   "p99": 36.692,
+   "mean": 21.342,
+   "n": 1504
+  },
+  "commits_per_step": 18.467,
+  "cpu_ms_per_run": {
+   "postgres": 43.456,
+   "workers": 39.636,
+   "driver": 2.702,
+   "engine": 83.093
+  },
+  "cpus_used": {
+   "postgres": 2.19,
+   "workers": 2.0,
+   "driver": 0.14,
+   "engine": 4.19
+  },
+  "step_bodies_run_twice": 0,
+  "postgres_own_mib": 122.0,
+  "postgres_sessions": 56,
+  "runs_started": 1782,
+  "runs_in_the_database": {
+   "2": 1782
+  },
+  "log_lines_with_a_refused_request": 0,
+  "allowed_requests_per_s": 2400,
+  "quiet": "Quiet(waited_s=1.0045194369740784)"
+ },
+ {
+  "window": "2026-12-27 16:29 UTC",
   "system": "temporal",
   "started_at_utc": "20261227T163006Z",
   "concurrency": 8,
@@ -1256,6 +2322,7 @@
   "quiet": "Quiet(waited_s=1.004801544942893)"
  },
  {
+  "window": "2026-12-27 16:29 UTC",
   "system": "temporal",
   "started_at_utc": "20261227T163419Z",
   "concurrency": 8,
@@ -1318,6 +2385,7 @@
   "quiet": "Quiet(waited_s=1.0057667610235512)"
  },
  {
+  "window": "2026-12-27 16:29 UTC",
   "system": "temporal",
   "started_at_utc": "20261227T164032Z",
   "concurrency": 8,
@@ -1380,6 +2448,7 @@
   "quiet": "Quiet(waited_s=1.0053229969926178)"
  },
  {
+  "window": "2026-12-28",
   "system": "temporal",
   "started_at_utc": "20261228T104531Z",
   "concurrency": 8,
@@ -1442,6 +2511,7 @@
   "quiet": "Quiet(waited_s=1.0069010680308565)"
  },
  {
+  "window": "2026-12-28",
   "system": "temporal",
   "started_at_utc": "20261228T110151Z",
   "concurrency": 8,
@@ -1504,6 +2574,7 @@
   "quiet": "Quiet(waited_s=1.005299428012222)"
  },
  {
+  "window": "2026-12-28",
   "system": "temporal",
   "started_at_utc": "20261228T111216Z",
   "concurrency": 8,
@@ -1566,6 +2637,7 @@
   "quiet": "Quiet(waited_s=1.006355999968946)"
  },
  {
+  "window": "2026-12-28",
   "system": "temporal_local_activities",
   "started_at_utc": "20261228T104912Z",
   "concurrency": 8,
@@ -1628,6 +2700,7 @@
   "quiet": "Quiet(waited_s=1.0066995710367337)"
  },
  {
+  "window": "2026-12-28",
   "system": "temporal_local_activities",
   "started_at_utc": "20261228T105947Z",
   "concurrency": 8,
@@ -1690,6 +2763,7 @@
   "quiet": "Quiet(waited_s=1.0056896569440141)"
  },
  {
+  "window": "2026-12-28",
   "system": "temporal_local_activities",
   "started_at_utc": "20261228T111012Z",
   "concurrency": 8,
@@ -1752,6 +2826,169 @@
   "quiet": "Quiet(waited_s=1.005394178093411)"
  },
  {
+  "window": "2026-12-23",
+  "system": "dbos",
+  "started_at_utc": "20261223T211532Z",
+  "concurrency": 96,
+  "round": 1,
+  "steps": 10,
+  "processes": 8,
+  "versions": {
+   "postgres": "postgres@sha256:5bf055c7e002b432aea71501b03b09c53097f68e4456a87529efb48637fae579",
+   "dbos": "3.9.0"
+  },
+  "window_s": 29.8,
+  "runs_per_s": 403.32,
+  "steps_per_s": 4030.6,
+  "step_ms": {
+   "p50": 19.691,
+   "p95": 29.045,
+   "p99": 33.871,
+   "mean": 20.132,
+   "n": 108097
+  },
+  "run_ms_from_send_to_end": {
+   "p50": 225.805,
+   "p95": 256.268,
+   "p99": 270.644,
+   "mean": 226.122,
+   "n": 12019
+  },
+  "send_to_first_step_ms": {
+   "p50": 35.499,
+   "p95": 47.929,
+   "p99": 54.155,
+   "mean": 35.993,
+   "n": 12016
+  },
+  "commits_per_step": 4.419,
+  "cpu_ms_per_run": {
+   "postgres": 5.098,
+   "workers": 18.687,
+   "driver": 0.0
+  },
+  "cpus_used": {
+   "postgres": 2.06,
+   "workers": 7.54,
+   "driver": 0.0
+  },
+  "step_bodies_run_twice": 0,
+  "runs_started": 14251,
+  "runs_in_the_database": {
+   "SUCCESS": 14251
+  },
+  "quiet": "Quiet(waited_s=1.0052011020015925)"
+ },
+ {
+  "window": "2026-12-23",
+  "system": "dbos",
+  "started_at_utc": "20261223T212359Z",
+  "concurrency": 96,
+  "round": 2,
+  "steps": 10,
+  "processes": 8,
+  "versions": {
+   "postgres": "postgres@sha256:5bf055c7e002b432aea71501b03b09c53097f68e4456a87529efb48637fae579",
+   "dbos": "3.9.0"
+  },
+  "window_s": 29.8,
+  "runs_per_s": 400.77,
+  "steps_per_s": 4010.7,
+  "step_ms": {
+   "p50": 19.773,
+   "p95": 29.326,
+   "p99": 34.035,
+   "mean": 20.222,
+   "n": 107562
+  },
+  "run_ms_from_send_to_end": {
+   "p50": 226.79,
+   "p95": 257.202,
+   "p99": 270.622,
+   "mean": 227.231,
+   "n": 11943
+  },
+  "send_to_first_step_ms": {
+   "p50": 35.967,
+   "p95": 48.446,
+   "p99": 53.887,
+   "mean": 36.322,
+   "n": 11960
+  },
+  "commits_per_step": 4.415,
+  "cpu_ms_per_run": {
+   "postgres": 5.156,
+   "workers": 18.809,
+   "driver": 0.0
+  },
+  "cpus_used": {
+   "postgres": 2.07,
+   "workers": 7.54,
+   "driver": 0.0
+  },
+  "step_bodies_run_twice": 0,
+  "runs_started": 14184,
+  "runs_in_the_database": {
+   "SUCCESS": 14184
+  },
+  "quiet": "Quiet(waited_s=1.0041559250093997)"
+ },
+ {
+  "window": "2026-12-23",
+  "system": "dbos",
+  "started_at_utc": "20261223T212920Z",
+  "concurrency": 96,
+  "round": 3,
+  "steps": 10,
+  "processes": 8,
+  "versions": {
+   "postgres": "postgres@sha256:5bf055c7e002b432aea71501b03b09c53097f68e4456a87529efb48637fae579",
+   "dbos": "3.9.0"
+  },
+  "window_s": 29.801,
+  "runs_per_s": 403.08,
+  "steps_per_s": 4031.1,
+  "step_ms": {
+   "p50": 19.722,
+   "p95": 29.142,
+   "p99": 33.878,
+   "mean": 20.127,
+   "n": 108113
+  },
+  "run_ms_from_send_to_end": {
+   "p50": 225.906,
+   "p95": 256.467,
+   "p99": 269.671,
+   "mean": 226.165,
+   "n": 12012
+  },
+  "send_to_first_step_ms": {
+   "p50": 35.695,
+   "p95": 48.145,
+   "p99": 53.682,
+   "mean": 36.085,
+   "n": 12016
+  },
+  "commits_per_step": 4.419,
+  "cpu_ms_per_run": {
+   "postgres": 5.002,
+   "workers": 18.698,
+   "driver": 0.0
+  },
+  "cpus_used": {
+   "postgres": 2.02,
+   "workers": 7.54,
+   "driver": 0.0
+  },
+  "step_bodies_run_twice": 0,
+  "runs_started": 14220,
+  "runs_in_the_database": {
+   "SUCCESS": 14220
+  },
+  "quiet": "Quiet(waited_s=1.0047481340006925)"
+ },
+ {
+  "window": "2026-12-28",
   "system": "dbos",
   "started_at_utc": "20261228T105520Z",
   "concurrency": 96,
@@ -1807,6 +3044,7 @@
   "quiet": "Quiet(waited_s=1.0065230999607593)"
  },
  {
+  "window": "2026-12-28",
   "system": "dbos",
   "started_at_utc": "20261228T110544Z",
   "concurrency": 96,
@@ -1862,6 +3100,7 @@
   "quiet": "Quiet(waited_s=1.007120448979549)"
  },
  {
+  "window": "2026-12-28",
   "system": "dbos",
   "started_at_utc": "20261228T111555Z",
   "concurrency": 96,
@@ -1917,6 +3156,178 @@
   "quiet": "Quiet(waited_s=1.0068026490043849)"
  },
  {
+  "window": "2026-12-23",
+  "system": "hatchet",
+  "started_at_utc": "20261223T211659Z",
+  "concurrency": 96,
+  "round": 1,
+  "steps": 10,
+  "processes": 8,
+  "versions": {
+   "postgres": "postgres@sha256:5bf055c7e002b432aea71501b03b09c53097f68e4456a87529efb48637fae579",
+   "hatchet-sdk": "2.2.0",
+   "hatchet-lite": "ghcr.io/hatchet-dev/hatchet/hatchet-lite@sha256:de05db2be0287955b6c335fbdffe1af294caabc87d0a2ac343c0ef19bbce3f3a"
+  },
+  "window_s": 29.801,
+  "runs_per_s": 25.5,
+  "steps_per_s": 250.4,
+  "step_ms": {
+   "p50": 364.72,
+   "p95": 500.145,
+   "p99": 571.928,
+   "mean": 374.938,
+   "n": 6711
+  },
+  "run_ms_from_send_to_end": {
+   "p50": 3761.084,
+   "p95": 4421.309,
+   "p99": 4635.184,
+   "mean": 3813.403,
+   "n": 760
+  },
+  "send_to_first_step_ms": {
+   "p50": 162.595,
+   "p95": 241.905,
+   "p99": 280.159,
+   "mean": 165.365,
+   "n": 751
+  },
+  "commits_per_step": 31.122,
+  "cpu_ms_per_run": {
+   "postgres": 176.71,
+   "workers": 78.345,
+   "driver": 5.274,
+   "engine": 88.855
+  },
+  "cpus_used": {
+   "postgres": 4.51,
+   "workers": 2.0,
+   "driver": 0.13,
+   "engine": 2.27
+  },
+  "step_bodies_run_twice": 0,
+  "runs_started": 1054,
+  "runs_in_the_database": {
+   "COMPLETED": 1054
+  },
+  "quiet": "Quiet(waited_s=1.0040478350128978)"
+ },
+ {
+  "window": "2026-12-23",
+  "system": "hatchet",
+  "started_at_utc": "20261223T212219Z",
+  "concurrency": 96,
+  "round": 2,
+  "steps": 10,
+  "processes": 8,
+  "versions": {
+   "postgres": "postgres@sha256:5bf055c7e002b432aea71501b03b09c53097f68e4456a87529efb48637fae579",
+   "hatchet-sdk": "2.2.0",
+   "hatchet-lite": "ghcr.io/hatchet-dev/hatchet/hatchet-lite@sha256:de05db2be0287955b6c335fbdffe1af294caabc87d0a2ac343c0ef19bbce3f3a"
+  },
+  "window_s": 29.818,
+  "runs_per_s": 24.78,
+  "steps_per_s": 248.0,
+  "step_ms": {
+   "p50": 369.829,
+   "p95": 491.59,
+   "p99": 551.614,
+   "mean": 379.513,
+   "n": 6671
+  },
+  "run_ms_from_send_to_end": {
+   "p50": 3833.139,
+   "p95": 4383.123,
+   "p99": 4565.14,
+   "mean": 3866.972,
+   "n": 739
+  },
+  "send_to_first_step_ms": {
+   "p50": 159.009,
+   "p95": 246.005,
+   "p99": 269.846,
+   "mean": 162.518,
+   "n": 723
+  },
+  "commits_per_step": 31.346,
+  "cpu_ms_per_run": {
+   "postgres": 182.62,
+   "workers": 80.235,
+   "driver": 5.487,
+   "engine": 91.911
+  },
+  "cpus_used": {
+   "postgres": 4.53,
+   "workers": 1.99,
+   "driver": 0.14,
+   "engine": 2.28
+  },
+  "step_bodies_run_twice": 0,
+  "runs_started": 1042,
+  "runs_in_the_database": {
+   "COMPLETED": 1042
+  },
+  "quiet": "Quiet(waited_s=1.0042499860282987)"
+ },
+ {
+  "window": "2026-12-23",
+  "system": "hatchet",
+  "started_at_utc": "20261223T212739Z",
+  "concurrency": 96,
+  "round": 3,
+  "steps": 10,
+  "processes": 8,
+  "versions": {
+   "postgres": "postgres@sha256:5bf055c7e002b432aea71501b03b09c53097f68e4456a87529efb48637fae579",
+   "hatchet-sdk": "2.2.0",
+   "hatchet-lite": "ghcr.io/hatchet-dev/hatchet/hatchet-lite@sha256:de05db2be0287955b6c335fbdffe1af294caabc87d0a2ac343c0ef19bbce3f3a"
+  },
+  "window_s": 29.819,
+  "runs_per_s": 25.65,
+  "steps_per_s": 253.7,
+  "step_ms": {
+   "p50": 360.39,
+   "p95": 481.345,
+   "p99": 566.767,
+   "mean": 370.702,
+   "n": 6803
+  },
+  "run_ms_from_send_to_end": {
+   "p50": 3725.487,
+   "p95": 4244.53,
+   "p99": 4560.936,
+   "mean": 3767.693,
+   "n": 765
+  },
+  "send_to_first_step_ms": {
+   "p50": 156.75,
+   "p95": 247.256,
+   "p99": 283.991,
+   "mean": 161.836,
+   "n": 763
+  },
+  "commits_per_step": 31.186,
+  "cpu_ms_per_run": {
+   "postgres": 175.252,
+   "workers": 78.696,
+   "driver": 5.244,
+   "engine": 89.689
+  },
+  "cpus_used": {
+   "postgres": 4.5,
+   "workers": 2.02,
+   "driver": 0.13,
+   "engine": 2.3
+  },
+  "step_bodies_run_twice": 0,
+  "runs_started": 1056,
+  "runs_in_the_database": {
+   "COMPLETED": 1056
+  },
+  "quiet": "Quiet(waited_s=1.0041678309789859)"
+ },
+ {
+  "window": "2026-12-28",
   "system": "hatchet",
   "started_at_utc": "20261228T105208Z",
   "concurrency": 96,
@@ -1975,6 +3386,7 @@
   "quiet": "Quiet(waited_s=1.0070655029267073)"
  },
  {
+  "window": "2026-12-28",
   "system": "hatchet",
   "started_at_utc": "20261228T110234Z",
   "concurrency": 96,
@@ -2033,6 +3445,7 @@
   "quiet": "Quiet(waited_s=1.0079286170657724)"
  },
  {
+  "window": "2026-12-28",
   "system": "hatchet",
   "started_at_utc": "20261228T111934Z",
   "concurrency": 96,
@@ -2091,6 +3504,7 @@
   "quiet": "Quiet(waited_s=1.012663287925534)"
  },
  {
+  "window": "2026-12-28",
   "system": "inngest_python",
   "started_at_utc": "20261228T105305Z",
   "concurrency": 96,
@@ -2152,6 +3566,7 @@
   "quiet": "Quiet(waited_s=1.0074712060159072)"
  },
  {
+  "window": "2026-12-28",
   "system": "inngest_python",
   "started_at_utc": "20261228T110330Z",
   "concurrency": 96,
@@ -2213,6 +3628,7 @@
   "quiet": "Quiet(waited_s=1.007505350979045)"
  },
  {
+  "window": "2026-12-28",
   "system": "inngest_python",
   "started_at_utc": "20261228T112029Z",
   "concurrency": 96,
@@ -2274,6 +3690,178 @@
   "quiet": "Quiet(waited_s=1.0078535949578509)"
  },
  {
+  "window": "2026-12-27 15:57 UTC",
+  "system": "perennial_inline",
+  "started_at_utc": "20261227T160105Z",
+  "concurrency": 96,
+  "round": 1,
+  "steps": 10,
+  "processes": 8,
+  "seats_per_process": 100,
+  "versions": {
+   "postgres": "postgres@sha256:5bf055c7e002b432aea71501b03b09c53097f68e4456a87529efb48637fae579",
+   "perennial": "0.9.0@f43a6eb52e"
+  },
+  "window_s": 29.824,
+  "runs_per_s": 252.88,
+  "steps_per_s": 2527.6,
+  "step_ms": {
+   "p50": 13.385,
+   "p95": 22.665,
+   "p99": 30.664,
+   "mean": 14.135,
+   "n": 67878
+  },
+  "run_ms_from_send_to_end": {
+   "p50": 376.365,
+   "p95": 430.506,
+   "p99": 482.207,
+   "mean": 379.068,
+   "n": 7542
+  },
+  "send_to_first_step_ms": {
+   "p50": 243.4,
+   "p95": 286.77,
+   "p99": 319.609,
+   "mean": 243.863,
+   "n": 7506
+  },
+  "commits_per_step": 2.837,
+  "cpu_ms_per_run": {
+   "postgres": 21.358,
+   "workers": 9.091,
+   "driver": 0.734
+  },
+  "cpus_used": {
+   "postgres": 5.4,
+   "workers": 2.3,
+   "driver": 0.19
+  },
+  "step_bodies_run_twice": 0,
+  "postgres_own_mib": 884.1,
+  "postgres_sessions": 104,
+  "runs_started": 8990,
+  "runs_in_the_database": {
+   "7": 8990
+  },
+  "quiet": "Quiet(waited_s=1.007330377935432)"
+ },
+ {
+  "window": "2026-12-27 15:57 UTC",
+  "system": "perennial_inline",
+  "started_at_utc": "20261227T160438Z",
+  "concurrency": 96,
+  "round": 2,
+  "steps": 10,
+  "processes": 8,
+  "seats_per_process": 100,
+  "versions": {
+   "postgres": "postgres@sha256:5bf055c7e002b432aea71501b03b09c53097f68e4456a87529efb48637fae579",
+   "perennial": "0.9.0@f43a6eb52e"
+  },
+  "window_s": 29.803,
+  "runs_per_s": 260.88,
+  "steps_per_s": 2608.7,
+  "step_ms": {
+   "p50": 12.833,
+   "p95": 22.704,
+   "p99": 33.038,
+   "mean": 13.734,
+   "n": 69971
+  },
+  "run_ms_from_send_to_end": {
+   "p50": 363.355,
+   "p95": 418.992,
+   "p99": 478.139,
+   "mean": 367.033,
+   "n": 7775
+  },
+  "send_to_first_step_ms": {
+   "p50": 233.51,
+   "p95": 284.646,
+   "p99": 333.975,
+   "mean": 235.051,
+   "n": 7776
+  },
+  "commits_per_step": 2.839,
+  "cpu_ms_per_run": {
+   "postgres": 20.62,
+   "workers": 8.418,
+   "driver": 0.684
+  },
+  "cpus_used": {
+   "postgres": 5.38,
+   "workers": 2.2,
+   "driver": 0.18
+  },
+  "step_bodies_run_twice": 0,
+  "postgres_own_mib": 885.2,
+  "postgres_sessions": 104,
+  "runs_started": 9244,
+  "runs_in_the_database": {
+   "7": 9244
+  },
+  "quiet": "Quiet(waited_s=2.007109732949175)"
+ },
+ {
+  "window": "2026-12-27 15:57 UTC",
+  "system": "perennial_inline",
+  "started_at_utc": "20261227T160804Z",
+  "concurrency": 96,
+  "round": 3,
+  "steps": 10,
+  "processes": 8,
+  "seats_per_process": 100,
+  "versions": {
+   "postgres": "postgres@sha256:5bf055c7e002b432aea71501b03b09c53097f68e4456a87529efb48637fae579",
+   "perennial": "0.9.0@f43a6eb52e"
+  },
+  "window_s": 29.803,
+  "runs_per_s": 264.24,
+  "steps_per_s": 2647.7,
+  "step_ms": {
+   "p50": 12.47,
+   "p95": 21.304,
+   "p99": 30.401,
+   "mean": 13.285,
+   "n": 71037
+  },
+  "run_ms_from_send_to_end": {
+   "p50": 358.712,
+   "p95": 417.523,
+   "p99": 464.874,
+   "mean": 361.936,
+   "n": 7875
+  },
+  "send_to_first_step_ms": {
+   "p50": 233.165,
+   "p95": 275.745,
+   "p99": 318.115,
+   "mean": 234.482,
+   "n": 7872
+  },
+  "commits_per_step": 2.825,
+  "cpu_ms_per_run": {
+   "postgres": 20.346,
+   "workers": 8.106,
+   "driver": 0.671
+  },
+  "cpus_used": {
+   "postgres": 5.38,
+   "workers": 2.14,
+   "driver": 0.18
+  },
+  "step_bodies_run_twice": 0,
+  "postgres_own_mib": 859.2,
+  "postgres_sessions": 104,
+  "runs_started": 9426,
+  "runs_in_the_database": {
+   "7": 9426
+  },
+  "quiet": "Quiet(waited_s=1.0055418119300157)"
+ },
+ {
+  "window": "2026-12-27 16:29 UTC",
   "system": "perennial_inline",
   "started_at_utc": "20261227T163338Z",
   "concurrency": 96,
@@ -2330,6 +3918,7 @@
   "quiet": "Quiet(waited_s=1.0065358959836885)"
  },
  {
+  "window": "2026-12-27 16:29 UTC",
   "system": "perennial_inline",
   "started_at_utc": "20261227T163750Z",
   "concurrency": 96,
@@ -2386,6 +3975,7 @@
   "quiet": "Quiet(waited_s=1.0065517879556865)"
  },
  {
+  "window": "2026-12-27 16:29 UTC",
   "system": "perennial_inline",
   "started_at_utc": "20261227T164159Z",
   "concurrency": 96,
@@ -2442,6 +4032,7 @@
   "quiet": "Quiet(waited_s=1.0066886970307678)"
  },
  {
+  "window": "2026-12-28",
   "system": "perennial_inline",
   "started_at_utc": "20261228T105438Z",
   "concurrency": 96,
@@ -2498,6 +4089,7 @@
   "quiet": "Quiet(waited_s=1.0067933859536424)"
  },
  {
+  "window": "2026-12-28",
   "system": "perennial_inline",
   "started_at_utc": "20261228T110503Z",
   "concurrency": 96,
@@ -2554,6 +4146,7 @@
   "quiet": "Quiet(waited_s=1.0091462830314413)"
  },
  {
+  "window": "2026-12-28",
   "system": "perennial_inline",
   "started_at_utc": "20261228T111514Z",
   "concurrency": 96,
@@ -2610,6 +4203,178 @@
   "quiet": "Quiet(waited_s=1.0072741220938042)"
  },
  {
+  "window": "2026-12-27 15:57 UTC",
+  "system": "perennial_queued",
+  "started_at_utc": "20261227T155935Z",
+  "concurrency": 96,
+  "round": 1,
+  "steps": 10,
+  "processes": 8,
+  "seats_per_process": 100,
+  "versions": {
+   "postgres": "postgres@sha256:5bf055c7e002b432aea71501b03b09c53097f68e4456a87529efb48637fae579",
+   "perennial": "0.9.0@f43a6eb52e"
+  },
+  "window_s": 29.834,
+  "runs_per_s": 108.74,
+  "steps_per_s": 1085.4,
+  "step_ms": {
+   "p50": 87.543,
+   "p95": 116.887,
+   "p99": 133.472,
+   "mean": 85.304,
+   "n": 29140
+  },
+  "run_ms_from_send_to_end": {
+   "p50": 873.979,
+   "p95": 1051.238,
+   "p99": 1178.412,
+   "mean": 882.731,
+   "n": 3244
+  },
+  "send_to_first_step_ms": {
+   "p50": 75.056,
+   "p95": 121.823,
+   "p99": 136.082,
+   "mean": 76.101,
+   "n": 3242
+  },
+  "commits_per_step": 4.465,
+  "cpu_ms_per_run": {
+   "postgres": 49.381,
+   "workers": 32.065,
+   "driver": 1.468
+  },
+  "cpus_used": {
+   "postgres": 5.37,
+   "workers": 3.49,
+   "driver": 0.16
+  },
+  "step_bodies_run_twice": 0,
+  "postgres_own_mib": 945.2,
+  "postgres_sessions": 104,
+  "runs_started": 3962,
+  "runs_in_the_database": {
+   "7": 3962
+  },
+  "quiet": "Quiet(waited_s=1.0051469560712576)"
+ },
+ {
+  "window": "2026-12-27 15:57 UTC",
+  "system": "perennial_queued",
+  "started_at_utc": "20261227T160520Z",
+  "concurrency": 96,
+  "round": 2,
+  "steps": 10,
+  "processes": 8,
+  "seats_per_process": 100,
+  "versions": {
+   "postgres": "postgres@sha256:5bf055c7e002b432aea71501b03b09c53097f68e4456a87529efb48637fae579",
+   "perennial": "0.9.0@f43a6eb52e"
+  },
+  "window_s": 29.794,
+  "runs_per_s": 112.54,
+  "steps_per_s": 1128.5,
+  "step_ms": {
+   "p50": 84.584,
+   "p95": 112.554,
+   "p99": 128.803,
+   "mean": 82.197,
+   "n": 30257
+  },
+  "run_ms_from_send_to_end": {
+   "p50": 846.076,
+   "p95": 987.586,
+   "p99": 1077.988,
+   "mean": 850.06,
+   "n": 3353
+  },
+  "send_to_first_step_ms": {
+   "p50": 72.488,
+   "p95": 114.216,
+   "p99": 136.405,
+   "mean": 73.5,
+   "n": 3365
+  },
+  "commits_per_step": 4.474,
+  "cpu_ms_per_run": {
+   "postgres": 47.318,
+   "workers": 30.603,
+   "driver": 1.384
+  },
+  "cpus_used": {
+   "postgres": 5.33,
+   "workers": 3.44,
+   "driver": 0.16
+  },
+  "step_bodies_run_twice": 0,
+  "postgres_own_mib": 970.6,
+  "postgres_sessions": 105,
+  "runs_started": 4106,
+  "runs_in_the_database": {
+   "7": 4106
+  },
+  "quiet": "Quiet(waited_s=1.0056757079437375)"
+ },
+ {
+  "window": "2026-12-27 15:57 UTC",
+  "system": "perennial_queued",
+  "started_at_utc": "20261227T160845Z",
+  "concurrency": 96,
+  "round": 3,
+  "steps": 10,
+  "processes": 8,
+  "seats_per_process": 100,
+  "versions": {
+   "postgres": "postgres@sha256:5bf055c7e002b432aea71501b03b09c53097f68e4456a87529efb48637fae579",
+   "perennial": "0.9.0@f43a6eb52e"
+  },
+  "window_s": 29.819,
+  "runs_per_s": 116.07,
+  "steps_per_s": 1163.8,
+  "step_ms": {
+   "p50": 81.805,
+   "p95": 108.56,
+   "p99": 121.197,
+   "mean": 79.568,
+   "n": 31249
+  },
+  "run_ms_from_send_to_end": {
+   "p50": 822.685,
+   "p95": 958.313,
+   "p99": 1056.766,
+   "mean": 824.42,
+   "n": 3461
+  },
+  "send_to_first_step_ms": {
+   "p50": 70.098,
+   "p95": 109.761,
+   "p99": 138.416,
+   "mean": 71.124,
+   "n": 3455
+  },
+  "commits_per_step": 4.485,
+  "cpu_ms_per_run": {
+   "postgres": 45.914,
+   "workers": 29.906,
+   "driver": 1.335
+  },
+  "cpus_used": {
+   "postgres": 5.33,
+   "workers": 3.47,
+   "driver": 0.15
+  },
+  "step_bodies_run_twice": 0,
+  "postgres_own_mib": 948.4,
+  "postgres_sessions": 104,
+  "runs_started": 4233,
+  "runs_in_the_database": {
+   "7": 4233
+  },
+  "quiet": "Quiet(waited_s=1.0067770730238408)"
+ },
+ {
+  "window": "2026-12-27 16:29 UTC",
   "system": "perennial_queued",
   "started_at_utc": "20261227T163128Z",
   "concurrency": 96,
@@ -2666,6 +4431,7 @@
   "quiet": "Quiet(waited_s=1.0051051159389317)"
  },
  {
+  "window": "2026-12-27 16:29 UTC",
   "system": "perennial_queued",
   "started_at_utc": "20261227T163831Z",
   "concurrency": 96,
@@ -2722,6 +4488,7 @@
   "quiet": "Quiet(waited_s=1.0056314039975405)"
  },
  {
+  "window": "2026-12-27 16:29 UTC",
   "system": "perennial_queued",
   "started_at_utc": "20261227T164240Z",
   "concurrency": 96,
@@ -2778,6 +4545,7 @@
   "quiet": "Quiet(waited_s=1.0052214780589566)"
  },
  {
+  "window": "2026-12-28",
   "system": "perennial_queued",
   "started_at_utc": "20261228T105036Z",
   "concurrency": 96,
@@ -2834,6 +4602,7 @@
   "quiet": "Quiet(waited_s=1.0066199810244143)"
  },
  {
+  "window": "2026-12-28",
   "system": "perennial_queued",
   "started_at_utc": "20261228T110755Z",
   "concurrency": 96,
@@ -2890,6 +4659,7 @@
   "quiet": "Quiet(waited_s=1.0067213260335848)"
  },
  {
+  "window": "2026-12-28",
   "system": "perennial_queued",
   "started_at_utc": "20261228T111805Z",
   "concurrency": 96,
@@ -2946,6 +4716,376 @@
   "quiet": "Quiet(waited_s=1.0071079309564084)"
  },
  {
+  "window": "2026-12-27 morning",
+  "system": "temporal",
+  "started_at_utc": "20261227T090359Z",
+  "concurrency": 96,
+  "round": 1,
+  "steps": 10,
+  "processes": 8,
+  "versions": {
+   "postgres": "postgres@sha256:5bf055c7e002b432aea71501b03b09c53097f68e4456a87529efb48637fae579",
+   "temporalio": "1.38.0",
+   "temporal-server": "temporalio/server@sha256:fdcb7db9dddb7c15f4a43cbd32663817dada015933f26285264efea7b1e09dc7",
+   "temporal-admin-tools": "temporalio/admin-tools@sha256:a73ee0eed0333dd5f350a2362c6abce6938910b1f63891ccd882aa0faf9973d2",
+   "history_shards": "512"
+  },
+  "window_s": 29.801,
+  "runs_per_s": 54.09,
+  "steps_per_s": 535.5,
+  "step_ms": {
+   "p50": 76.743,
+   "p95": 176.255,
+   "p99": 4095.355,
+   "mean": 155.865,
+   "n": 14353
+  },
+  "run_ms_from_send_to_end": {
+   "p50": 1026.934,
+   "p95": 5414.615,
+   "p99": 6024.906,
+   "mean": 1728.259,
+   "n": 1612
+  },
+  "send_to_first_step_ms": {
+   "p50": 124.584,
+   "p95": 235.919,
+   "p99": 3936.663,
+   "mean": 184.845,
+   "n": 1605
+  },
+  "commits_per_step": 18.953,
+  "cpu_ms_per_run": {
+   "postgres": 49.669,
+   "workers": 40.666,
+   "driver": 2.648,
+   "engine": 78.365
+  },
+  "cpus_used": {
+   "postgres": 2.69,
+   "workers": 2.2,
+   "driver": 0.14,
+   "engine": 4.24
+  },
+  "step_bodies_run_twice": 0,
+  "postgres_own_mib": 128.7,
+  "runs_started": 2103,
+  "runs_in_the_database": {
+   "2": 2103
+  },
+  "quiet": "Quiet(waited_s=1.0040590219432488)"
+ },
+ {
+  "window": "2026-12-27 morning",
+  "system": "temporal",
+  "started_at_utc": "20261227T090731Z",
+  "concurrency": 96,
+  "round": 2,
+  "steps": 10,
+  "processes": 8,
+  "versions": {
+   "postgres": "postgres@sha256:5bf055c7e002b432aea71501b03b09c53097f68e4456a87529efb48637fae579",
+   "temporalio": "1.38.0",
+   "temporal-server": "temporalio/server@sha256:fdcb7db9dddb7c15f4a43cbd32663817dada015933f26285264efea7b1e09dc7",
+   "temporal-admin-tools": "temporalio/admin-tools@sha256:a73ee0eed0333dd5f350a2362c6abce6938910b1f63891ccd882aa0faf9973d2",
+   "history_shards": "512"
+  },
+  "window_s": 29.802,
+  "runs_per_s": 53.79,
+  "steps_per_s": 535.0,
+  "step_ms": {
+   "p50": 73.554,
+   "p95": 181.498,
+   "p99": 4069.067,
+   "mean": 152.652,
+   "n": 14344
+  },
+  "run_ms_from_send_to_end": {
+   "p50": 1009.276,
+   "p95": 5382.327,
+   "p99": 6292.364,
+   "mean": 1705.658,
+   "n": 1603
+  },
+  "send_to_first_step_ms": {
+   "p50": 117.505,
+   "p95": 248.552,
+   "p99": 4011.275,
+   "mean": 207.735,
+   "n": 1599
+  },
+  "commits_per_step": 18.896,
+  "cpu_ms_per_run": {
+   "postgres": 49.295,
+   "workers": 40.966,
+   "driver": 2.646,
+   "engine": 79.26
+  },
+  "cpus_used": {
+   "postgres": 2.65,
+   "workers": 2.2,
+   "driver": 0.14,
+   "engine": 4.26
+  },
+  "step_bodies_run_twice": 0,
+  "postgres_own_mib": 129.1,
+  "runs_started": 2102,
+  "runs_in_the_database": {
+   "2": 2102
+  },
+  "quiet": "Quiet(waited_s=3.004747678991407)"
+ },
+ {
+  "window": "2026-12-27 morning",
+  "system": "temporal",
+  "started_at_utc": "20261227T091308Z",
+  "concurrency": 96,
+  "round": 3,
+  "steps": 10,
+  "processes": 8,
+  "versions": {
+   "postgres": "postgres@sha256:5bf055c7e002b432aea71501b03b09c53097f68e4456a87529efb48637fae579",
+   "temporalio": "1.38.0",
+   "temporal-server": "temporalio/server@sha256:fdcb7db9dddb7c15f4a43cbd32663817dada015933f26285264efea7b1e09dc7",
+   "temporal-admin-tools": "temporalio/admin-tools@sha256:a73ee0eed0333dd5f350a2362c6abce6938910b1f63891ccd882aa0faf9973d2",
+   "history_shards": "512"
+  },
+  "window_s": 29.803,
+  "runs_per_s": 53.42,
+  "steps_per_s": 534.7,
+  "step_ms": {
+   "p50": 80.771,
+   "p95": 190.142,
+   "p99": 3935.495,
+   "mean": 155.211,
+   "n": 14342
+  },
+  "run_ms_from_send_to_end": {
+   "p50": 1129.959,
+   "p95": 5450.786,
+   "p99": 6026.771,
+   "mean": 1727.184,
+   "n": 1592
+  },
+  "send_to_first_step_ms": {
+   "p50": 130.966,
+   "p95": 256.666,
+   "p99": 4073.858,
+   "mean": 208.292,
+   "n": 1593
+  },
+  "commits_per_step": 18.799,
+  "cpu_ms_per_run": {
+   "postgres": 49.61,
+   "workers": 41.575,
+   "driver": 2.723,
+   "engine": 79.627
+  },
+  "cpus_used": {
+   "postgres": 2.65,
+   "workers": 2.22,
+   "driver": 0.15,
+   "engine": 4.25
+  },
+  "step_bodies_run_twice": 0,
+  "postgres_own_mib": 129.2,
+  "runs_started": 2087,
+  "runs_in_the_database": {
+   "2": 2087
+  },
+  "quiet": "Quiet(waited_s=1.0040845789480954)"
+ },
+ {
+  "window": "2026-12-27 15:57 UTC",
+  "system": "temporal",
+  "started_at_utc": "20261227T160017Z",
+  "concurrency": 96,
+  "round": 1,
+  "steps": 10,
+  "processes": 8,
+  "versions": {
+   "postgres": "postgres@sha256:5bf055c7e002b432aea71501b03b09c53097f68e4456a87529efb48637fae579",
+   "temporalio": "1.38.0",
+   "temporal-server": "temporalio/server@sha256:fdcb7db9dddb7c15f4a43cbd32663817dada015933f26285264efea7b1e09dc7",
+   "temporal-admin-tools": "temporalio/admin-tools@sha256:a73ee0eed0333dd5f350a2362c6abce6938910b1f63891ccd882aa0faf9973d2",
+   "history_shards": "512"
+  },
+  "window_s": 29.8,
+  "runs_per_s": 54.56,
+  "steps_per_s": 548.7,
+  "step_ms": {
+   "p50": 100.407,
+   "p95": 231.648,
+   "p99": 1032.791,
+   "mean": 152.457,
+   "n": 14723
+  },
+  "run_ms_from_send_to_end": {
+   "p50": 1422.308,
+   "p95": 5194.154,
+   "p99": 6012.865,
+   "mean": 1687.356,
+   "n": 1626
+  },
+  "send_to_first_step_ms": {
+   "p50": 157.288,
+   "p95": 288.844,
+   "p99": 3709.193,
+   "mean": 200.253,
+   "n": 1629
+  },
+  "commits_per_step": 19.175,
+  "cpu_ms_per_run": {
+   "postgres": 54.663,
+   "workers": 47.007,
+   "driver": 2.816,
+   "engine": 84.83
+  },
+  "cpus_used": {
+   "postgres": 2.98,
+   "workers": 2.56,
+   "driver": 0.15,
+   "engine": 4.63
+  },
+  "step_bodies_run_twice": 0,
+  "postgres_own_mib": 129.7,
+  "postgres_sessions": 57,
+  "runs_started": 2096,
+  "runs_in_the_database": {
+   "2": 2096
+  },
+  "log_lines_with_a_refused_request": 216,
+  "allowed_requests_per_s": 2400,
+  "quiet": "Quiet(waited_s=1.0052905639167875)"
+ },
+ {
+  "window": "2026-12-27 15:57 UTC",
+  "system": "temporal",
+  "started_at_utc": "20261227T160348Z",
+  "concurrency": 96,
+  "round": 2,
+  "steps": 10,
+  "processes": 8,
+  "versions": {
+   "postgres": "postgres@sha256:5bf055c7e002b432aea71501b03b09c53097f68e4456a87529efb48637fae579",
+   "temporalio": "1.38.0",
+   "temporal-server": "temporalio/server@sha256:fdcb7db9dddb7c15f4a43cbd32663817dada015933f26285264efea7b1e09dc7",
+   "temporal-admin-tools": "temporalio/admin-tools@sha256:a73ee0eed0333dd5f350a2362c6abce6938910b1f63891ccd882aa0faf9973d2",
+   "history_shards": "512"
+  },
+  "window_s": 29.802,
+  "runs_per_s": 54.69,
+  "steps_per_s": 548.9,
+  "step_ms": {
+   "p50": 110.309,
+   "p95": 226.035,
+   "p99": 950.945,
+   "mean": 150.765,
+   "n": 14734
+  },
+  "run_ms_from_send_to_end": {
+   "p50": 1465.672,
+   "p95": 4474.3,
+   "p99": 6368.098,
+   "mean": 1684.337,
+   "n": 1630
+  },
+  "send_to_first_step_ms": {
+   "p50": 176.507,
+   "p95": 316.84,
+   "p99": 781.223,
+   "mean": 207.04,
+   "n": 1625
+  },
+  "commits_per_step": 19.08,
+  "cpu_ms_per_run": {
+   "postgres": 55.488,
+   "workers": 47.267,
+   "driver": 2.821,
+   "engine": 84.487
+  },
+  "cpus_used": {
+   "postgres": 3.03,
+   "workers": 2.59,
+   "driver": 0.15,
+   "engine": 4.62
+  },
+  "step_bodies_run_twice": 0,
+  "postgres_own_mib": 128.9,
+  "postgres_sessions": 57,
+  "runs_started": 2105,
+  "runs_in_the_database": {
+   "2": 2105
+  },
+  "log_lines_with_a_refused_request": 188,
+  "allowed_requests_per_s": 2400,
+  "quiet": "Quiet(waited_s=1.0048617600696161)"
+ },
+ {
+  "window": "2026-12-27 15:57 UTC",
+  "system": "temporal",
+  "started_at_utc": "20261227T160926Z",
+  "concurrency": 96,
+  "round": 3,
+  "steps": 10,
+  "processes": 8,
+  "versions": {
+   "postgres": "postgres@sha256:5bf055c7e002b432aea71501b03b09c53097f68e4456a87529efb48637fae579",
+   "temporalio": "1.38.0",
+   "temporal-server": "temporalio/server@sha256:fdcb7db9dddb7c15f4a43cbd32663817dada015933f26285264efea7b1e09dc7",
+   "temporal-admin-tools": "temporalio/admin-tools@sha256:a73ee0eed0333dd5f350a2362c6abce6938910b1f63891ccd882aa0faf9973d2",
+   "history_shards": "512"
+  },
+  "window_s": 29.799,
+  "runs_per_s": 53.19,
+  "steps_per_s": 532.0,
+  "step_ms": {
+   "p50": 83.846,
+   "p95": 226.823,
+   "p99": 3802.674,
+   "mean": 157.079,
+   "n": 14270
+  },
+  "run_ms_from_send_to_end": {
+   "p50": 1173.118,
+   "p95": 5473.241,
+   "p99": 8749.151,
+   "mean": 1725.84,
+   "n": 1585
+  },
+  "send_to_first_step_ms": {
+   "p50": 131.061,
+   "p95": 246.44,
+   "p99": 3993.024,
+   "mean": 183.727,
+   "n": 1584
+  },
+  "commits_per_step": 19.028,
+  "cpu_ms_per_run": {
+   "postgres": 51.19,
+   "workers": 42.869,
+   "driver": 2.765,
+   "engine": 79.958
+  },
+  "cpus_used": {
+   "postgres": 2.72,
+   "workers": 2.28,
+   "driver": 0.15,
+   "engine": 4.25
+  },
+  "step_bodies_run_twice": 0,
+  "postgres_own_mib": 129.2,
+  "postgres_sessions": 57,
+  "runs_started": 2062,
+  "runs_in_the_database": {
+   "2": 2062
+  },
+  "log_lines_with_a_refused_request": 301,
+  "allowed_requests_per_s": 2400,
+  "quiet": "Quiet(waited_s=1.004881868022494)"
+ },
+ {
+  "window": "2026-12-27 16:29 UTC",
   "system": "temporal",
   "started_at_utc": "20261227T163210Z",
   "concurrency": 96,
@@ -3008,6 +5148,7 @@
   "quiet": "Quiet(waited_s=1.0051311920396984)"
  },
  {
+  "window": "2026-12-27 16:29 UTC",
   "system": "temporal",
   "started_at_utc": "20261227T163620Z",
   "concurrency": 96,
@@ -3070,6 +5211,7 @@
   "quiet": "Quiet(waited_s=1.0046073870034888)"
  },
  {
+  "window": "2026-12-27 16:29 UTC",
   "system": "temporal",
   "started_at_utc": "20261227T164322Z",
   "concurrency": 96,
@@ -3132,6 +5274,7 @@
   "quiet": "Quiet(waited_s=1.0051479550311342)"
  },
  {
+  "window": "2026-12-28",
   "system": "temporal",
   "started_at_utc": "20261228T105118Z",
   "concurrency": 96,
@@ -3194,6 +5337,7 @@
   "quiet": "Quiet(waited_s=1.0057554839877412)"
  },
  {
+  "window": "2026-12-28",
   "system": "temporal",
   "started_at_utc": "20261228T110837Z",
   "concurrency": 96,
@@ -3256,6 +5400,7 @@
   "quiet": "Quiet(waited_s=1.0070419409312308)"
  },
  {
+  "window": "2026-12-28",
   "system": "temporal",
   "started_at_utc": "20261228T111847Z",
   "concurrency": 96,
@@ -3318,6 +5463,7 @@
   "quiet": "Quiet(waited_s=1.0564431110396981)"
  },
  {
+  "window": "2026-12-28",
   "system": "temporal_local_activities",
   "started_at_utc": "20261228T105605Z",
   "concurrency": 96,
@@ -3380,6 +5526,7 @@
   "quiet": "Quiet(waited_s=1.0064410370541736)"
  },
  {
+  "window": "2026-12-28",
   "system": "temporal_local_activities",
   "started_at_utc": "20261228T110629Z",
   "concurrency": 96,
@@ -3442,6 +5589,7 @@
   "quiet": "Quiet(waited_s=1.0056208319729194)"
  },
  {
+  "window": "2026-12-28",
   "system": "temporal_local_activities",
   "started_at_utc": "20261228T111640Z",
   "concurrency": 96,
@@ -3504,6 +5652,196 @@
   "quiet": "Quiet(waited_s=1.0060289179673418)"
  },
  {
+  "window": "2026-12-27 15:54 UTC",
+  "system": "temporal_raised_limits",
+  "started_at_utc": "20261227T155449Z",
+  "concurrency": 96,
+  "round": 1,
+  "steps": 10,
+  "processes": 8,
+  "versions": {
+   "postgres": "postgres@sha256:5bf055c7e002b432aea71501b03b09c53097f68e4456a87529efb48637fae579",
+   "temporalio": "1.38.0",
+   "temporal-server": "temporalio/server@sha256:fdcb7db9dddb7c15f4a43cbd32663817dada015933f26285264efea7b1e09dc7",
+   "temporal-admin-tools": "temporalio/admin-tools@sha256:a73ee0eed0333dd5f350a2362c6abce6938910b1f63891ccd882aa0faf9973d2",
+   "history_shards": "512"
+  },
+  "window_s": 29.803,
+  "runs_per_s": 60.87,
+  "steps_per_s": 606.0,
+  "step_ms": {
+   "p50": 130.993,
+   "p95": 229.577,
+   "p99": 284.218,
+   "mean": 139.74,
+   "n": 16244
+  },
+  "run_ms_from_send_to_end": {
+   "p50": 1538.592,
+   "p95": 2035.097,
+   "p99": 2448.672,
+   "mean": 1576.652,
+   "n": 1814
+  },
+  "send_to_first_step_ms": {
+   "p50": 212.057,
+   "p95": 327.438,
+   "p99": 384.654,
+   "mean": 221.826,
+   "n": 1817
+  },
+  "commits_per_step": 19.257,
+  "cpu_ms_per_run": {
+   "postgres": 54.304,
+   "workers": 45.642,
+   "driver": 2.6,
+   "engine": 81.797
+  },
+  "cpus_used": {
+   "postgres": 3.31,
+   "workers": 2.78,
+   "driver": 0.16,
+   "engine": 4.98
+  },
+  "step_bodies_run_twice": 0,
+  "postgres_own_mib": 128.6,
+  "postgres_sessions": 56,
+  "runs_started": 2299,
+  "runs_in_the_database": {
+   "2": 2299
+  },
+  "log_lines_with_a_refused_request": 0,
+  "allowed_requests_per_s": 100000,
+  "quiet": "Quiet(waited_s=1.0085828920127824)"
+ },
+ {
+  "window": "2026-12-27 15:54 UTC",
+  "system": "temporal_raised_limits",
+  "started_at_utc": "20261227T155534Z",
+  "concurrency": 96,
+  "round": 2,
+  "steps": 10,
+  "processes": 8,
+  "versions": {
+   "postgres": "postgres@sha256:5bf055c7e002b432aea71501b03b09c53097f68e4456a87529efb48637fae579",
+   "temporalio": "1.38.0",
+   "temporal-server": "temporalio/server@sha256:fdcb7db9dddb7c15f4a43cbd32663817dada015933f26285264efea7b1e09dc7",
+   "temporal-admin-tools": "temporalio/admin-tools@sha256:a73ee0eed0333dd5f350a2362c6abce6938910b1f63891ccd882aa0faf9973d2",
+   "history_shards": "512"
+  },
+  "window_s": 29.799,
+  "runs_per_s": 60.04,
+  "steps_per_s": 601.0,
+  "step_ms": {
+   "p50": 131.657,
+   "p95": 230.97,
+   "p99": 285.494,
+   "mean": 140.499,
+   "n": 16128
+  },
+  "run_ms_from_send_to_end": {
+   "p50": 1529.481,
+   "p95": 2129.716,
+   "p99": 2551.09,
+   "mean": 1593.005,
+   "n": 1789
+  },
+  "send_to_first_step_ms": {
+   "p50": 216.582,
+   "p95": 322.652,
+   "p99": 371.886,
+   "mean": 224.759,
+   "n": 1782
+  },
+  "commits_per_step": 19.278,
+  "cpu_ms_per_run": {
+   "postgres": 54.284,
+   "workers": 45.909,
+   "driver": 2.648,
+   "engine": 82.867
+  },
+  "cpus_used": {
+   "postgres": 3.26,
+   "workers": 2.76,
+   "driver": 0.16,
+   "engine": 4.97
+  },
+  "step_bodies_run_twice": 0,
+  "postgres_own_mib": 131.1,
+  "postgres_sessions": 58,
+  "runs_started": 2262,
+  "runs_in_the_database": {
+   "2": 2262
+  },
+  "log_lines_with_a_refused_request": 0,
+  "allowed_requests_per_s": 100000,
+  "quiet": "Quiet(waited_s=1.006844604969956)"
+ },
+ {
+  "window": "2026-12-27 15:54 UTC",
+  "system": "temporal_raised_limits",
+  "started_at_utc": "20261227T155618Z",
+  "concurrency": 96,
+  "round": 3,
+  "steps": 10,
+  "processes": 8,
+  "versions": {
+   "postgres": "postgres@sha256:5bf055c7e002b432aea71501b03b09c53097f68e4456a87529efb48637fae579",
+   "temporalio": "1.38.0",
+   "temporal-server": "temporalio/server@sha256:fdcb7db9dddb7c15f4a43cbd32663817dada015933f26285264efea7b1e09dc7",
+   "temporal-admin-tools": "temporalio/admin-tools@sha256:a73ee0eed0333dd5f350a2362c6abce6938910b1f63891ccd882aa0faf9973d2",
+   "history_shards": "512"
+  },
+  "window_s": 29.803,
+  "runs_per_s": 60.2,
+  "steps_per_s": 600.8,
+  "step_ms": {
+   "p50": 131.565,
+   "p95": 237.465,
+   "p99": 302.469,
+   "mean": 141.205,
+   "n": 16118
+  },
+  "run_ms_from_send_to_end": {
+   "p50": 1516.907,
+   "p95": 2152.9,
+   "p99": 2579.821,
+   "mean": 1593.188,
+   "n": 1794
+  },
+  "send_to_first_step_ms": {
+   "p50": 213.764,
+   "p95": 319.511,
+   "p99": 361.161,
+   "mean": 220.061,
+   "n": 1787
+  },
+  "commits_per_step": 19.283,
+  "cpu_ms_per_run": {
+   "postgres": 54.433,
+   "workers": 46.128,
+   "driver": 2.598,
+   "engine": 82.564
+  },
+  "cpus_used": {
+   "postgres": 3.28,
+   "workers": 2.78,
+   "driver": 0.16,
+   "engine": 4.97
+  },
+  "step_bodies_run_twice": 0,
+  "postgres_own_mib": 129.7,
+  "postgres_sessions": 57,
+  "runs_started": 2271,
+  "runs_in_the_database": {
+   "2": 2271
+  },
+  "log_lines_with_a_refused_request": 0,
+  "allowed_requests_per_s": 100000,
+  "quiet": "Quiet(waited_s=1.0063937921077013)"
+ },
+ {
+  "window": "2026-12-27 16:29 UTC",
   "system": "temporal_raised_limits",
   "started_at_utc": "20261227T163254Z",
   "concurrency": 96,
@@ -3566,6 +5904,7 @@
   "quiet": "Quiet(waited_s=1.0061869630590081)"
  },
  {
+  "window": "2026-12-27 16:29 UTC",
   "system": "temporal_raised_limits",
   "started_at_utc": "20261227T163706Z",
   "concurrency": 96,
@@ -3628,6 +5967,7 @@
   "quiet": "Quiet(waited_s=1.007244476932101)"
  },
  {
+  "window": "2026-12-27 16:29 UTC",
   "system": "temporal_raised_limits",
   "started_at_utc": "20261227T164114Z",
   "concurrency": 96,
@@ -3690,6 +6030,7 @@
   "quiet": "Quiet(waited_s=1.0062216910300776)"
  },
  {
+  "window": "2026-12-28",
   "system": "temporal_raised_limits",
   "started_at_utc": "20261228T105353Z",
   "concurrency": 96,
@@ -3752,6 +6093,7 @@
   "quiet": "Quiet(waited_s=1.0086849849903956)"
  },
  {
+  "window": "2026-12-28",
   "system": "temporal_raised_limits",
   "started_at_utc": "20261228T110418Z",
   "concurrency": 96,
@@ -3814,6 +6156,7 @@
   "quiet": "Quiet(waited_s=1.007410448975861)"
  },
  {
+  "window": "2026-12-28",
   "system": "temporal_raised_limits",
   "started_at_utc": "20261228T112117Z",
   "concurrency": 96,

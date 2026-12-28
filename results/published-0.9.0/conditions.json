@@ -42,7 +42,19 @@
   "shared_buffers": "128MB (default)"
  },
  "other_work_on_the_host": "28 December: no other job ran from the first run to the last one. 27 December: every run started on a quiet host.",
- "other_libraries": "The rows of queue-other-libraries-runs.json are from an earlier session, with the versions that they name, on another server of the same type with the same processor split. That session used redis:7.4-alpine and postgres:18 by tag; this repository pins one digest of each.",
- "rule": "A published number is the best valid run of the engine or library in these files.",
- "drift": "The speed of the server changes by itself, by up to 15 % between rounds."
+ "other_libraries": "The rows of queue-other-libraries-runs.json are from an earlier session, with the versions that they name, on another server of the same type with the same processor split. That session used redis:7.4-alpine and postgres:18 by tag; this repository pins one digest of each. pgqueuer and Procrastinate also ran on 23 December on the server of the Perennial runs, with the same versions and settings.",
+ "rule": "For each engine or library in each chart: the session with the highest median, and the median of the rounds of that session. Rounds of two sessions are never put together. results/published.py applies this rule to the files.",
+ "drift": "The speed of the server changes by itself, by up to 15 % between rounds.",
+ "sessions_durable": {
+  "2026-12-23": "DBOS, Hatchet; the Perennial build of this session is an older one and is not in the files",
+  "2026-12-27 morning": "Temporal; the Perennial build of this session is an older one and is not in the files",
+  "2026-12-27 15:54 UTC": "Temporal with raised request limits",
+  "2026-12-27 15:57 UTC": "Perennial, Temporal",
+  "2026-12-27 16:29 UTC": "Perennial, Temporal",
+  "2026-12-28": "every engine"
+ },
+ "left_out": [
+  "One session of 28 December (09:44 to 10:28 UTC): other jobs ran on the server during it.",
+  "The newer versions pgqueuer 2.4.0 and Procrastinate 3.12.0 ran in the session of 23 December. Their rounds are not in these files."
+ ]
 }

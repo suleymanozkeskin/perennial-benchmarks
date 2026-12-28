@@ -19,7 +19,7 @@ Both measure the cost of the engine. The steps and most jobs do no work, so real
 **Load.** A driver keeps 8 (or 96) runs open. When one run ends, it starts the next one at once.
 
 **Measured part.** The first 5 seconds are not counted. Then the benchmark counts the runs that end in 29.8 seconds. Each
-engine has 3 rounds, in another order in each round. The table shows the best round, the median and the lowest one.
+engine has 3 rounds, in another order in each round. The result of a session is the median of its rounds.
 
 The engines run a step in one of two ways. **Compare only rows of the same way.**
 
@@ -32,20 +32,20 @@ All engines run Python programs, so the language is the same in every row.
 
 ### Our result
 
-Runs per second, the best valid run of each engine, with its day (December 2026):
+Runs per second. Each number is the median of 3 rounds, from the best session of that engine (December 2026). The rule is the same for every engine:
 
-| How a step runs | Engine | 8 open runs | 96 open runs |
-|---|---|---:|---:|
-| In the process | DBOS 3.9.0 | 444 (28 Dec) | 481 (28 Dec) |
-|  | Perennial, run_inline_step | 238 (27 Dec) | 273 (27 Dec) |
-|  | Temporal 1.33.0, local activities | 167 (28 Dec) | 207 (28 Dec) |
-| Dispatched | Perennial, run_step | 64.4 (27 Dec) | 114 (27 Dec) |
-|  | Temporal 1.33.0, activities, raised request limits | not run | 61.6 (27 Dec) |
-|  | Temporal 1.33.0, activities, default request limits | 50.3 (27 Dec) | 55.0 (28 Dec), requests refused |
-|  | Inngest 1.57.0, self-hosted, Python | 4.83 (28 Dec) | 33.7 (28 Dec) |
-|  | Hatchet, SDK 2.2.0 | 15.4 (28 Dec) | 25.8 (28 Dec) |
+| How a step runs | Engine | 8 open runs | 96 open runs | Session |
+|---|---|---:|---:|---|
+| In the process | DBOS 3.9.0 | 419 | 426 | 28 Dec |
+|  | **Perennial, `run_inline_step`** | **230** | **264** | 27 Dec |
+|  | Temporal 1.33.0, local activities | 160 | 180 | 28 Dec |
+| Dispatched | **Perennial, `run_step`** | **64.1** | **114** | 27 Dec |
+|  | Temporal 1.33.0, activities, raised request limits | not run | 61.1 | 27 Dec |
+|  | Temporal 1.33.0, activities, default request limits | 51.9 | 54.6, requests refused | 27 Dec |
+|  | Inngest 1.57.0, self-hosted, Python | 4.83 | 33.5 | 28 Dec |
+|  | Hatchet, SDK 2.2.0 | 14.8 | 25.8 | 28 Dec |
 
-Perennial 0.9.0 ran as two builds with the same engine code: commit `f43a6eb52e` on 27 December and `0c08938a42` on 28 December.
+Perennial is the release candidate of 0.9.0, commit `f43a6eb52e`.
 
 Speed is one half. The other half is what an engine records, and what it does with a step that ran when its process died:
 
@@ -85,24 +85,24 @@ its source.
 
 ### Our result
 
-Steady jobs per second, the best valid run of each library, the fastest with 1 job per process first:
+Steady jobs per second. Each number is the median of 3 to 6 rounds, from the best session of that library. The table starts with the fastest library with 1 job
+in each process:
 
 | Library | Version | Broker | No work, 8 processes × 1 job each | No work, 8 processes × 100 jobs each | Mixed I/O and CPU jobs |
 |---|---|---|---:|---:|---:|
-| ArdiQ | 1.2.1 | Redis | 7,255 | 28,616 | 981 |
-| Perennial | 0.9.0 | PostgreSQL | 6,450 | 19,628 | 946 |
-| Procrastinate | 3.11.0 | PostgreSQL | 3,103 | 4,126 | 384 |
-| Dramatiq | 2.2.1 | Redis | 2,103 | 21,354 | 667 |
-| AsyncTasQ | 1.7.0 | Redis | 1,529 | 32,861 | 1,008 |
-| Celery | 5.7.0 | Redis | 1,163 | 2,396 | 309 |
-| pgqueuer | 2.0.0 | PostgreSQL | 1,135 | 10,670 | 946 |
-| Taskiq | 0.13.0 | Redis | 908 | 12,097 | 644 |
-| RQ | 3.0.0 | Redis | 565 |  | 430 |
-| Huey | 3.5.4 | Redis | 398 | 18,598 | 703 |
+| Perennial | 0.9.0 | PostgreSQL | 6,384 | 19,442 | 942 |
+| ArdiQ | 1.2.1 | Redis | 6,232 | 28,216 | 978 |
+| Procrastinate | 3.11.0 | PostgreSQL | 2,886 | 4,068 | 407 |
+| Dramatiq | 2.2.1 | Redis | 2,095 | 21,247 | 665 |
+| AsyncTasQ | 1.7.0 | Redis | 1,423 | 31,693 | 1,005 |
+| pgqueuer | 2.0.0 | PostgreSQL | 1,240 | 11,449 | 950 |
+| Celery | 5.7.0 | Redis | 1,151 | 2,232 | 299 |
+| Taskiq | 0.13.0 | Redis | 895 | 12,073 | 640 |
+| RQ | 3.0.0 | Redis | 549 |  | 426 |
+| Huey | 3.5.4 | Redis | 398 | 18,434 | 688 |
 
-Perennial: the two charts with no work with commit `f43a6eb52e` on 27 December, the mixed chart with commit `0c08938a42` on 28 December.
-RQ runs one job in each process, so it has no number for 100 jobs in each process. The other libraries ran in an earlier session than Perennial, on another server
-of the same type.
+Perennial is commit `f43a6eb52e`. RQ runs one job in each process, so it has no number for 100 jobs in each process. The other
+libraries ran in an earlier session, on another server of the same type; pgqueuer and Procrastinate also ran on the server of Perennial.
 
 ## Run it
 
@@ -150,8 +150,8 @@ A run is left out of the table when one of these checks fails:
 2. Compare the order and the ratios, not the numbers. Your processor and disk are different. The disk matters most, because
    each step waits for a commit.
 
-Our files are in `results/published-0.9.0/`: every durable run, every queue run of Perennial and of the other libraries, and
-`conditions.json` with the hardware, the versions and the measured windows in UTC.
+Our files are in `results/published-0.9.0/`: the durable runs, the queue runs of Perennial and of the other libraries, and
+`conditions.json` with the hardware, the versions and the measured windows in UTC. `python3 results/published.py` makes our numbers from these files.
 
 ## The conditions
 

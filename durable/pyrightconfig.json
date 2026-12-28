@@ -1,6 +1,15 @@
 {
-  "include": ["run.py", "marks.py", "summary.py"],
-  "extraPaths": [".", "../queue/harness/src", "../queue/bench_common/src"],
+  "include": [
+    "run.py",
+    "marks.py",
+    "summary.py",
+    "../results/published.py"
+  ],
+  "extraPaths": [
+    ".",
+    "../queue/harness/src",
+    "../queue/bench_common/src"
+  ],
   "pythonPlatform": "Linux",
   "pythonVersion": "3.13",
   "typeCheckingMode": "strict"
