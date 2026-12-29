@@ -127,6 +127,22 @@ Later, in the background, Perennial moves the two events to the event feed and d
 With 8 open runs, more than half of the extra time of a Perennial run against DBOS is in its steps, and the rest is the wait before the first step. With 96 open runs, a step of
 Perennial is faster than one of DBOS (12.1 against 17.3 ms), and the whole difference is the wait before the first step.
 
+### A step of Perennial and an activity of Temporal
+
+What is on record for one step, and what a crash does to it:
+
+| | Perennial, inline step | Temporal, activity (its most durable form) |
+|---|---|---|
+| **Before the step runs** | The step, its input, its first attempt and a started event | The [scheduled activity](https://docs.temporal.io/references/events#activitytaskscheduled), with its input, timeouts and retry policy |
+| **While it runs** | Which attempt runs, and since when | No start in its history: it is written [only when the activity closes](https://docs.temporal.io/references/events#activitytaskstarted) |
+| **A retry** | Every attempt, with its start, its end and its cause | [Only the last attempt](https://docs.temporal.io/references/events#activitytaskstarted) |
+| **After a crash** | A recorded loss. The step runs again only if your retry policy allows it | Runs again [after its timeout](https://docs.temporal.io/encyclopedia/detecting-activity-failures#start-to-close-timeout), under its retry policy |
+| **Speed** | **4.60×** at 8 runs open, **4.45×** at 96 | 1× |
+
+An inline step runs in the process of the function, and an activity goes to a worker. When Perennial also sends each step to a worker, it has 1.24× the speed of Temporal's activities at 8 open runs and 1.88× at 96, with
+the same record of every attempt. While an activity runs, Temporal's Describe API shows it with its [attempt count](https://docs.temporal.io/encyclopedia/retry-policies#event-history). The speed is through the Python clients; at 96 open runs Temporal has raised
+request limits.
+
 ### What each engine promises
 
 What an engine records, and what it does with a step that ran when its process died:

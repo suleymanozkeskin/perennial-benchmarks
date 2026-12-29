@@ -10,7 +10,8 @@
   "extraPaths": [
     ".",
     "../queue/harness/src",
-    "../queue/bench_common/src"
+    "../queue/bench_common/src",
+    "../results"
   ],
   "pythonPlatform": "Linux",
   "pythonVersion": "3.13",
