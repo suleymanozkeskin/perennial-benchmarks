@@ -1,7 +1,9 @@
 """The tables of CPU and memory, from results/published-0.9.0/resource-runs.json. `python3 results/resources.py`, standard library only.
 
 One rule for every row: the session with the highest median throughput, and the median of its valid rounds in every column.
-Rounds of two sessions are never put together. "Ahead" compares with the Python client of Perennial and needs more than 2 %.
+Rounds of two sessions are never put together. The total CPU of a round is its workers and servers together, and the total CPU of a row
+is the median of these totals. So it can differ a little from the sum of the two columns. Every number is rounded once, at the end:
+3 digits below 100, whole numbers from 100. "Ahead" compares with the Python client of Perennial and needs more than 2 %.
 """
 
 from __future__ import annotations
@@ -59,11 +61,9 @@ class Row:
     server_cpu_ms: float
     worker_mib: float
     server_mib: float
+    cpu_ms: float
+    """Workers and servers together."""
     fewest_samples: int
-
-    @property
-    def cpu_ms(self) -> float:
-        return self.worker_cpu_ms + self.server_cpu_ms
 
 
 def row_of(name: str, rounds: list[dict[str, Any]]) -> Row:
@@ -77,7 +77,8 @@ def row_of(name: str, rounds: list[dict[str, Any]]) -> Row:
 
     session, runs = max(sessions.items(), key=lambda item: middle(item[1], "rate"))
     return Row(name, session, len(runs), middle(runs, "rate"), middle(runs, "worker_cpu_ms"), middle(runs, "server_cpu_ms"),
-               middle(runs, "worker_pss_median_mib"), middle(runs, "server_pss_median_mib"), min(int(one["memory_samples"]) for one in runs))
+               middle(runs, "worker_pss_median_mib"), middle(runs, "server_pss_median_mib"),
+               statistics.median(float(one["worker_cpu_ms"]) + float(one["server_cpu_ms"]) for one in runs), min(int(one["memory_samples"]) for one in runs))
 
 
 def rows_of(chart: str) -> list[Row]:
@@ -127,9 +128,17 @@ def table(chart: str) -> str:
     return "\n".join(lines)
 
 
+def totals_table() -> str:
+    """The total CPU of every row, for a text that names it."""
+    lines = ["| Chart | Row | Total CPU, ms per step or job |", "|---|---|---:|"]
+    lines += [f"| {title} | {row.name} | {number(row.cpu_ms)} |" for chart, title in CHARTS.items() for row in rows_of(chart)]
+    return "\n".join(lines)
+
+
 def main() -> int:
     for chart, title in CHARTS.items():
         print(f"### {title}\n\n{table(chart)}\n")
+    print(f"### Total CPU\n\n{totals_table()}\n")
     return 0
 
 
