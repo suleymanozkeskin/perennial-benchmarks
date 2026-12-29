@@ -55,7 +55,7 @@
  },
  "left_out": "One session of 28 December (09:44 to 10:28 UTC): other jobs ran on the server during it.",
  "clients": {
-  "what": "durable-client-runs.json and queue-client-runs.json: the Python, TypeScript and Rust clients of Perennial in the same two sessions",
+  "what": "durable-client-runs.json and queue-client-runs.json: the Python, TypeScript and Rust clients of Perennial in the same sessions",
   "commits": {
    "Python": "2574343cac",
    "TypeScript and Rust": "a7aeeb1440"
@@ -71,8 +71,13 @@
    "second session": [
     "2026-12-29T00:12:08Z",
     "2026-12-29T00:50:20Z"
+   ],
+   "third session, one chart (no-work-100-per-process)": [
+    "2026-12-29T01:04:00Z",
+    "2026-12-29T01:06:44Z"
    ]
   },
-  "other_work_on_the_host": "no other job ran from the first run to the last one"
+  "other_work_on_the_host": "no other job ran from the first run to the last one",
+  "rust_runtime_threads": "The runtime of the Rust worker program has 2 threads in the third session (TOKIO_WORKER_THREADS=2) and 8, one for each processor, in the first two."
  }
 }

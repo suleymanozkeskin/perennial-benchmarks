@@ -116,10 +116,10 @@ in each process:
 
 | Library | Version | Broker | No work, 8 processes × 1 job each | No work, 8 processes × 100 jobs each | Mixed I/O and CPU jobs |
 |---|---|---|---:|---:|---:|
-| Perennial, Rust client | 0.9.0 | PostgreSQL | 7,372 | 16,244 | 944 |
+| Perennial, Rust client | 0.9.0 | PostgreSQL | 7,372 | 19,504 | 944 |
 | Perennial | 0.9.0 | PostgreSQL | 6,384 | 19,442 | 942 |
 | ArdiQ | 1.2.1 | Redis | 6,232 | 28,216 | 978 |
-| Perennial, TypeScript client (Bun) | 0.9.0 | PostgreSQL | 5,065 | 18,784 | 975 |
+| Perennial, TypeScript client (Bun) | 0.9.0 | PostgreSQL | 5,065 | 18,835 | 975 |
 | Procrastinate | 3.11.0 | PostgreSQL | 2,886 | 4,068 | 407 |
 | Procrastinate | 3.12.0 | PostgreSQL | 2,877 | 3,372 | 378 |
 | Dramatiq | 2.2.1 | Redis | 2,095 | 21,247 | 665 |
@@ -135,7 +135,10 @@ Perennial is commit `f43a6eb52e`. RQ runs one job in each process, so it has no 
 libraries ran in an earlier session, on another server of the same type; pgqueuer and Procrastinate also ran on the server of Perennial.
 Two libraries have two rows, one for each version that ran.
 
-The TypeScript and the Rust client of Perennial are commit `a7aeeb1440`. Their CPU job in the mixed chart is the same arithmetic, set to 100 ms on
+The TypeScript and the Rust client of Perennial are commit `a7aeeb1440`. For 100 jobs in each process, the runtime of the Rust worker program has 2
+threads (`TOKIO_WORKER_THREADS=2`), as many as the Python and TypeScript clients use. With tokio's default, 8 threads on this server, it is 16,244.
+
+Their CPU job in the mixed chart is the same arithmetic, set to 100 ms on
 a free processor in each language. With all 8 processors busy, the Python job takes 164 to 166 ms and the two others 106 to 110 ms of processor
 time, because the Python loop is slower when two processes share a core. So the CPU part of the mixed chart is lighter for these two rows.
 
