@@ -32,25 +32,64 @@ All engines run Python programs. The rows of Perennial's TypeScript client (on B
 
 ### Our result
 
-Runs per second. Each number is the median of 3 rounds, from the best session of that engine (December 2026). The rule is the same for every engine:
+Each row is the best session of that engine by its runs per second, and every column is the median of the 3 rounds of that session. The rule is the same for every
+engine. The sessions are from December 2026, in UTC.
 
-| How a step runs | Engine | 8 open runs | 96 open runs | Session |
-|---|---|---:|---:|---|
-| In the process | DBOS 3.9.0 | 419 | 426 | 28 Dec |
-|  | Perennial, Rust client, inline steps | 257 | 266 | 29 Dec |
-|  | Perennial, TypeScript client (Bun), inline steps | 244 | 267 | 29 Dec |
-|  | **Perennial, `run_inline_step`** | **238** | **272** | 29 Dec |
-|  | Temporal 1.33.0, local activities | 160 | 180 | 28 Dec |
-| Dispatched | Perennial, Rust client, queued steps | 68.1 | 115 | 29 Dec |
-|  | Perennial, TypeScript client (Bun), queued steps | 64.2 | 115 | 29 Dec |
-|  | **Perennial, `run_step`** | **64.1** | **115** | 29 Dec |
-|  | Temporal 1.33.0, activities, raised request limits | not run | 61.1 | 27 Dec |
-|  | Temporal 1.33.0, activities, default request limits | 51.9 | 54.6, requests refused | 27 Dec |
-|  | Inngest 1.57.0, self-hosted, Python | 4.83 | 33.5 | 28 Dec |
-|  | Hatchet, SDK 2.2.0 | 14.8 | 25.8 | 28 Dec |
+- **Step** is the time from the start of one step to the start of the next one: the whole price of a step, with its record.
+- **Send to first step** is how long a new run waits before its code runs a step. **Send to end** is the whole run of 10 steps.
+- **p99** means that 99 of 100 are faster.
+- **Steps run twice** counts the steps whose code ran more than once, in all rounds of the row. The programs count each start themselves.
+
+#### Steps in the process of the function, 8 open runs
+
+| Engine | Runs per second | Step, median, ms | Step, p99, ms | Send to first step, median, ms | Send to end, median, ms | Send to end, p99, ms | Steps run twice | Session |
+|---|---:|---:|---:|---:|---:|---:|---:|---|
+| DBOS 3.9.0 | 443 | 1.46 | 2.05 | 2.51 | 16.6 | 20.4 | 0 | 29 Dec 04:08 |
+| **Perennial, Rust client** | 257 | 2.04 | 4.00 | 9.03 | 29.2 | 50.5 | 0 | 29 Dec 01:53 |
+| **Perennial, TypeScript client (Bun)** | 244 | 2.24 | 4.50 | 9.22 | 31.5 | 53.6 | 0 | 29 Dec 01:15 |
+| **Perennial, Python client** | 238 | 2.32 | 4.30 | 9.07 | 32.0 | 51.4 | 0 | 29 Dec 01:15 |
+| Temporal 1.33.0, local activities | 160 | 2.60 | 9.45 | 18.2 | 45.9 | 91.9 | 0 | 28 Dec |
+
+#### Steps in the process of the function, 96 open runs
+
+| Engine | Runs per second | Step, median, ms | Step, p99, ms | Send to first step, median, ms | Send to end, median, ms | Send to end, p99, ms | Steps run twice | Session |
+|---|---:|---:|---:|---:|---:|---:|---:|---|
+| DBOS 3.9.0 | 457 | 17.3 | 30.3 | 31.2 | 199 | 248 | 0 | 29 Dec 06:19 |
+| **Perennial, Python client** | 272 | 12.1 | 31.9 | 228 | 350 | 480 | 0 | 29 Dec 01:53 |
+| **Perennial, TypeScript client (Bun)** | 267 | 12.4 | 31.2 | 230 | 354 | 518 | 0 | 29 Dec 01:15 |
+| **Perennial, Rust client** | 266 | 12.3 | 31.9 | 232 | 355 | 490 | 0 | 29 Dec 01:53 |
+| Temporal 1.33.0, local activities | 199 | 33.9 | 163 | 76.2 | 421 | 1,516 | 0 | 29 Dec 06:19 |
+
+#### Steps dispatched to a worker, 8 open runs
+
+| Engine | Runs per second | Step, median, ms | Step, p99, ms | Send to first step, median, ms | Send to end, median, ms | Send to end, p99, ms | Steps run twice | Session |
+|---|---:|---:|---:|---:|---:|---:|---:|---|
+| **Perennial, Rust client** | 68.1 | 10.6 | 16.4 | 12.7 | 116 | 158 | 0 | 29 Dec 01:15 |
+| **Perennial, TypeScript client (Bun)** | 64.2 | 11.2 | 17.0 | 12.9 | 122 | 176 | 0 | 29 Dec 01:15 |
+| **Perennial, Python client** | 64.1 | 11.3 | 16.8 | 12.9 | 124 | 160 | 0 | 29 Dec 01:53 |
+| Temporal 1.33.0, activities, default request limits | 51.9 | 13.0 | 23.2 | 19.6 | 149 | 199 | 0 | 27 Dec morning |
+| Hatchet, SDK 2.2.0 | 15.2 | 50.6 | 84.2 | 33.8 | 521 | 658 | 0 | 29 Dec 06:19 |
+| Inngest 1.57.0, self-hosted, Python | 4.83 | 149 | 161 | 307 | 1,795 | 1,809 | 0 | 28 Dec |
+
+Temporal with raised limits did not run in a session for this table: at 8 open runs no request is refused.
+
+#### Steps dispatched to a worker, 96 open runs
+
+| Engine | Runs per second | Step, median, ms | Step, p99, ms | Send to first step, median, ms | Send to end, median, ms | Send to end, p99, ms | Steps run twice | Session |
+|---|---:|---:|---:|---:|---:|---:|---:|---|
+| **Perennial, TypeScript client (Bun)** | 115 | 82.5 | 129 | 70.4 | 822 | 1,098 | 0 | 29 Dec 01:53 |
+| **Perennial, Python client** | 115 | 83.4 | 128 | 69.2 | 826 | 1,072 | 0 | 29 Dec 01:53 |
+| **Perennial, Rust client** | 115 | 85.0 | 142 | 68.1 | 833 | 1,181 | 0 | 29 Dec 01:53 |
+| Temporal 1.33.0, activities, raised request limits | 61.2 | 129 | 287 | 214 | 1,512 | 2,406 | 0 | 29 Dec 04:08 |
+| Temporal 1.33.0, activities, default request limits (requests refused) | 54.6 | 100 | 1,033 | 157 | 1,422 | 6,368 | 0 | 27 Dec 15:57 |
+| Inngest 1.57.0, self-hosted, Python | 34.8 | 220 | 473 | 480 | 2,772 | 3,364 | 0 | 29 Dec 06:19 |
+| Hatchet, SDK 2.2.0 | 25.8 | 344 | 534 | 146 | 3,584 | 4,184 | 0 | 29 Dec 06:19 |
+
+With 96 open runs, an inline run of Perennial waits longer for its first step than one of DBOS or Temporal, and its steps and the whole run are faster than those of
+Temporal.
 
 Perennial is the release candidate of 0.9.0: the Python client is commit `2574343cac`, the TypeScript and Rust clients are commit `a7aeeb1440`.
-The engine code is the same in both. The three clients ran in the same sessions, with Bun 1.4.4 and rustc 1.95.0.
+The engine code is the same in both. The clients run with Python 3.13, Bun 1.4.4 and rustc 1.95.0.
 
 In every row of the Rust client, here and in the queue tables, the runtime of the worker program has 2 threads (`TOKIO_WORKER_THREADS=2`), as many
 as the Python and TypeScript workers use. The docs give this setting for a worker with a core of its own (`ParentCpu::OwnCore`): the two charts
@@ -115,33 +154,77 @@ Each cell links to its source: the docs or the code of that version. "Partly" sa
 
 ### Our result
 
-Steady jobs per second. Each number is the median of 3 to 6 rounds, from the best session of that library. The table starts with the fastest library with 1 job
-in each process:
+Each row is the best session of that library by its steady rate, and every column is the median of the 3 to 6 rounds of that session. A library has a row for each
+version that ran.
 
-| Library | Version | Broker | No work, 8 processes × 1 job each | No work, 8 processes × 100 jobs each | Mixed I/O and CPU jobs |
-|---|---|---|---:|---:|---:|
-| Perennial, Rust client | 0.9.0 | PostgreSQL | 8,155 | 19,729 | 952 |
-| Perennial | 0.9.0 | PostgreSQL | 6,384 | 19,442 | 942 |
-| ArdiQ | 1.2.1 | Redis | 6,232 | 28,216 | 978 |
-| Perennial, TypeScript client (Bun) | 0.9.0 | PostgreSQL | 5,325 | 19,020 | 979 |
-| Procrastinate | 3.11.0 | PostgreSQL | 2,886 | 4,068 | 407 |
-| Procrastinate | 3.12.0 | PostgreSQL | 2,877 | 3,372 | 378 |
-| Dramatiq | 2.2.1 | Redis | 2,095 | 21,247 | 665 |
-| AsyncTasQ | 1.7.0 | Redis | 1,423 | 31,693 | 1,005 |
-| pgqueuer | 2.0.0 | PostgreSQL | 1,240 | 11,449 | 950 |
-| pgqueuer | 2.4.0 | PostgreSQL | 1,196 | 25,407 | 920 |
-| Celery | 5.7.0 | Redis | 1,151 | 2,232 | 299 |
-| Taskiq | 0.13.0 | Redis | 895 | 12,073 | 640 |
-| RQ | 3.0.0 | Redis | 549 |  | 426 |
-| Huey | 3.5.4 | Redis | 398 | 18,434 | 688 |
+- **Jobs per second** is the steady rate, without the first and the last 10 % of the jobs. **Whole queue** is the rate from the first job to the last one.
+- **First job after** is the time from the start of the worker program to its first job.
+- **Jobs lost** and **jobs run twice** count, in all rounds of the row, the jobs that never ended and the jobs that ended more than once.
 
-Perennial is commit `f43a6eb52e`. RQ runs one job in each process, so it has no number for 100 jobs in each process. The other
-libraries ran in an earlier session, on another server of the same type; pgqueuer and Procrastinate also ran on the server of Perennial.
-Two libraries have two rows, one for each version that ran.
+#### No work, 8 processes × 1 job each
 
-The TypeScript and the Rust client of Perennial are commit `a7aeeb1440`. Their CPU job in the mixed chart is the same arithmetic, set to 100 ms on
-a free processor in each language. With all 8 processors busy, the Python job takes 154 to 166 ms and the two others 105 to 110 ms of processor
-time, because the Python loop is slower when two processes share a core. So the CPU part of the mixed chart is lighter for these two rows.
+| Library | Version | Broker | Jobs per second | Whole queue, jobs per second | First job after, s | Jobs lost | Jobs run twice | Session |
+|---|---|---|---:|---:|---:|---:|---:|---|
+| **Perennial, Rust client** | 0.9.0 | PostgreSQL | 8,155 | 7,942 | 0.07 | 0 | 0 | 29 Dec 01:53 |
+| ArdiQ | 1.2.1 | Redis | 7,578 | 7,557 | 0.38 | 0 | 0 | 29 Dec 06:19 |
+| **Perennial, Python client** | 0.9.0 | PostgreSQL | 6,384 | 6,428 | 0.90 | 0 | 0 | 27 Dec |
+| **Perennial, TypeScript client (Bun)** | 0.9.0 | PostgreSQL | 5,325 | 5,346 | 0.33 | 0 | 0 | 29 Dec 01:53 |
+| Procrastinate | 3.11.0 | PostgreSQL | 3,304 | 3,279 | 0.33 | 0 | 0 | 29 Dec 06:19 |
+| Procrastinate | 3.12.0 | PostgreSQL | 3,182 | 3,164 | 0.34 | 0 | 0 | 29 Dec 04:08 |
+| Dramatiq | 2.2.1 | Redis | 2,202 | 2,201 | 0.28 | 0 | 0 | 29 Dec 06:19 |
+| Taskiq | 0.13.0 | Redis | 2,118 | 2,111 | 0.32 | 0 | 0 | 29 Dec 06:19 |
+| AsyncTasQ | 1.7.0 | Redis | 1,822 | 1,878 | 0.73 | 0 | 0 | 29 Dec 06:19 |
+| Celery | 5.7.0 | Redis | 1,429 | 1,443 | 1.72 | 0 | 0 | 29 Dec 06:19 |
+| pgqueuer | 2.0.0 | PostgreSQL | 1,353 | 1,362 | 0.50 | 0 | 0 | 29 Dec 06:19 |
+| pgqueuer | 2.4.0 | PostgreSQL | 1,288 | 1,288 | 0.50 | 0 | 0 | 29 Dec 04:08 |
+| RQ | 3.0.0 | Redis | 549 | 547 | 0.27 | 0 | 0 | earlier |
+| Huey | 3.5.4 | Redis | 399 | 496 | 0.22 | 0 | 0 | 29 Dec 06:19 |
+
+#### No work, 8 processes × 100 jobs each
+
+| Library | Version | Broker | Jobs per second | Whole queue, jobs per second | First job after, s | Jobs lost | Jobs run twice | Session |
+|---|---|---|---:|---:|---:|---:|---:|---|
+| AsyncTasQ | 1.7.0 | Redis | 41,573 | 39,333 | 0.41 | 0 | 0 | 29 Dec 06:19 |
+| pgqueuer | 2.4.0 | PostgreSQL | 28,332 | 26,947 | 0.49 | 0 | 0 | 29 Dec 06:19 |
+| ArdiQ | 1.2.1 | Redis | 28,216 | 27,257 | 0.38 | 0 | 0 | earlier |
+| Dramatiq | 2.2.1 | Redis | 23,819 | 18,862 | 0.32 | 0 | 0 | 29 Dec 06:19 |
+| **Perennial, Rust client** | 0.9.0 | PostgreSQL | 19,729 | 19,296 | 0.12 | 0 | 0 | 29 Dec 01:53 |
+| **Perennial, Python client** | 0.9.0 | PostgreSQL | 19,442 | 19,025 | 0.94 | 0 | 0 | 27 Dec |
+| **Perennial, TypeScript client (Bun)** | 0.9.0 | PostgreSQL | 19,020 | 18,160 | 0.36 | 0 | 0 | 29 Dec 01:53 |
+| Huey | 3.5.4 | Redis | 18,961 | 18,603 | 0.42 | 0 | 0 | 29 Dec 06:19 |
+| Taskiq | 0.13.0 | Redis | 14,349 | 14,125 | 0.33 | 0 | 0 | 29 Dec 06:19 |
+| pgqueuer | 2.0.0 | PostgreSQL | 12,295 | 11,024 | 0.52 | 0 | 0 | 29 Dec 06:19 |
+| Procrastinate | 3.11.0 | PostgreSQL | 4,093 | 4,025 | 0.33 | 0 | 0 | 29 Dec 06:19 |
+| Procrastinate | 3.12.0 | PostgreSQL | 3,684 | 3,649 | 0.35 | 0 | 0 | 29 Dec 06:19 |
+| Celery | 5.7.0 | Redis | 2,232 | 2,221 | 1.55 | 0 | 0 | earlier |
+
+RQ runs one job in each process, so it is not in this table.
+
+#### Mixed I/O and CPU jobs
+
+| Library | Version | Broker | Jobs per second | Whole queue, jobs per second | First job after, s | Jobs lost | Jobs run twice | Session |
+|---|---|---|---:|---:|---:|---:|---:|---|
+| AsyncTasQ | 1.7.0 | Redis | 1,008 | 467 | 0.30 | 0 | 0 | 29 Dec 06:19 |
+| ArdiQ | 1.2.1 | Redis | 987 | 473 | 0.18 | 0 | 0 | 29 Dec 04:08 |
+| **Perennial, TypeScript client (Bun)** | 0.9.0 | PostgreSQL | 979 | 756 | 0.32 | 0 | 0 | 29 Dec 01:53 |
+| pgqueuer | 2.0.0 | PostgreSQL | 963 | 458 | 0.51 | 0 | 0 | 29 Dec 04:08 |
+| **Perennial, Rust client** | 0.9.0 | PostgreSQL | 952 | 748 | 0.08 | 0 | 0 | 29 Dec 01:53 |
+| **Perennial, Python client** | 0.9.0 | PostgreSQL | 942 | 459 | 0.92 | 0 | 0 | 27 Dec |
+| pgqueuer | 2.4.0 | PostgreSQL | 942 | 467 | 0.52 | 0 | 0 | 29 Dec 04:08 |
+| Dramatiq | 2.2.1 | Redis | 696 | 446 | 0.27 | 0 | 0 | 29 Dec 06:19 |
+| Huey | 3.5.4 | Redis | 688 | 515 | 0.23 | 0 | 0 | earlier |
+| Taskiq | 0.13.0 | Redis | 640 | 495 | 0.33 | 0 | 0 | earlier |
+| Procrastinate | 3.11.0 | PostgreSQL | 437 | 426 | 0.36 | 0 | 0 | 29 Dec 06:19 |
+| RQ | 3.0.0 | Redis | 426 | 255 | 0.30 | 0 | 0 | earlier |
+| Procrastinate | 3.12.0 | PostgreSQL | 399 | 395 | 0.37 | 0 | 0 | 29 Dec 04:08 |
+| Celery | 5.7.0 | Redis | 299 | 300 | 1.41 | 0 | 0 | earlier |
+
+The CPU job is the same arithmetic in every language, set to 100 ms on a free processor. With all 8 processors busy, the Python job takes 154 to 166 ms and the
+TypeScript and Rust jobs 105 to 110 ms of processor time, because the Python loop is slower when two processes share a core. So their CPU part is lighter, which shows
+in the column "Whole queue".
+
+In the session "earlier", the libraries ran on another server of the same type. All other sessions ran on the server of Perennial. The Python client of Perennial is
+commit `f43a6eb52e` in its session of 27 December.
 
 ## CPU and memory
 

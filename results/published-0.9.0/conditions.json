@@ -107,5 +107,20 @@
    "TypeScript and Rust": "a7aeeb1440"
   },
   "redis": "queue: defaults, snapshots only; Inngest: appendfsync always"
- }
+ },
+ "all_engines": {
+  "files": "durable-all-engines-runs.json and queue-all-libraries-runs.json: every engine and library in the same two sessions",
+  "windows_utc": [
+   [
+    "2026-12-29T04:08:43Z",
+    "2026-12-29T06:17:04Z"
+   ],
+   [
+    "2026-12-29T06:19:36Z",
+    "2026-12-29T08:29:24Z"
+   ]
+  ],
+  "left_out": "pgqueuer 2.4.0, 100 jobs in each process, round 1 of the first session: other programs used 0.59 processors, the limit is 0.5"
+ },
+ "queue_columns": "first_job_after_s: from the start of the worker program to its first job. whole_drain_jobs_per_s: from the first job to the last one."
 }
