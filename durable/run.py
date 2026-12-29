@@ -416,7 +416,7 @@ def commands(system: System) -> Commands:
             return Commands(
                 ([binary, "durable", "worker"],),
                 ([binary, "durable", "drive"],),
-                {"DURABLE_STEPS": system.value.removeprefix("perennial_rust_")},
+                {"DURABLE_STEPS": system.value.removeprefix("perennial_rust_"), "TOKIO_WORKER_THREADS": "2"},
                 1,
             )
         case System.DBOS:

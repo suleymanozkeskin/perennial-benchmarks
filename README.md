@@ -37,20 +37,24 @@ Runs per second. Each number is the median of 3 rounds, from the best session of
 | How a step runs | Engine | 8 open runs | 96 open runs | Session |
 |---|---|---:|---:|---|
 | In the process | DBOS 3.9.0 | 419 | 426 | 28 Dec |
-|  | Perennial, Rust client, inline steps | 254 | 256 | 28 Dec / 29 Dec |
-|  | **Perennial, `run_inline_step`** | **230** | **264** | 27 Dec |
-|  | Perennial, TypeScript client (Bun), inline steps | 227 | 259 | 28 Dec / 29 Dec |
+|  | Perennial, Rust client, inline steps | 257 | 266 | 29 Dec |
+|  | Perennial, TypeScript client (Bun), inline steps | 244 | 267 | 29 Dec |
+|  | **Perennial, `run_inline_step`** | **238** | **272** | 29 Dec |
 |  | Temporal 1.33.0, local activities | 160 | 180 | 28 Dec |
-| Dispatched | Perennial, Rust client, queued steps | 65.5 | 114 | 28 Dec / 29 Dec |
-|  | **Perennial, `run_step`** | **64.1** | **114** | 27 Dec |
-|  | Perennial, TypeScript client (Bun), queued steps | 61.0 | 110 | 29 Dec / 28 Dec |
+| Dispatched | Perennial, Rust client, queued steps | 68.1 | 115 | 29 Dec |
+|  | Perennial, TypeScript client (Bun), queued steps | 64.2 | 115 | 29 Dec |
+|  | **Perennial, `run_step`** | **64.1** | **115** | 29 Dec |
 |  | Temporal 1.33.0, activities, raised request limits | not run | 61.1 | 27 Dec |
 |  | Temporal 1.33.0, activities, default request limits | 51.9 | 54.6, requests refused | 27 Dec |
 |  | Inngest 1.57.0, self-hosted, Python | 4.83 | 33.5 | 28 Dec |
 |  | Hatchet, SDK 2.2.0 | 14.8 | 25.8 | 28 Dec |
 
-Perennial is the release candidate of 0.9.0, commit `f43a6eb52e`. Its TypeScript and Rust clients are commit `a7aeeb1440`, with Bun 1.4.4 and
-rustc 1.95.0. In their two sessions the Python client ran too (`results/published-0.9.0/durable-client-runs.json`).
+Perennial is the release candidate of 0.9.0: the Python client is commit `2574343cac`, the TypeScript and Rust clients are commit `a7aeeb1440`.
+The engine code is the same in both. The three clients ran in the same sessions, with Bun 1.4.4 and rustc 1.95.0.
+
+In every row of the Rust client, here and in the queue tables, the runtime of the worker program has 2 threads (`TOKIO_WORKER_THREADS=2`), as many
+as the Python and TypeScript workers use. The docs give this setting for a worker with a core of its own (`ParentCpu::OwnCore`): the two charts
+without work. In the other rows it is a choice of this benchmark.
 
 Speed is one half. The other half is what an engine records, and what it does with a step that ran when its process died:
 
@@ -116,10 +120,10 @@ in each process:
 
 | Library | Version | Broker | No work, 8 processes × 1 job each | No work, 8 processes × 100 jobs each | Mixed I/O and CPU jobs |
 |---|---|---|---:|---:|---:|
-| Perennial, Rust client | 0.9.0 | PostgreSQL | 7,372 | 19,504 | 944 |
+| Perennial, Rust client | 0.9.0 | PostgreSQL | 8,155 | 19,729 | 952 |
 | Perennial | 0.9.0 | PostgreSQL | 6,384 | 19,442 | 942 |
 | ArdiQ | 1.2.1 | Redis | 6,232 | 28,216 | 978 |
-| Perennial, TypeScript client (Bun) | 0.9.0 | PostgreSQL | 5,065 | 18,835 | 975 |
+| Perennial, TypeScript client (Bun) | 0.9.0 | PostgreSQL | 5,325 | 19,020 | 979 |
 | Procrastinate | 3.11.0 | PostgreSQL | 2,886 | 4,068 | 407 |
 | Procrastinate | 3.12.0 | PostgreSQL | 2,877 | 3,372 | 378 |
 | Dramatiq | 2.2.1 | Redis | 2,095 | 21,247 | 665 |
@@ -135,11 +139,8 @@ Perennial is commit `f43a6eb52e`. RQ runs one job in each process, so it has no 
 libraries ran in an earlier session, on another server of the same type; pgqueuer and Procrastinate also ran on the server of Perennial.
 Two libraries have two rows, one for each version that ran.
 
-The TypeScript and the Rust client of Perennial are commit `a7aeeb1440`. For 100 jobs in each process, the runtime of the Rust worker program has 2
-threads (`TOKIO_WORKER_THREADS=2`), as many as the Python and TypeScript clients use. With tokio's default, 8 threads on this server, it is 16,244.
-
-Their CPU job in the mixed chart is the same arithmetic, set to 100 ms on
-a free processor in each language. With all 8 processors busy, the Python job takes 164 to 166 ms and the two others 106 to 110 ms of processor
+The TypeScript and the Rust client of Perennial are commit `a7aeeb1440`. Their CPU job in the mixed chart is the same arithmetic, set to 100 ms on
+a free processor in each language. With all 8 processors busy, the Python job takes 154 to 166 ms and the two others 105 to 110 ms of processor
 time, because the Python loop is slower when two processes share a core. So the CPU part of the mixed chart is lighter for these two rows.
 
 ## Run it

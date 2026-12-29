@@ -75,9 +75,17 @@
    "third session, one chart (no-work-100-per-process)": [
     "2026-12-29T01:04:00Z",
     "2026-12-29T01:06:44Z"
+   ],
+   "fourth session": [
+    "2026-12-29T01:15:52Z",
+    "2026-12-29T01:53:24Z"
+   ],
+   "fifth session": [
+    "2026-12-29T01:53:24Z",
+    "2026-12-29T02:30:42Z"
    ]
   },
   "other_work_on_the_host": "no other job ran from the first run to the last one",
-  "rust_runtime_threads": "The runtime of the Rust worker program has 2 threads in the third session (TOKIO_WORKER_THREADS=2) and 8, one for each processor, in the first two."
+  "rust_runtime_threads": "Every Rust run in the files has TOKIO_WORKER_THREADS=2: the third, fourth and fifth session. The Rust runs of the first two sessions had 8 threads, one for each processor, and are not in the files."
  }
 }
