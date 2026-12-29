@@ -290,7 +290,7 @@ commit `f43a6eb52e` in its session of 27 December.
 Two engines with the same speed can need very different servers. These tables show what the workers and the servers of each engine use while they work.
 
 **Read [What a job gets](#what-a-job-gets) first.** An engine that records less also uses less. Where a row is ahead of Perennial's Python client, the last column says in
-what, and what that engine does not do for each step or job.
+what, and what that engine does not do for each step or job. A durable row is compared with the Python row that runs its steps in the same way.
 
 - **Workers** are all processes that run your code, with their child processes. **Servers** are PostgreSQL, Redis and the engine's own server.
 - **CPU** is processor time for one step or one job. **Memory** is PSS, so a page that several processes share counts once. The page cache is not in it.
@@ -300,10 +300,14 @@ what, and what that engine does not do for each step or job.
 
 ### What the tables show
 
-- **Inline steps:** through Python, Perennial uses 0.6 of the CPU of Temporal local activities for each step, and its workers use the least memory of the Python
-  programs: 222 and 239 MiB, against 339 and 408 for Temporal and 416 and 430 for DBOS.
-- **Dispatched steps:** Perennial uses the least CPU for each step, through each of its three clients. Its Python and Rust workers use the least memory.
-- **The Rust client** has the lowest worker memory in every table: 46 to 152 MiB. With 1 job in each process Huey is close to it.
+The lines on durable functions compare only engines that have every step on record before it runs: Perennial, Temporal with activities, and Hatchet. DBOS, Temporal with
+local activities and Inngest have a step on record only after it ends. They are in the tables, marked as such.
+
+- **Inline steps, CPU:** Perennial uses 2.75 ms for a step with 8 open runs and 2.82 ms with 96. Temporal's activities use 17.3 and 17.7 ms: 6.3 times as much. An inline
+  step runs in the process of the function, and an activity goes to a worker.
+- **Dispatched steps, CPU:** Perennial uses 10.3 and 7.93 ms, Temporal's activities 17.3 and 17.7, Hatchet 47.4 and 33.1.
+- **Worker memory:** the Python workers of Perennial use 222 to 286 MiB, the workers of Temporal's activities 333 to 385, those of Hatchet 838 to 851.
+- **The Rust client** has the lowest worker memory in every table, durable and queue: 46 to 152 MiB. With 1 job in each process Huey is close to it.
 - **Queue on PostgreSQL:** Perennial has the lowest server memory of the libraries on PostgreSQL. The libraries on Redis use less server memory; Redis runs here with its
   default snapshots, and PostgreSQL writes each commit to disk.
 - **What costs memory:** with 96 open runs, PostgreSQL uses about 1 GB for Perennial, because each of its 104 connections keeps its own query plans. In the queue tables the
@@ -311,48 +315,38 @@ what, and what that engine does not do for each step or job.
 - **Mixed chart:** the CPU job is lighter for the TypeScript and Rust clients: the Python loop is slower when two processes share a core. So compare their worker CPU
   there only with each other.
 
-### Durable functions, steps in the process of the function, 8 open runs
+### Durable functions, 8 open runs
 
-| | Runs/s | Worker CPU, ms per step | Worker memory, MiB | Server CPU, ms per step | Server memory, MiB | Ahead of Perennial (Python) in |
-|---|---:|---:|---:|---:|---:|---|
-| DBOS | 443 | 1.22 | 416 | 0.35 | 200 | speed, CPU, server memory. It writes no record before a step starts |
-| **Perennial, Rust client** | 251 | 0.44 | 61.5 | 1.79 | 387 |  |
-| **Perennial, TypeScript client (Bun)** | 233 | 0.88 | 415 | 1.81 | 378 |  |
-| **Perennial, Python client** | 226 | 0.94 | 222 | 1.82 | 378 |  |
-| Temporal, local activities | 156 | 2.61 | 339 | 2.23 | 807 | nothing |
+| | A step is on record | A step runs | Runs/s | Total CPU, ms per step | Worker CPU, ms per step | Worker memory, MiB | Server CPU, ms per step | Server memory, MiB | Ahead of Perennial (Python) in |
+|---|---|---|---:|---:|---:|---:|---:|---:|---|
+| **Perennial, Rust client** | before it runs | in the process of the function | 251 | 2.22 | 0.44 | 61.5 | 1.79 | 387 |  |
+| **Perennial, TypeScript client (Bun)** | before it runs | in the process of the function | 233 | 2.69 | 0.88 | 415 | 1.81 | 378 |  |
+| **Perennial, Python client** | before it runs | in the process of the function | 226 | 2.75 | 0.94 | 222 | 1.82 | 378 |  |
+| **Perennial, Rust client** | before it runs | dispatched to a worker | 66.3 | 8.54 | 2.42 | 69.9 | 6.12 | 381 |  |
+| **Perennial, TypeScript client (Bun)** | before it runs | dispatched to a worker | 61.3 | 10.3 | 3.71 | 397 | 6.59 | 380 |  |
+| **Perennial, Python client** | before it runs | dispatched to a worker | 61.1 | 10.3 | 3.83 | 228 | 6.43 | 382 |  |
+| Temporal, default limits | before it runs | dispatched to a worker | 47.7 | 17.3 | 4.24 | 333 | 13.1 | 811 | nothing |
+| Hatchet | before it runs | dispatched to a worker | 15.2 | 47.4 | 8.04 | 838 | 39.4 | 856 | nothing |
+| DBOS | **only after it ends** | in the process of the function | 443 | 1.57 | 1.22 | 416 | 0.35 | 200 | speed, CPU, server memory. It writes no record before a step starts |
+| Temporal, local activities | **only after it ends** | in the process of the function | 156 | 4.83 | 2.61 | 339 | 2.23 | 807 | nothing |
+| Inngest, Python | **only after it ends** | dispatched to a worker | 4.83 | 13.2 | 2.71 | 332 | 10.5 | 254 | server memory. It writes no record before a step starts |
 
-### Durable functions, steps in the process of the function, 96 open runs
+### Durable functions, 96 open runs
 
-| | Runs/s | Worker CPU, ms per step | Worker memory, MiB | Server CPU, ms per step | Server memory, MiB | Ahead of Perennial (Python) in |
-|---|---:|---:|---:|---:|---:|---|
-| DBOS | 457 | 1.64 | 430 | 0.47 | 433 | speed, CPU, server memory. It writes no record before a step starts |
-| **Perennial, Python client** | 267 | 0.82 | 239 | 2.03 | 979 |  |
-| **Perennial, Rust client** | 265 | 0.44 | 98.4 | 2.02 | 988 |  |
-| **Perennial, TypeScript client (Bun)** | 260 | 0.84 | 455 | 2.08 | 984 |  |
-| Temporal, local activities | 199 | 2.67 | 408 | 2.17 | 898 | server memory. It records all 10 steps together, at the end |
-
-### Durable functions, steps dispatched to a worker, 8 open runs
-
-| | Runs/s | Worker CPU, ms per step | Worker memory, MiB | Server CPU, ms per step | Server memory, MiB | Ahead of Perennial (Python) in |
-|---|---:|---:|---:|---:|---:|---|
-| **Perennial, Rust client** | 66.3 | 2.42 | 69.9 | 6.12 | 381 |  |
-| **Perennial, TypeScript client (Bun)** | 61.3 | 3.71 | 397 | 6.59 | 380 |  |
-| **Perennial, Python client** | 61.1 | 3.83 | 228 | 6.43 | 382 |  |
-| Temporal, default limits | 47.7 | 4.24 | 333 | 13.1 | 811 | nothing |
-| Hatchet | 15.2 | 8.04 | 838 | 39.4 | 856 | nothing |
-| Inngest, Python | 4.83 | 2.71 | 332 | 10.5 | 254 | server memory. It writes no record before a step starts |
-
-### Durable functions, steps dispatched to a worker, 96 open runs
-
-| | Runs/s | Worker CPU, ms per step | Worker memory, MiB | Server CPU, ms per step | Server memory, MiB | Ahead of Perennial (Python) in |
-|---|---:|---:|---:|---:|---:|---|
-| **Perennial, Rust client** | 114 | 1.98 | 152 | 4.63 | 999 |  |
-| **Perennial, TypeScript client (Bun)** | 113 | 2.95 | 503 | 4.72 | 995 |  |
-| **Perennial, Python client** | 110 | 3.14 | 286 | 4.81 | 1,002 |  |
-| Temporal, raised limits | 61.2 | 4.48 | 385 | 13.3 | 1,007 | nothing |
-| Temporal, default limits | 54.3 | 4.70 | 383 | 14.1 | 968 | server memory. It records that a step is scheduled before it runs, but not every attempt; runs a step again after a crash |
-| Inngest, Python | 34.8 | 2.09 | 335 | 10.6 | 331 | server memory. It writes no record before a step starts |
-| Hatchet | 25.8 | 7.31 | 851 | 25.7 | 1,178 | nothing |
+| | A step is on record | A step runs | Runs/s | Total CPU, ms per step | Worker CPU, ms per step | Worker memory, MiB | Server CPU, ms per step | Server memory, MiB | Ahead of Perennial (Python) in |
+|---|---|---|---:|---:|---:|---:|---:|---:|---|
+| **Perennial, Python client** | before it runs | in the process of the function | 267 | 2.82 | 0.82 | 239 | 2.03 | 979 |  |
+| **Perennial, Rust client** | before it runs | in the process of the function | 265 | 2.45 | 0.44 | 98.4 | 2.02 | 988 |  |
+| **Perennial, TypeScript client (Bun)** | before it runs | in the process of the function | 260 | 2.93 | 0.84 | 455 | 2.08 | 984 |  |
+| **Perennial, Rust client** | before it runs | dispatched to a worker | 114 | 6.61 | 1.98 | 152 | 4.63 | 999 |  |
+| **Perennial, TypeScript client (Bun)** | before it runs | dispatched to a worker | 113 | 7.66 | 2.95 | 503 | 4.72 | 995 |  |
+| **Perennial, Python client** | before it runs | dispatched to a worker | 110 | 7.93 | 3.14 | 286 | 4.81 | 1,002 |  |
+| Temporal, raised limits | before it runs | dispatched to a worker | 61.2 | 17.7 | 4.48 | 385 | 13.3 | 1,007 | nothing |
+| Temporal, default limits | before it runs | dispatched to a worker | 54.3 | 18.8 | 4.70 | 383 | 14.1 | 968 | server memory. It records that a step is scheduled before it runs, but not every attempt; runs a step again after a crash |
+| Hatchet | before it runs | dispatched to a worker | 25.8 | 33.1 | 7.31 | 851 | 25.7 | 1,178 | nothing |
+| DBOS | **only after it ends** | in the process of the function | 457 | 2.12 | 1.64 | 430 | 0.47 | 433 | speed, CPU, server memory. It writes no record before a step starts |
+| Temporal, local activities | **only after it ends** | in the process of the function | 199 | 4.83 | 2.67 | 408 | 2.17 | 898 | server memory. It records all 10 steps together, at the end |
+| Inngest, Python | **only after it ends** | dispatched to a worker | 34.8 | 12.7 | 2.09 | 335 | 10.6 | 331 | server memory. It writes no record before a step starts |
 
 ### Queue: no work, 8 processes × 1 job each
 

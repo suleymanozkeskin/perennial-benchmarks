@@ -38,6 +38,11 @@ DOES_LESS: Final = {
     "Taskiq": f"{SNAPSHOTS}; keeps the last result only; a late worker can overwrite a result",
 }
 """What a row does not do for each job or step: from the tables of the README, and the Redis settings of this benchmark."""
+RECORDS_ONLY_THE_END: Final = ("DBOS", "Temporal, local activities", "Inngest, Python")
+"""The durable engines that have a step on record only after it ends. The others have every step on record before it runs."""
+DURABLE_CHARTS: Final = (("in the process of the function", "inline"), ("dispatched to a worker", "dispatched"))
+"""Where a step runs, and the name of its charts in the file."""
+QUEUE_CHARTS: Final = ("no-work-1-per-process", "no-work-100-per-process", "mixed-io-and-cpu")
 CHARTS: Final = {
     "inline-8": "Durable functions, steps in the process of the function, 8 open runs",
     "inline-96": "Durable functions, steps in the process of the function, 96 open runs",
@@ -114,12 +119,27 @@ def number(value: float) -> str:
     return f"{value:,.0f}" if value >= 100 else f"{value:.1f}" if value >= 10 else f"{value:.2f}"
 
 
+def durable_table(open_runs: int) -> str:
+    """Every durable engine at one load: first the engines with every step on record before it runs, then the others."""
+    lines = [
+        "| | A step is on record | A step runs | Runs/s | Total CPU, ms per step | Worker CPU, ms per step | Worker memory, MiB | Server CPU, ms per step | Server memory, MiB | Ahead of Perennial (Python) in |",
+        "|---|---|---|---:|---:|---:|---:|---:|---:|---|",
+    ]
+    found = [(row, where, rows_of(f"{chart}-{open_runs}")) for where, chart in DURABLE_CHARTS for row in rows_of(f"{chart}-{open_runs}")]
+    for row, where, same_way in sorted(found, key=lambda one: (one[0].name in RECORDS_ONLY_THE_END, -one[0].rate)):
+        base = next(one for one in same_way if one.name == PYTHON)
+        record = "**only after it ends**" if row.name in RECORDS_ONLY_THE_END else "before it runs"
+        figures = (row.rate, row.cpu_ms, row.worker_cpu_ms, row.worker_mib, row.server_cpu_ms, row.server_mib)
+        lines.append("| " + " | ".join((row.name, record, where, *map(number, figures), ahead(row, base))) + " |")
+    return "\n".join(lines)
+
+
 def table(chart: str) -> str:
+    """The table of a queue chart."""
     rows = rows_of(chart)
     base = next(row for row in rows if row.name.startswith(PYTHON))
-    rate, unit = ("Jobs/s", "job") if chart in ("no-work-1-per-process", "no-work-100-per-process", "mixed-io-and-cpu") else ("Runs/s", "step")
     lines = [
-        f"| | {rate} | Worker CPU, ms per {unit} | Worker memory, MiB | Server CPU, ms per {unit} | Server memory, MiB | Ahead of Perennial (Python) in |",
+        "| | Jobs/s | Worker CPU, ms per job | Worker memory, MiB | Server CPU, ms per job | Server memory, MiB | Ahead of Perennial (Python) in |",
         "|---|---:|---:|---:|---:|---:|---|",
     ]
     for row in rows:
@@ -136,8 +156,10 @@ def totals_table() -> str:
 
 
 def main() -> int:
-    for chart, title in CHARTS.items():
-        print(f"### {title}\n\n{table(chart)}\n")
+    for open_runs in (8, 96):
+        print(f"### Durable functions, {open_runs} open runs\n\n{durable_table(open_runs)}\n")
+    for chart in QUEUE_CHARTS:
+        print(f"### {CHARTS[chart]}\n\n{table(chart)}\n")
     print(f"### Total CPU\n\n{totals_table()}\n")
     return 0
 
