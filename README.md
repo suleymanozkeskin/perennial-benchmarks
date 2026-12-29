@@ -28,7 +28,7 @@ The engines run a step in one of two ways. **Compare only rows of the same way.*
 | In the process of the function | Perennial inline steps, DBOS steps, Temporal local activities |
 | Dispatched to a worker | Perennial queued steps, Temporal activities, Hatchet child tasks, Inngest Python steps |
 
-All engines run Python programs, so the language is the same in every row.
+All engines run Python programs. The rows of Perennial's TypeScript client (on Bun) and Rust client are the exception.
 
 ### Our result
 
@@ -37,15 +37,20 @@ Runs per second. Each number is the median of 3 rounds, from the best session of
 | How a step runs | Engine | 8 open runs | 96 open runs | Session |
 |---|---|---:|---:|---|
 | In the process | DBOS 3.9.0 | 419 | 426 | 28 Dec |
+|  | Perennial, Rust client, inline steps | 254 | 256 | 28 Dec / 29 Dec |
 |  | **Perennial, `run_inline_step`** | **230** | **264** | 27 Dec |
+|  | Perennial, TypeScript client (Bun), inline steps | 227 | 259 | 28 Dec / 29 Dec |
 |  | Temporal 1.33.0, local activities | 160 | 180 | 28 Dec |
-| Dispatched | **Perennial, `run_step`** | **64.1** | **114** | 27 Dec |
+| Dispatched | Perennial, Rust client, queued steps | 65.5 | 114 | 28 Dec / 29 Dec |
+|  | **Perennial, `run_step`** | **64.1** | **114** | 27 Dec |
+|  | Perennial, TypeScript client (Bun), queued steps | 61.0 | 110 | 29 Dec / 28 Dec |
 |  | Temporal 1.33.0, activities, raised request limits | not run | 61.1 | 27 Dec |
 |  | Temporal 1.33.0, activities, default request limits | 51.9 | 54.6, requests refused | 27 Dec |
 |  | Inngest 1.57.0, self-hosted, Python | 4.83 | 33.5 | 28 Dec |
 |  | Hatchet, SDK 2.2.0 | 14.8 | 25.8 | 28 Dec |
 
-Perennial is the release candidate of 0.9.0, commit `f43a6eb52e`.
+Perennial is the release candidate of 0.9.0, commit `f43a6eb52e`. Its TypeScript and Rust clients are commit `a7aeeb1440`, with Bun 1.4.4 and
+rustc 1.95.0. In their two sessions the Python client ran too (`results/published-0.9.0/durable-client-runs.json`).
 
 Speed is one half. The other half is what an engine records, and what it does with a step that ran when its process died:
 
@@ -111,8 +116,10 @@ in each process:
 
 | Library | Version | Broker | No work, 8 processes × 1 job each | No work, 8 processes × 100 jobs each | Mixed I/O and CPU jobs |
 |---|---|---|---:|---:|---:|
+| Perennial, Rust client | 0.9.0 | PostgreSQL | 7,372 | 16,244 | 944 |
 | Perennial | 0.9.0 | PostgreSQL | 6,384 | 19,442 | 942 |
 | ArdiQ | 1.2.1 | Redis | 6,232 | 28,216 | 978 |
+| Perennial, TypeScript client (Bun) | 0.9.0 | PostgreSQL | 5,065 | 18,784 | 975 |
 | Procrastinate | 3.11.0 | PostgreSQL | 2,886 | 4,068 | 407 |
 | Procrastinate | 3.12.0 | PostgreSQL | 2,877 | 3,372 | 378 |
 | Dramatiq | 2.2.1 | Redis | 2,095 | 21,247 | 665 |
@@ -128,6 +135,10 @@ Perennial is commit `f43a6eb52e`. RQ runs one job in each process, so it has no 
 libraries ran in an earlier session, on another server of the same type; pgqueuer and Procrastinate also ran on the server of Perennial.
 Two libraries have two rows, one for each version that ran.
 
+The TypeScript and the Rust client of Perennial are commit `a7aeeb1440`. Their CPU job in the mixed chart is the same arithmetic, set to 100 ms on
+a free processor in each language. With all 8 processors busy, the Python job takes 164 to 166 ms and the two others 106 to 110 ms of processor
+time, because the Python loop is slower when two processes share a core. So the CPU part of the mixed chart is lighter for these two rows.
+
 ## Run it
 
 You need a Linux server that does nothing else, with root, cgroup v2 and at least 8 physical cores. **`host/provision.sh` changes the
@@ -138,6 +149,9 @@ host/provision.sh        # once: Docker, uv, Python 3.13, limits
 host/setup.sh            # the environment of every engine and library, from the lock files
 ./bench list             # the names of the engines and libraries
 ```
+
+`host/setup.sh` does not build the TypeScript and the Rust client of Perennial. Name the engines and libraries that you run, as below, until you
+have built these two.
 
 One engine or library, as a short test that it works:
 

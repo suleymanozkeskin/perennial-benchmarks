@@ -18,6 +18,13 @@ FILES: Final = ROOT / "published-0.9.0"
 sys.path.insert(0, str(ROOT.parent / "durable"))
 from summary import SYSTEMS, number
 
+CLIENTS: Final = {
+    "perennial": "perennial",
+    "perennial_typescript": "Perennial, TypeScript client (Bun)",
+    "perennial_rust": "Perennial, Rust client",
+}
+"""The names of the clients of Perennial. The row of the Python client has the name of the library."""
+
 type Rounds = list[dict[str, Any]]
 
 
@@ -40,7 +47,7 @@ def load(name: str) -> Rounds:
 def durable() -> list[tuple[str, str, int, float, str, Rounds]]:
     """How the steps run, engine, open runs, median, session, rounds; the highest median first."""
     found: dict[tuple[str, int], Rounds] = defaultdict(list)
-    for run in load("durable-runs.json"):
+    for run in load("durable-runs.json") + load("durable-client-runs.json"):
         found[run["system"], run["concurrency"]].append(run)
     rows = [(SYSTEMS[system][1], SYSTEMS[system][0], open_runs, *_pick(rounds, "runs_per_s")) for (system, open_runs), rounds in found.items()]
     return sorted(rows, key=lambda row: (row[0], row[2], -row[3]))
@@ -49,8 +56,9 @@ def durable() -> list[tuple[str, str, int, float, str, Rounds]]:
 def queue() -> list[tuple[str, str, float, str, Rounds]]:
     """Chart, library with version, median, session, rounds; the highest median first."""
     found: dict[tuple[str, str], Rounds] = defaultdict(list)
-    for run in load("queue-perennial-runs.json") + load("queue-other-libraries-runs.json"):
-        found[run["chart"], run["library"] if run["library"] == "perennial" else f"{run['library']} {run['version']}"].append(run)
+    for run in load("queue-perennial-runs.json") + load("queue-client-runs.json") + load("queue-other-libraries-runs.json"):
+        name = CLIENTS.get(run["library"], f"{run['library']} {run['version']}")
+        found[run["chart"], name].append(run)
     rows = [(chart, library, *_pick(rounds, "steady_jobs_per_s")) for (chart, library), rounds in found.items()]
     return sorted(rows, key=lambda row: (row[0], -row[2]))
 

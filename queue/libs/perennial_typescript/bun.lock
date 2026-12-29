@@ -1,0 +1,37 @@
+{
+  "lockfileVersion": 2,
+  "configVersion": 1,
+  "workspaces": {
+    "": {
+      "name": "qbench-perennial-typescript",
+      "dependencies": {
+        "perennial-engine": "file:./packages/perennial-engine-0.9.0.tgz",
+        "perennial-engine-linux-x64-gnu": "file:./packages/perennial-engine-linux-x64-gnu-0.9.0.tgz",
+      },
+      "devDependencies": {
+        "@types/bun": "1.4.4",
+        "typescript": "6.0.3",
+      },
+    },
+  },
+  "overrides": {
+    "perennial-engine-linux-x64-gnu": "file:./packages/perennial-engine-linux-x64-gnu-0.9.0.tgz",
+  },
+  "packages": {
+    "@types/bun": ["@types/bun@1.4.4", "", { "dependencies": { "bun-types": "1.4.4" } }, "sha512-9wkRDXUXK124pEnAutE6n/l18j+i9GC5IAHK8TmX/2nlySETmky0OU6yL5U8pW1AoKh++AN9auDCr647BfurjQ=="],
+
+    "@types/node": ["@types/node@26.6.12", "", { "dependencies": { "undici-types": "~8.9.0" } }, "sha512-h66s0eBOU3ft10iH445vz5xkINr7pxStqYUwrKDsTPlSFX8cpr95NvPL7//EXRZSWHAS5lhQMp+sRWO5a3teXg=="],
+
+    "acorn": ["acorn@8.19.0", "", { "bin": { "acorn": "bin/acorn" } }, "sha512-oJlA3XiRm7Cyk6qFD2Jn8ak9B7jSy0qy00ADO3+8dpT0LSjFihQYv4C02LFCSYJV3Q37xYwwRy5m+IpIiUzqWw=="],
+
+    "bun-types": ["bun-types@1.4.4", "", { "dependencies": { "@types/node": "*", "undici-types": "*" } }, "sha512-yjrJh5oGX7mMPKGd19YXyIjmEuj4G4zNC30bs7PM9Az7NQ3ndF3j6hbeRdvJTRQEhJ/FYQwW0a2moweEi2hMxQ=="],
+
+    "perennial-engine": ["perennial-engine@./packages/perennial-engine-0.9.0.tgz", { "dependencies": { "acorn": "8.19.0" }, "optionalDependencies": { "perennial-engine-linux-x64-gnu": "0.9.0" }, "peerDependencies": { "@opentelemetry/api": ">=1.7.0 <2", "pg": ">=8.23.1 <8.24.0", "postgres": ">=3.4.9 <3.5.0" }, "optionalPeers": ["@opentelemetry/api", "pg", "postgres"], "bin": { "perennial": "./dist/tools/bin.js" } }, "sha512-n6IoRdmLwtWcqHfQRagA5umD9kEZkrn7uHnJz41X0opVo7iXsCt8mres9TeXwOAprpHzJmHTXx7KLaIS7Pdnnw=="],
+
+    "perennial-engine-linux-x64-gnu": ["perennial-engine-linux-x64-gnu@./packages/perennial-engine-linux-x64-gnu-0.9.0.tgz", {}, "sha512-ppjPPqpZ1KQjTfvEMbwQ1Wa9j0hXOUuJ/HmFAUxHa3A1mB7CeQRTTt61zN+71obx0c1iVAyUIuW0cTtTUICb9Q=="],
+
+    "typescript": ["typescript@6.0.3", "", { "bin": { "tsc": "bin/tsc", "tsserver": "bin/tsserver" } }, "sha512-y2TvuxSZPDyQakkFRPZHKFm+KKVqIisdg9/CZwm9ftvKXLP8NRWj38/ODjNbr43SsoXqNuAisEf1GdCxqWcdBw=="],
+
+    "undici-types": ["undici-types@8.9.0", "", {}, "sha512-KTDyRTYX8sWmKXAikPHHSyc63CRPETMctyjKFupcC6OBLXT3xsN0e9aF7m+mIXutFWpUXuedtowG7iLOzp0kQg=="],
+  }
+}

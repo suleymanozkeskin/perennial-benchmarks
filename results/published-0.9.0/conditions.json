@@ -53,5 +53,26 @@
   "2026-12-27 16:29 UTC": "Perennial, Temporal",
   "2026-12-28": "every engine"
  },
- "left_out": "One session of 28 December (09:44 to 10:28 UTC): other jobs ran on the server during it."
+ "left_out": "One session of 28 December (09:44 to 10:28 UTC): other jobs ran on the server during it.",
+ "clients": {
+  "what": "durable-client-runs.json and queue-client-runs.json: the Python, TypeScript and Rust clients of Perennial in the same two sessions",
+  "commits": {
+   "Python": "2574343cac",
+   "TypeScript and Rust": "a7aeeb1440"
+  },
+  "engine_code": "the same in both commits; only the web UI differs",
+  "typescript_runtime": "Bun 1.4.4",
+  "rust_compiler": "rustc 1.95.0, release profile",
+  "windows_utc": {
+   "first session": [
+    "2026-12-28T23:33:38Z",
+    "2026-12-29T00:11:23Z"
+   ],
+   "second session": [
+    "2026-12-29T00:12:08Z",
+    "2026-12-29T00:50:20Z"
+   ]
+  },
+  "other_work_on_the_host": "no other job ran from the first run to the last one"
+ }
 }

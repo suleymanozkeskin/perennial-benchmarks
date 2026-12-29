@@ -12,7 +12,8 @@ case "${1:-}" in
   --wheel) package="$(realpath "${2:?the wheel file is missing}")" version="$PERENNIAL_VERSION, wheel sha256 $(sha256sum "$package" | cut -c1-12)" ;;
   *) echo "usage: host/setup.sh [--wheel <file>]" >&2; exit 2 ;;
 esac
-for project in queue/harness queue/libs/*/ durable/envs/dbos durable/envs/hatchet durable/envs/temporal durable/envs/inngest_python; do
+# The folders of the TypeScript and the Rust client have no uv.lock: they are no Python projects.
+for project in queue/harness $(dirname queue/libs/*/uv.lock) durable/envs/dbos durable/envs/hatchet durable/envs/temporal durable/envs/inngest_python; do
   echo "== $project"
   uv sync --quiet --frozen --python 3.13 --project "$project"
 done
