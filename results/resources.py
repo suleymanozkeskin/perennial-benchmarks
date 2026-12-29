@@ -23,8 +23,8 @@ SNAPSHOTS: Final = "does not write a job to disk before it answers"
 DOES_LESS: Final = {
     "DBOS": "writes no record before a step starts",
     "Temporal, local activities": "records all 10 steps together, at the end",
-    "Temporal, default limits": "records the same moments of a step; runs a step again after a crash",
-    "Temporal, raised limits": "records the same moments of a step; runs a step again after a crash",
+    "Temporal, default limits": "records that a step is scheduled before it runs, but not every attempt; runs a step again after a crash",
+    "Temporal, raised limits": "records that a step is scheduled before it runs, but not every attempt; runs a step again after a crash",
     "Hatchet": "records the same moments of a step; runs a step again after a crash",
     "Inngest, Python": "writes no record before a step starts",
     "ArdiQ": f"{SNAPSHOTS}; keeps no record of each attempt; a late worker can overwrite a result",

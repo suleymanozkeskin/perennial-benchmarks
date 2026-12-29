@@ -136,7 +136,7 @@ What an engine records, and what it does with a step that ran when its process d
 | Perennial (both forms) | before it starts, and after it ends | ends with a recorded loss; runs again only when its retry policy lists the loss |
 | DBOS | after it ends | runs again |
 | Temporal, local activities | when the workflow task ends: here, all 10 steps together | runs again, and the finished steps of that workflow task too |
-| Temporal, activities | before it starts, and after it ends | runs again after its timeout |
+| Temporal, activities | its schedule before it starts; its start and end after it closes. Not every attempt: [the count and the last failure](https://docs.temporal.io/references/events#activitytaskstarted) | runs again after its timeout |
 | Hatchet | before it starts, and after it ends | runs again on another worker |
 | Inngest | after it ends | runs again, 4 retries by default |
 
@@ -334,7 +334,7 @@ what, and what that engine does not do for each step or job.
 | **Perennial, TypeScript client (Bun)** | 113 | 2.95 | 503 | 4.72 | 995 |  |
 | **Perennial, Python client** | 110 | 3.14 | 286 | 4.81 | 1,002 |  |
 | Temporal, raised limits | 61.2 | 4.48 | 385 | 13.3 | 1,007 | nothing |
-| Temporal, default limits | 54.3 | 4.70 | 383 | 14.1 | 968 | server memory. It records the same moments of a step; runs a step again after a crash |
+| Temporal, default limits | 54.3 | 4.70 | 383 | 14.1 | 968 | server memory. It records that a step is scheduled before it runs, but not every attempt; runs a step again after a crash |
 | Inngest, Python | 34.8 | 2.09 | 335 | 10.6 | 331 | server memory. It writes no record before a step starts |
 | Hatchet | 25.8 | 7.31 | 851 | 25.7 | 1,178 | nothing |
 
