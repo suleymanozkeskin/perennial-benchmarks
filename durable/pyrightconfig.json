@@ -3,7 +3,8 @@
     "run.py",
     "marks.py",
     "summary.py",
-    "../results/published.py"
+    "../results/published.py",
+    "../results/resources.py"
   ],
   "extraPaths": [
     ".",

@@ -87,5 +87,25 @@
   },
   "other_work_on_the_host": "no other job ran from the first run to the last one",
   "rust_runtime_threads": "Every Rust run in the files has TOKIO_WORKER_THREADS=2: the third, fourth and fifth session. The Rust runs of the first two sessions had 8 threads, one for each processor, and are not in the files."
+ },
+ "cpu_and_memory": {
+  "file": "resource-runs.json: every round of both sessions; a round that does not count has \"counts\": false",
+  "windows_utc": [
+   [
+    "2026-12-29T04:08:43Z",
+    "2026-12-29T06:17:04Z"
+   ],
+   [
+    "2026-12-29T06:19:36Z",
+    "2026-12-29T08:29:24Z"
+   ]
+  ],
+  "memory": "PSS from /proc/<pid>/smaps_rollup of every process of a group, every 0.25 s (queue) and every second (durable functions)",
+  "sampler_cost": "a queue chart with and without the sampler, 9 rounds each: 17,928 and 18,169 jobs/s in the mean",
+  "commits": {
+   "Python": "2574343cac",
+   "TypeScript and Rust": "a7aeeb1440"
+  },
+  "redis": "queue: defaults, snapshots only; Inngest: appendfsync always"
  }
 }

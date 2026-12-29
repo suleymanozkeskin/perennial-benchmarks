@@ -143,6 +143,131 @@ The TypeScript and the Rust client of Perennial are commit `a7aeeb1440`. Their C
 a free processor in each language. With all 8 processors busy, the Python job takes 154 to 166 ms and the two others 105 to 110 ms of processor
 time, because the Python loop is slower when two processes share a core. So the CPU part of the mixed chart is lighter for these two rows.
 
+## CPU and memory
+
+Two engines with the same speed can need very different servers. These tables show what the workers and the servers of each engine use while they work.
+
+**Read [What a job gets](#what-a-job-gets) first.** An engine that records less also uses less. Where a row is ahead of Perennial's Python client, the last column says in
+what, and what that engine does not do for each step or job.
+
+- **Workers** are all processes that run your code, with their child processes. **Servers** are PostgreSQL, Redis and the engine's own server.
+- **CPU** is processor time for one step or one job. **Memory** is PSS, so a page that several processes share counts once. The page cache is not in it.
+- Each row is the median of the rounds of its best session of two, both on 29 December 2026. All engines ran in both. The speed is the speed of these same rounds, so it can
+  differ from the tables above, which use more sessions.
+- The fastest queue rounds last less than 1 second and have only 2 to 5 memory samples. The durable rounds have 30.
+
+### What the tables show
+
+- **Inline steps:** through Python, Perennial uses 0.6 of the CPU of Temporal local activities for each step, and its workers use the least memory of the Python
+  programs: 222 and 239 MiB, against 339 and 408 for Temporal and 416 and 430 for DBOS.
+- **Dispatched steps:** Perennial uses the least CPU for each step, through each of its three clients. Its Python and Rust workers use the least memory.
+- **The Rust client** has the lowest worker memory in every table: 46 to 152 MiB. With 1 job in each process Huey is close to it.
+- **Queue on PostgreSQL:** Perennial has the lowest server memory of the libraries on PostgreSQL. The libraries on Redis use less server memory; Redis runs here with its
+  default snapshots, and PostgreSQL writes each commit to disk.
+- **What costs memory:** with 96 open runs, PostgreSQL uses about 1 GB for Perennial, because each of its 104 connections keeps its own query plans. In the queue tables the
+  Python and TypeScript workers use more memory than those of most other libraries.
+- **Mixed chart:** the CPU job is lighter for the TypeScript and Rust clients: the Python loop is slower when two processes share a core. So compare their worker CPU
+  there only with each other.
+
+### Durable functions, steps in the process of the function, 8 open runs
+
+| | Runs/s | Worker CPU, ms per step | Worker memory, MiB | Server CPU, ms per step | Server memory, MiB | Ahead of Perennial (Python) in |
+|---|---:|---:|---:|---:|---:|---|
+| DBOS | 443 | 1.22 | 416 | 0.35 | 200 | speed, CPU, server memory. It writes no record before a step starts |
+| **Perennial, Rust client** | 251 | 0.44 | 61.5 | 1.79 | 387 |  |
+| **Perennial, TypeScript client (Bun)** | 233 | 0.88 | 415 | 1.81 | 378 |  |
+| **Perennial, Python client** | 226 | 0.94 | 222 | 1.82 | 378 |  |
+| Temporal, local activities | 156 | 2.61 | 339 | 2.23 | 807 | nothing |
+
+### Durable functions, steps in the process of the function, 96 open runs
+
+| | Runs/s | Worker CPU, ms per step | Worker memory, MiB | Server CPU, ms per step | Server memory, MiB | Ahead of Perennial (Python) in |
+|---|---:|---:|---:|---:|---:|---|
+| DBOS | 457 | 1.64 | 430 | 0.47 | 433 | speed, CPU, server memory. It writes no record before a step starts |
+| **Perennial, Python client** | 267 | 0.82 | 239 | 2.03 | 979 |  |
+| **Perennial, Rust client** | 265 | 0.44 | 98.4 | 2.02 | 988 |  |
+| **Perennial, TypeScript client (Bun)** | 260 | 0.84 | 455 | 2.08 | 984 |  |
+| Temporal, local activities | 199 | 2.67 | 408 | 2.17 | 898 | server memory. It records all 10 steps together, at the end |
+
+### Durable functions, steps dispatched to a worker, 8 open runs
+
+| | Runs/s | Worker CPU, ms per step | Worker memory, MiB | Server CPU, ms per step | Server memory, MiB | Ahead of Perennial (Python) in |
+|---|---:|---:|---:|---:|---:|---|
+| **Perennial, Rust client** | 66.3 | 2.42 | 69.9 | 6.12 | 381 |  |
+| **Perennial, TypeScript client (Bun)** | 61.3 | 3.71 | 397 | 6.59 | 380 |  |
+| **Perennial, Python client** | 61.1 | 3.83 | 228 | 6.43 | 382 |  |
+| Temporal, default limits | 47.7 | 4.24 | 333 | 13.1 | 811 | nothing |
+| Hatchet | 15.2 | 8.04 | 838 | 39.4 | 856 | nothing |
+| Inngest, Python | 4.83 | 2.71 | 332 | 10.5 | 254 | server memory. It writes no record before a step starts |
+
+### Durable functions, steps dispatched to a worker, 96 open runs
+
+| | Runs/s | Worker CPU, ms per step | Worker memory, MiB | Server CPU, ms per step | Server memory, MiB | Ahead of Perennial (Python) in |
+|---|---:|---:|---:|---:|---:|---|
+| **Perennial, Rust client** | 114 | 1.98 | 152 | 4.63 | 999 |  |
+| **Perennial, TypeScript client (Bun)** | 113 | 2.95 | 503 | 4.72 | 995 |  |
+| **Perennial, Python client** | 110 | 3.14 | 286 | 4.81 | 1,002 |  |
+| Temporal, raised limits | 61.2 | 4.48 | 385 | 13.3 | 1,007 | nothing |
+| Temporal, default limits | 54.3 | 4.70 | 383 | 14.1 | 968 | server memory. It records the same moments of a step; runs a step again after a crash |
+| Inngest, Python | 34.8 | 2.09 | 335 | 10.6 | 331 | server memory. It writes no record before a step starts |
+| Hatchet | 25.8 | 7.31 | 851 | 25.7 | 1,178 | nothing |
+
+### Queue: no work, 8 processes × 1 job each
+
+| | Jobs/s | Worker CPU, ms per job | Worker memory, MiB | Server CPU, ms per job | Server memory, MiB | Ahead of Perennial (Python) in |
+|---|---:|---:|---:|---:|---:|---|
+| **Perennial, Rust client** | 7,645 | 0.29 | 45.8 | 0.41 | 136 |  |
+| ArdiQ 1.2.1 (Redis) | 7,578 | 0.54 | 231 | 0.13 | 15.8 | speed, CPU, worker memory, server memory. It does not write a job to disk before it answers; keeps no record of each attempt; a late worker can overwrite a result |
+| **Perennial, Python client** | 6,050 | 0.63 | 305 | 0.49 | 137 |  |
+| **Perennial, TypeScript client (Bun)** | 5,133 | 0.97 | 301 | 0.58 | 137 |  |
+| Procrastinate 3.11.0 (PostgreSQL) | 3,304 | 0.87 | 265 | 1.11 | 163 | worker memory. It keeps no return value and no error; a job of a dead worker stays marked as running |
+| Procrastinate 3.12.0 (PostgreSQL) | 3,182 | 0.94 | 265 | 1.13 | 163 | worker memory. It keeps no return value and no error; a job of a dead worker stays marked as running |
+| Dramatiq 2.2.1 (Redis) | 2,202 | 0.29 | 239 | 0.06 | 19.3 | CPU, worker memory, server memory. It does not write a job to disk before it answers; keeps no record of each attempt; a late worker can overwrite a result |
+| Taskiq 0.13.0 (Redis) | 2,118 | 0.58 | 89.1 | 0.04 | 15.0 | CPU, worker memory, server memory. It does not write a job to disk before it answers; keeps the last result only; a late worker can overwrite a result |
+| AsyncTasQ 1.7.0 (Redis) | 1,822 | 1.46 | 374 | 0.04 | 16.9 | server memory. It does not write a job to disk before it answers; keeps no return value and no attempts; does not run a lost job again |
+| Celery 5.7.0 (Redis) | 1,429 | 0.95 | 268 | 0.09 | 30.6 | CPU, worker memory, server memory. It does not write a job to disk before it answers; keeps no record of each attempt; does not detect a repeated id |
+| pgqueuer 2.0.0 (PostgreSQL) | 1,353 | 1.32 | 348 | 3.83 | 221 | nothing |
+| pgqueuer 2.4.0 (PostgreSQL) | 1,288 | 1.22 | 327 | 4.12 | 194 | nothing |
+| RQ 3.0.0 (Redis) | 546 | 13.8 | 110 | 0.50 | 67.4 | worker memory, server memory. It does not write a job to disk before it answers; keeps no record of an error that is retried; a late worker can overwrite a result |
+| Huey 3.5.4 (Redis) | 399 | 0.25 | 47.1 | 0.06 | 12.7 | CPU, worker memory, server memory. It does not write a job to disk before it answers; loses a job when its worker dies |
+
+### Queue: no work, 8 processes × 100 jobs each
+
+| | Jobs/s | Worker CPU, ms per job | Worker memory, MiB | Server CPU, ms per job | Server memory, MiB | Ahead of Perennial (Python) in |
+|---|---:|---:|---:|---:|---:|---|
+| AsyncTasQ 1.7.0 (Redis) | 41,573 | 0.19 | 346 | 0.02 | 17.7 | speed, CPU, worker memory, server memory. It does not write a job to disk before it answers; keeps no return value and no attempts; does not run a lost job again |
+| pgqueuer 2.4.0 (PostgreSQL) | 28,332 | 0.08 | 334 | 0.18 | 209 | speed, CPU, worker memory. It keeps no return value; does not check types; a crash leaves no record of the attempt |
+| ArdiQ 1.2.1 (Redis) | 26,734 | 0.13 | 249 | 0.03 | 17.0 | speed, CPU, worker memory, server memory. It does not write a job to disk before it answers; keeps no record of each attempt; a late worker can overwrite a result |
+| Dramatiq 2.2.1 (Redis) | 23,819 | 0.41 | 288 | 0.05 | 34.9 | speed, worker memory, server memory. It does not write a job to disk before it answers; keeps no record of each attempt; a late worker can overwrite a result |
+| **Perennial, Python client** | 19,285 | 0.24 | 373 | 0.16 | 158 |  |
+| Huey 3.5.4 (Redis) | 18,961 | 0.38 | 295 | 0.05 | 21.1 | worker memory, server memory. It does not write a job to disk before it answers; loses a job when its worker dies |
+| **Perennial, Rust client** | 18,533 | 0.19 | 113 | 0.17 | 160 |  |
+| **Perennial, TypeScript client (Bun)** | 18,194 | 0.31 | 457 | 0.17 | 160 |  |
+| Taskiq 0.13.0 (Redis) | 14,349 | 0.54 | 218 | 0.03 | 16.1 | worker memory, server memory. It does not write a job to disk before it answers; keeps the last result only; a late worker can overwrite a result |
+| pgqueuer 2.0.0 (PostgreSQL) | 12,295 | 0.17 | 329 | 0.49 | 504 | worker memory. It keeps no return value; does not check types; a crash leaves no record of the attempt |
+| Procrastinate 3.11.0 (PostgreSQL) | 4,093 | 0.82 | 265 | 1.07 | 176 | worker memory. It keeps no return value and no error; a job of a dead worker stays marked as running |
+| Procrastinate 3.12.0 (PostgreSQL) | 3,684 | 0.93 | 266 | 1.18 | 177 | worker memory. It keeps no return value and no error; a job of a dead worker stays marked as running |
+| Celery 5.7.0 (Redis) | 2,214 | 3.58 | 438 | 0.19 | 43.9 | server memory. It does not write a job to disk before it answers; keeps no record of each attempt; does not detect a repeated id |
+
+### Queue: mixed I/O and CPU jobs
+
+| | Jobs/s | Worker CPU, ms per job | Worker memory, MiB | Server CPU, ms per job | Server memory, MiB | Ahead of Perennial (Python) in |
+|---|---:|---:|---:|---:|---:|---|
+| AsyncTasQ 1.7.0 (Redis) | 1,008 | 16.9 | 417 | 0.05 | 14.9 | speed, CPU, server memory. It does not write a job to disk before it answers; keeps no return value and no attempts; does not run a lost job again |
+| ArdiQ 1.2.1 (Redis) | 987 | 16.8 | 258 | 0.12 | 17.4 | speed, CPU, worker memory, server memory. It does not write a job to disk before it answers; keeps no record of each attempt; a late worker can overwrite a result |
+| **Perennial, TypeScript client (Bun)** | 973 | 10.6 | 362 | 0.80 | 168 |  |
+| pgqueuer 2.0.0 (PostgreSQL) | 963 | 15.9 | 346 | 0.85 | 282 | speed, CPU, worker memory. It keeps no return value; does not check types; a crash leaves no record of the attempt |
+| **Perennial, Rust client** | 950 | 10.3 | 116 | 0.71 | 169 |  |
+| pgqueuer 2.4.0 (PostgreSQL) | 942 | 16.8 | 368 | 0.89 | 226 | nothing |
+| **Perennial, Python client** | 933 | 16.8 | 354 | 0.96 | 171 |  |
+| Dramatiq 2.2.1 (Redis) | 696 | 17.9 | 290 | 0.08 | 19.2 | worker memory, server memory. It does not write a job to disk before it answers; keeps no record of each attempt; a late worker can overwrite a result |
+| Huey 3.5.4 (Redis) | 669 | 16.9 | 133 | 0.08 | 13.4 | CPU, worker memory, server memory. It does not write a job to disk before it answers; loses a job when its worker dies |
+| Taskiq 0.13.0 (Redis) | 609 | 17.5 | 150 | 0.05 | 18.5 | worker memory, server memory. It does not write a job to disk before it answers; keeps the last result only; a late worker can overwrite a result |
+| Procrastinate 3.11.0 (PostgreSQL) | 437 | 17.5 | 297 | 1.06 | 205 | worker memory. It keeps no return value and no error; a job of a dead worker stays marked as running |
+| Procrastinate 3.12.0 (PostgreSQL) | 399 | 17.4 | 297 | 1.32 | 200 | worker memory. It keeps no return value and no error; a job of a dead worker stays marked as running |
+| RQ 3.0.0 (Redis) | 381 | 34.3 | 1,021 | 0.64 | 112 | server memory. It does not write a job to disk before it answers; keeps no record of an error that is retried; a late worker can overwrite a result |
+| Celery 5.7.0 (Redis) | 291 | 19.4 | 341 | 0.25 | 34.6 | worker memory, server memory. It does not write a job to disk before it answers; keeps no record of each attempt; does not detect a repeated id |
+
 ## Run it
 
 You need a Linux server that does nothing else, with root, cgroup v2 and at least 8 physical cores. **`host/provision.sh` changes the
@@ -193,7 +318,8 @@ A run is left out of the table when one of these checks fails:
    each step waits for a commit.
 
 Our files are in `results/published-0.9.0/`: the durable runs, the queue runs of Perennial and of the other libraries, and
-`conditions.json` with the hardware, the versions and the measured windows in UTC. `python3 results/published.py` makes our numbers from these files.
+`conditions.json` with the hardware, the versions and the measured windows in UTC. `python3 results/published.py` makes our numbers from these files, and
+`python3 results/resources.py` makes the tables of CPU and memory.
 
 ## The conditions
 
