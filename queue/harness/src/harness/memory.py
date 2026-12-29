@@ -115,7 +115,7 @@ def memory_document(windows: Mapping[str, MemoryInWindow]) -> dict[str, dict[str
 class MemorySampler:
     """Reads the memory of `groups` every `interval_s` until `stop()`, in one thread, and writes one JSON line for each reading.
 
-    Never raises into the run.
+    It takes one reading or more, also when `stop()` comes at once. Never raises into the run.
     """
 
     def __init__(self, out_path: Path, groups: Mapping[str, Path], interval_s: float) -> None:
@@ -154,7 +154,7 @@ class MemorySampler:
 
     def _read_until_stopped(self, write: Writer) -> Result[int, CgroupIoFailed]:
         readings = 0
-        while not self._stop.is_set():
+        while True:
             at = time.monotonic()
             stamp, pss, processes = time.monotonic_ns(), dict[str, int](), dict[str, int]()
             for label, group_dir in self._groups.items():
@@ -165,5 +165,5 @@ class MemorySampler:
                         return failed
             _ = write(json.dumps({"t": stamp, "pss": pss, "processes": processes}, separators=(",", ":")) + "\n")
             readings += 1
-            _ = self._stop.wait(max(0.0, self._interval_s - (time.monotonic() - at)))
-        return Ok(readings)
+            if self._stop.wait(max(0.0, self._interval_s - (time.monotonic() - at))):
+                return Ok(readings)
