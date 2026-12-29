@@ -21,7 +21,7 @@ Both measure the cost of the engine. The steps and most jobs do no work, so real
 **Measured part.** The first 5 seconds are not counted. Then the benchmark counts the runs that end in 29.8 seconds. Each
 engine has 3 rounds, in another order in each round. The result of a session is the median of its rounds.
 
-The engines run a step in one of two ways. **Compare only rows of the same way.**
+The engines run a step in one of two ways. The column "A step runs" of the tables says which one.
 
 | How a step runs | Engines here |
 |---|---|
@@ -40,62 +40,96 @@ engine. The sessions are from December 2026, in UTC.
 - **p99** means that 99 of 100 are faster.
 - **Steps run twice** counts the steps whose code ran more than once, in all rounds of the row. The programs count each start themselves.
 
-#### Steps in the process of the function, 8 open runs
+The tables have two groups, because the engines do different work. **Compare first inside a group.**
 
-| Engine | Runs per second | Step, median, ms | Step, p99, ms | Send to first step, median, ms | Send to end, median, ms | Send to end, p99, ms | Steps run twice | Session |
-|---|---:|---:|---:|---:|---:|---:|---:|---|
-| DBOS 3.9.0 | 443 | 1.46 | 2.05 | 2.51 | 16.6 | 20.4 | 0 | 29 Dec 04:08 |
-| **Perennial, Rust client** | 257 | 2.04 | 4.00 | 9.03 | 29.2 | 50.5 | 0 | 29 Dec 01:53 |
-| **Perennial, TypeScript client (Bun)** | 244 | 2.24 | 4.50 | 9.22 | 31.5 | 53.6 | 0 | 29 Dec 01:15 |
-| **Perennial, Python client** | 238 | 2.32 | 4.30 | 9.07 | 32.0 | 51.4 | 0 | 29 Dec 01:15 |
-| Temporal 1.33.0, local activities | 160 | 2.60 | 9.45 | 18.2 | 45.9 | 91.9 | 0 | 28 Dec |
+#### Every step on record before it runs, 8 open runs
 
-#### Steps in the process of the function, 96 open runs
+| Engine | A step runs | Runs per second | Step, median, ms | Step, p99, ms | Send to first step, median, ms | Send to end, median, ms | Send to end, p99, ms | Steps run twice | Session |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| **Perennial, Rust client** | in the process of the function | 257 | 2.04 | 4.00 | 9.03 | 29.2 | 50.5 | 0 | 29 Dec 01:53 |
+| **Perennial, TypeScript client (Bun)** | in the process of the function | 244 | 2.24 | 4.50 | 9.22 | 31.5 | 53.6 | 0 | 29 Dec 01:15 |
+| **Perennial, Python client** | in the process of the function | 238 | 2.32 | 4.30 | 9.07 | 32.0 | 51.4 | 0 | 29 Dec 01:15 |
+| **Perennial, Rust client** | dispatched to a worker | 68.1 | 10.6 | 16.4 | 12.7 | 116 | 158 | 0 | 29 Dec 01:15 |
+| **Perennial, TypeScript client (Bun)** | dispatched to a worker | 64.2 | 11.2 | 17.0 | 12.9 | 122 | 176 | 0 | 29 Dec 01:15 |
+| **Perennial, Python client** | dispatched to a worker | 64.1 | 11.3 | 16.8 | 12.9 | 124 | 160 | 0 | 29 Dec 01:53 |
+| Temporal 1.33.0, activities, default request limits | dispatched to a worker | 51.9 | 13.0 | 23.2 | 19.6 | 149 | 199 | 0 | 27 Dec morning |
+| Hatchet, SDK 2.2.0 | dispatched to a worker | 15.2 | 50.6 | 84.2 | 33.8 | 521 | 658 | 0 | 29 Dec 06:19 |
 
-| Engine | Runs per second | Step, median, ms | Step, p99, ms | Send to first step, median, ms | Send to end, median, ms | Send to end, p99, ms | Steps run twice | Session |
-|---|---:|---:|---:|---:|---:|---:|---:|---|
-| DBOS 3.9.0 | 457 | 17.3 | 30.3 | 31.2 | 199 | 248 | 0 | 29 Dec 06:19 |
-| **Perennial, Python client** | 272 | 12.1 | 31.9 | 228 | 350 | 480 | 0 | 29 Dec 01:53 |
-| **Perennial, TypeScript client (Bun)** | 267 | 12.4 | 31.2 | 230 | 354 | 518 | 0 | 29 Dec 01:15 |
-| **Perennial, Rust client** | 266 | 12.3 | 31.9 | 232 | 355 | 490 | 0 | 29 Dec 01:53 |
-| Temporal 1.33.0, local activities | 199 | 33.9 | 163 | 76.2 | 421 | 1,516 | 0 | 29 Dec 06:19 |
+Temporal with raised limits is not in this table: at 8 open runs no request is refused.
 
-#### Steps dispatched to a worker, 8 open runs
+#### Every step on record before it runs, 96 open runs
 
-| Engine | Runs per second | Step, median, ms | Step, p99, ms | Send to first step, median, ms | Send to end, median, ms | Send to end, p99, ms | Steps run twice | Session |
-|---|---:|---:|---:|---:|---:|---:|---:|---|
-| **Perennial, Rust client** | 68.1 | 10.6 | 16.4 | 12.7 | 116 | 158 | 0 | 29 Dec 01:15 |
-| **Perennial, TypeScript client (Bun)** | 64.2 | 11.2 | 17.0 | 12.9 | 122 | 176 | 0 | 29 Dec 01:15 |
-| **Perennial, Python client** | 64.1 | 11.3 | 16.8 | 12.9 | 124 | 160 | 0 | 29 Dec 01:53 |
-| Temporal 1.33.0, activities, default request limits | 51.9 | 13.0 | 23.2 | 19.6 | 149 | 199 | 0 | 27 Dec morning |
-| Hatchet, SDK 2.2.0 | 15.2 | 50.6 | 84.2 | 33.8 | 521 | 658 | 0 | 29 Dec 06:19 |
-| Inngest 1.57.0, self-hosted, Python | 4.83 | 149 | 161 | 307 | 1,795 | 1,809 | 0 | 28 Dec |
+| Engine | A step runs | Runs per second | Step, median, ms | Step, p99, ms | Send to first step, median, ms | Send to end, median, ms | Send to end, p99, ms | Steps run twice | Session |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| **Perennial, Python client** | in the process of the function | 272 | 12.1 | 31.9 | 228 | 350 | 480 | 0 | 29 Dec 01:53 |
+| **Perennial, TypeScript client (Bun)** | in the process of the function | 267 | 12.4 | 31.2 | 230 | 354 | 518 | 0 | 29 Dec 01:15 |
+| **Perennial, Rust client** | in the process of the function | 266 | 12.3 | 31.9 | 232 | 355 | 490 | 0 | 29 Dec 01:53 |
+| **Perennial, TypeScript client (Bun)** | dispatched to a worker | 115 | 82.5 | 129 | 70.4 | 822 | 1,098 | 0 | 29 Dec 01:53 |
+| **Perennial, Python client** | dispatched to a worker | 115 | 83.4 | 128 | 69.2 | 826 | 1,072 | 0 | 29 Dec 01:53 |
+| **Perennial, Rust client** | dispatched to a worker | 115 | 85.0 | 142 | 68.1 | 833 | 1,181 | 0 | 29 Dec 01:53 |
+| Temporal 1.33.0, activities, raised request limits | dispatched to a worker | 61.2 | 129 | 287 | 214 | 1,512 | 2,406 | 0 | 29 Dec 04:08 |
+| Temporal 1.33.0, activities, default request limits (requests refused) | dispatched to a worker | 54.6 | 100 | 1,033 | 157 | 1,422 | 6,368 | 0 | 27 Dec 15:57 |
+| Hatchet, SDK 2.2.0 | dispatched to a worker | 25.8 | 344 | 534 | 146 | 3,584 | 4,184 | 0 | 29 Dec 06:19 |
 
-Temporal with raised limits did not run in a session for this table: at 8 open runs no request is refused.
+#### A step on record only after it ends, 8 open runs
 
-#### Steps dispatched to a worker, 96 open runs
+| Engine | A step runs | Runs per second | Step, median, ms | Step, p99, ms | Send to first step, median, ms | Send to end, median, ms | Send to end, p99, ms | Steps run twice | Session |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| DBOS 3.9.0 | in the process of the function | 443 | 1.46 | 2.05 | 2.51 | 16.6 | 20.4 | 0 | 29 Dec 04:08 |
+| Temporal 1.33.0, local activities | in the process of the function | 160 | 2.60 | 9.45 | 18.2 | 45.9 | 91.9 | 0 | 28 Dec |
+| Inngest 1.57.0, self-hosted, Python | dispatched to a worker | 4.83 | 149 | 161 | 307 | 1,795 | 1,809 | 0 | 28 Dec |
 
-| Engine | Runs per second | Step, median, ms | Step, p99, ms | Send to first step, median, ms | Send to end, median, ms | Send to end, p99, ms | Steps run twice | Session |
-|---|---:|---:|---:|---:|---:|---:|---:|---|
-| **Perennial, TypeScript client (Bun)** | 115 | 82.5 | 129 | 70.4 | 822 | 1,098 | 0 | 29 Dec 01:53 |
-| **Perennial, Python client** | 115 | 83.4 | 128 | 69.2 | 826 | 1,072 | 0 | 29 Dec 01:53 |
-| **Perennial, Rust client** | 115 | 85.0 | 142 | 68.1 | 833 | 1,181 | 0 | 29 Dec 01:53 |
-| Temporal 1.33.0, activities, raised request limits | 61.2 | 129 | 287 | 214 | 1,512 | 2,406 | 0 | 29 Dec 04:08 |
-| Temporal 1.33.0, activities, default request limits (requests refused) | 54.6 | 100 | 1,033 | 157 | 1,422 | 6,368 | 0 | 27 Dec 15:57 |
-| Inngest 1.57.0, self-hosted, Python | 34.8 | 220 | 473 | 480 | 2,772 | 3,364 | 0 | 29 Dec 06:19 |
-| Hatchet, SDK 2.2.0 | 25.8 | 344 | 534 | 146 | 3,584 | 4,184 | 0 | 29 Dec 06:19 |
+#### A step on record only after it ends, 96 open runs
 
-With 96 open runs, an inline run of Perennial waits longer for its first step than one of DBOS or Temporal, and its steps and the whole run are faster than those of
-Temporal.
+| Engine | A step runs | Runs per second | Step, median, ms | Step, p99, ms | Send to first step, median, ms | Send to end, median, ms | Send to end, p99, ms | Steps run twice | Session |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| DBOS 3.9.0 | in the process of the function | 457 | 17.3 | 30.3 | 31.2 | 199 | 248 | 0 | 29 Dec 06:19 |
+| Temporal 1.33.0, local activities | in the process of the function | 199 | 33.9 | 163 | 76.2 | 421 | 1,516 | 0 | 29 Dec 06:19 |
+| Inngest 1.57.0, self-hosted, Python | dispatched to a worker | 34.8 | 220 | 473 | 480 | 2,772 | 3,364 | 0 | 29 Dec 06:19 |
 
-Perennial is the release candidate of 0.9.0: the Python client is commit `2574343cac`, the TypeScript and Rust clients are commit `a7aeeb1440`.
-The engine code is the same in both. The clients run with Python 3.13, Bun 1.4.4 and rustc 1.95.0.
+With 96 open runs, an inline run of Perennial waits longer for its first step than one of DBOS or of Temporal with local activities. Its steps and the whole run are faster than
+those of Temporal.
 
-In every row of the Rust client, here and in the queue tables, the runtime of the worker program has 2 threads (`TOKIO_WORKER_THREADS=2`), as many
-as the Python and TypeScript workers use. The docs give this setting for a worker with a core of its own (`ParentCpu::OwnCore`): the two charts
-without work. In the other rows it is a choice of this benchmark.
+### What one step writes
 
-Speed is one half. The other half is what an engine records, and what it does with a step that ran when its process died:
+What an engine does for one step that succeeds:
+
+| For one step that succeeds | Perennial, inline step | DBOS 3.9.0 | Temporal 1.33.0, local activity |
+|---|---|---|---|
+| On record before the step runs | **yes**: the step with a digest of its input, its task run, and the event "started" | no | no |
+| Commits that write | 2 | 1 | 0 (8 for the whole run) |
+| Rows written | 10 | 1 | 0 (18 for the whole run) |
+| Statements | 3 | 2 | 0 (40 for the whole run) |
+| Round trips to PostgreSQL | 4.4 | 4.4 | 0 (94.9 for the whole run) |
+| Time in the statements, ms | 0.73 | 0.05 | 0 (2.71 for the whole run) |
+| Written to the log of PostgreSQL, KiB | 2.6 | 0.6 | 0 (66 for the whole run) |
+| A crash in the middle of the step | ends with a recorded loss; runs again only when its retry policy lists the loss | runs again | runs again, and so do the finished steps of the same workflow task |
+| The step while it runs | **visible**, with its start time | no record of it yet | no record of it yet |
+
+The numbers are counts from PostgreSQL and from its network packets, with 8 open runs. Each engine ran with 10 and with 20 steps in a run; the difference divided by 10 is
+one step. DBOS writes one row, the result, after the step. Temporal writes the results of all local activities of a workflow task together.
+
+| The 10 rows of a Perennial step | Commit | For |
+|---|---|---|
+| the task run | before the body | the attempt is on record, and the running step is visible |
+| the step, with a digest of its input | before the body | a replay finds the step and checks its input |
+| the event "started" | before the body | every change writes its event in the same transaction |
+| the run: one more open step | before the body | the run shows its open steps |
+| the end of the attempt | after the body | the full facts of the end |
+| the event "ended" | after the body | as above |
+| the outcome | after the body | the stored result, for a replay |
+| the step: its state and end time | after the body | the step has ended |
+| the run: one open step less | after the body | the order in which the steps ended |
+| a notice | after the body | wakes a caller that waits for this step |
+
+Later, in the background, Perennial moves the two events to the event feed and deletes the notice. That work is not in the 10 rows.
+
+With 8 open runs, more than half of the extra time of a Perennial run against DBOS is in its steps, and the rest is the wait before the first step. With 96 open runs, a step of
+Perennial is faster than one of DBOS (12.1 against 17.3 ms), and the whole difference is the wait before the first step.
+
+### What each engine promises
+
+What an engine records, and what it does with a step that ran when its process died:
 
 | Engine | When a step is on record | A step that ran at the crash |
 |---|---|---|
@@ -105,6 +139,15 @@ Speed is one half. The other half is what an engine records, and what it does wi
 | Temporal, activities | before it starts, and after it ends | runs again after its timeout |
 | Hatchet | before it starts, and after it ends | runs again on another worker |
 | Inngest | after it ends | runs again, 4 retries by default |
+
+### Builds and settings of Perennial
+
+Perennial is the release candidate of 0.9.0: the Python client is commit `2574343cac`, the TypeScript and Rust clients are commit `a7aeeb1440`.
+The engine code is the same in both. The clients run with Python 3.13, Bun 1.4.4 and rustc 1.95.0.
+
+In every row of the Rust client, here and in the queue tables, the runtime of the worker program has 2 threads (`TOKIO_WORKER_THREADS=2`), as many
+as the Python and TypeScript workers use. The docs give this setting for a worker with a core of its own (`ParentCpu::OwnCore`): the two charts
+without work. In the other rows it is a choice of this benchmark.
 
 ### Read this with the numbers
 
@@ -402,7 +445,7 @@ A run is left out of the table when one of these checks fails:
 
 Our files are in `results/published-0.9.0/`: the durable runs, the queue runs of Perennial and of the other libraries, and
 `conditions.json` with the hardware, the versions and the measured windows in UTC. `python3 results/published.py` makes our numbers from these files, and
-`python3 results/resources.py` makes the tables of CPU and memory.
+`python3 results/resources.py` makes the tables of CPU and memory. `python3 results/step_work.py` makes the table of the work of one step.
 
 ## The conditions
 

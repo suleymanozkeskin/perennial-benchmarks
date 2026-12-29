@@ -8,6 +8,7 @@ results/*
 !results/published-*/
 !results/published.py
 !results/resources.py
+!results/step_work.py
 engine
 target/
 node_modules/

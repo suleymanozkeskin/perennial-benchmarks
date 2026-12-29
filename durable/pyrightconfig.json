@@ -4,7 +4,8 @@
     "marks.py",
     "summary.py",
     "../results/published.py",
-    "../results/resources.py"
+    "../results/resources.py",
+    "../results/step_work.py"
   ],
   "extraPaths": [
     ".",

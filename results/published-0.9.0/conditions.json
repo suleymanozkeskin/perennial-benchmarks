@@ -122,5 +122,22 @@
   ],
   "left_out": "pgqueuer 2.4.0, 100 jobs in each process, round 1 of the first session: other programs used 0.59 processors, the limit is 0.5"
  },
- "queue_columns": "first_job_after_s: from the start of the worker program to its first job. whole_drain_jobs_per_s: from the first job to the last one."
+ "queue_columns": "first_job_after_s: from the start of the worker program to its first job. whole_drain_jobs_per_s: from the first job to the last one.",
+ "step_work": {
+  "file": "step-work.json: the database work of one run, with 10 and with 20 steps, 2 rounds each, 8 open runs, a window of 10 seconds",
+  "when_utc": "2026-12-29, 09:53 to 09:58",
+  "builds": {
+   "Perennial, Python": "2574343cac, the engine code of the release build",
+   "DBOS": "3.9.0",
+   "Temporal": "1.33.0"
+  },
+  "sources": {
+   "writing_transactions": "transaction ids of the server",
+   "rows": "pg_stat_all_tables",
+   "statements, statement_ms": "pg_stat_statements, without BEGIN and COMMIT",
+   "round_trips": "packets with data at the port of PostgreSQL: a message of a client after an answer",
+   "wal_bytes": "pg_stat_wal"
+  },
+  "not_a_speed_measurement": true
+ }
 }

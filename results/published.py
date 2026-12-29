@@ -16,26 +16,29 @@ from typing import Any, Final
 FILES: Final = Path(__file__).resolve().parent / "published-0.9.0"
 DURABLE_FILES: Final = ("durable-runs.json", "durable-client-runs.json", "durable-all-engines-runs.json")
 QUEUE_FILES: Final = ("queue-perennial-runs.json", "queue-client-runs.json", "queue-other-libraries-runs.json", "queue-all-libraries-runs.json")
+BEFORE: Final = "every step on record before it runs"
+AFTER: Final = "a step on record only after it ends"
+"""The two groups of the durable engines. Each engine does its part of the work for the promise of its group."""
 INLINE: Final = "in the process of the function"
 DISPATCHED: Final = "dispatched to a worker"
 PYTHON: Final = "**Perennial, Python client**"
 TYPESCRIPT: Final = "**Perennial, TypeScript client (Bun)**"
 RUST: Final = "**Perennial, Rust client**"
 ENGINES: Final = {
-    "perennial_inline": (INLINE, PYTHON),
-    "perennial_typescript_inline": (INLINE, TYPESCRIPT),
-    "perennial_rust_inline": (INLINE, RUST),
-    "dbos": (INLINE, "DBOS 3.9.0"),
-    "temporal_local_activities": (INLINE, "Temporal 1.33.0, local activities"),
-    "perennial_queued": (DISPATCHED, PYTHON),
-    "perennial_typescript_queued": (DISPATCHED, TYPESCRIPT),
-    "perennial_rust_queued": (DISPATCHED, RUST),
-    "temporal": (DISPATCHED, "Temporal 1.33.0, activities, default request limits"),
-    "temporal_raised_limits": (DISPATCHED, "Temporal 1.33.0, activities, raised request limits"),
-    "hatchet": (DISPATCHED, "Hatchet, SDK 2.2.0"),
-    "inngest_python": (DISPATCHED, "Inngest 1.57.0, self-hosted, Python"),
+    "perennial_inline": (BEFORE, INLINE, PYTHON),
+    "perennial_typescript_inline": (BEFORE, INLINE, TYPESCRIPT),
+    "perennial_rust_inline": (BEFORE, INLINE, RUST),
+    "perennial_queued": (BEFORE, DISPATCHED, PYTHON),
+    "perennial_typescript_queued": (BEFORE, DISPATCHED, TYPESCRIPT),
+    "perennial_rust_queued": (BEFORE, DISPATCHED, RUST),
+    "temporal": (BEFORE, DISPATCHED, "Temporal 1.33.0, activities, default request limits"),
+    "temporal_raised_limits": (BEFORE, DISPATCHED, "Temporal 1.33.0, activities, raised request limits"),
+    "hatchet": (BEFORE, DISPATCHED, "Hatchet, SDK 2.2.0"),
+    "dbos": (AFTER, INLINE, "DBOS 3.9.0"),
+    "temporal_local_activities": (AFTER, INLINE, "Temporal 1.33.0, local activities"),
+    "inngest_python": (AFTER, DISPATCHED, "Inngest 1.57.0, self-hosted, Python"),
 }
-"""How the steps of each system run, and its name in the tables."""
+"""The group of each system, where its steps run, and its name in the tables."""
 LIBRARIES: Final = {
     "perennial": PYTHON,
     "perennial_typescript": TYPESCRIPT,
@@ -99,14 +102,15 @@ def best_of(name: str, rounds: Rounds, rate: str) -> Best:
     return Best(name, session, chosen)
 
 
-def durable(mode: str, open_runs: int) -> list[Best]:
-    """The engines that run their steps in `mode`, the fastest first."""
-    found: dict[str, Rounds] = defaultdict(list)
+def durable(group: str, open_runs: int) -> list[tuple[str, Best]]:
+    """Where the steps run, and the best session, of each engine of `group`; the fastest first."""
+    found: dict[tuple[str, str], Rounds] = defaultdict(list)
     for one in load(DURABLE_FILES):
-        how, name = ENGINES[one["system"]]
-        if how == mode and one["concurrency"] == open_runs:
-            found[name].append(one)
-    return sorted((best_of(name, rounds, "runs_per_s") for name, rounds in found.items()), key=lambda row: -row.middle("runs_per_s"))
+        its_group, where, name = ENGINES[one["system"]]
+        if its_group == group and one["concurrency"] == open_runs:
+            found[where, name].append(one)
+    rows = [(where, best_of(name, rounds, "runs_per_s")) for (where, name), rounds in found.items()]
+    return sorted(rows, key=lambda row: -row[1].middle("runs_per_s"))
 
 
 def version_of(one: dict[str, Any]) -> str:
@@ -135,15 +139,15 @@ def short_session(session: str) -> str:
     return f"{day} Dec {rest.removesuffix(' UTC')}".strip()
 
 
-def durable_table(mode: str, open_runs: int) -> str:
+def durable_table(group: str, open_runs: int) -> str:
     lines = [
-        "| Engine | Runs per second | Step, median, ms | Step, p99, ms | Send to first step, median, ms | Send to end, median, ms | Send to end, p99, ms | Steps run twice | Session |",
-        "|---|---:|---:|---:|---:|---:|---:|---:|---|",
+        "| Engine | A step runs | Runs per second | Step, median, ms | Step, p99, ms | Send to first step, median, ms | Send to end, median, ms | Send to end, p99, ms | Steps run twice | Session |",
+        "|---|---|---:|---:|---:|---:|---:|---:|---:|---|",
     ]
-    for row in durable(mode, open_runs):
+    for where, row in durable(group, open_runs):
         refused = any(one.get("log_lines_with_a_refused_request") for one in row.rounds)
         times = (("step_ms", "p50"), ("step_ms", "p99"), ("send_to_first_step_ms", "p50"), ("run_ms_from_send_to_end", "p50"), ("run_ms_from_send_to_end", "p99"))
-        cells = (row.name + (" (requests refused)" if refused else ""), number(row.middle("runs_per_s")), *(number(row.middle(*path)) for path in times),
+        cells = (row.name + (" (requests refused)" if refused else ""), where, number(row.middle("runs_per_s")), *(number(row.middle(*path)) for path in times),
                  str(row.total("step_bodies_run_twice")), short_session(row.session))
         lines.append("| " + " | ".join(cells) + " |")
     return "\n".join(lines)
@@ -163,9 +167,9 @@ def queue_table(chart: str) -> str:
 
 
 def main() -> int:
-    for mode in (INLINE, DISPATCHED):
+    for group in (BEFORE, AFTER):
         for open_runs in (8, 96):
-            print(f"### Steps {mode}, {open_runs} open runs\n\n{durable_table(mode, open_runs)}\n")
+            print(f"### {group[0].upper()}{group[1:]}, {open_runs} open runs\n\n{durable_table(group, open_runs)}\n")
     for chart, title in CHARTS.items():
         print(f"### {title}\n\n{queue_table(chart)}\n")
     return 0
