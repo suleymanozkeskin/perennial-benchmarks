@@ -97,8 +97,8 @@ WARM_UP_S: Final = 5.0
 READY_BOUND_S: Final = 150.0
 END_BOUND_S: Final = 90.0
 POLL_S: Final = 0.1
-MEMORY_INTERVAL_S: Final = 0.5
-"""Some 60 samples in the window. The numbers do not depend on it."""
+MEMORY_INTERVAL_S: Final = 1.0
+"""Tuning: some 30 samples in the window. A shorter interval costs more processor time."""
 
 sys.path.insert(0, str(ROOT / "durable"))
 os.environ.setdefault("DURABLE_MARKS", str(MARKS_ROOT))

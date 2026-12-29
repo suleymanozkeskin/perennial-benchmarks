@@ -122,8 +122,9 @@ INHERITED_VARIABLES = ("PATH", "HOME", "LANG", "LC_ALL")
 BROKER_LABEL = "broker"
 TELEMETRY_FILE = "telemetry.jsonl"
 MEMORY_FILE = "memory.jsonl"
-MEMORY_INTERVAL_S = 0.1
-"""The fastest drains last less than 1 second. A longer interval gives them too few samples; the numbers do not depend on it."""
+MEMORY_INTERVAL_S = 0.25
+"""Tuning. The fastest drains last less than 1 second, so a longer interval gives them 1 or 2 samples. A reading costs
+processor time in the kernel and holds the memory map of each process: at 0.1 s a drain without work was some 4 % slower."""
 CONNECTIONS_FILE = "connections.jsonl"
 
 
