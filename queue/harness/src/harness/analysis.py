@@ -149,7 +149,6 @@ class WindowPeaks:
     """Peaks of the samples inside the drain window."""
 
     worker_anon_peak: int
-    worker_pss_peak: int
     broker_memory_no_file_peak: int
     steal_s: float
     """Steal seconds summed over the worker CPUs across the window."""
@@ -160,7 +159,7 @@ def window_peaks(
     telemetry_lines: Iterable[str], start_ns: int, end_ns: int, broker_label: str
 ) -> WindowPeaks:
     """Read the sample lines and keep the peaks inside [start_ns, end_ns]. Lines that do not parse are skipped."""
-    anon = pss = broker = samples = 0
+    anon = broker = samples = 0
     first_steal: float | None = None
     last_steal = 0.0
     for line in telemetry_lines:
@@ -173,12 +172,11 @@ def window_peaks(
         broker = max(
             broker, _group_field(record, broker_label, "mem") - _group_field(record, broker_label, "file")
         )
-        pss = max(pss, _nested_int(record, "pss", "pss"))
         steal = _steal_total(record)
         if steal is not None:
             first_steal = steal if first_steal is None else first_steal
             last_steal = steal
-    return WindowPeaks(anon, pss, broker, last_steal - (first_steal or last_steal), samples)
+    return WindowPeaks(anon, broker, last_steal - (first_steal or last_steal), samples)
 
 
 @dataclass(frozen=True, slots=True)
@@ -302,14 +300,6 @@ def _group_field(record: dict[str, object], label: str, field: str) -> int:
     if not isinstance(group, dict):
         return 0
     value = group.get(field)  # pyright: ignore[reportUnknownMemberType, reportUnknownVariableType]
-    return value if isinstance(value, int) else 0
-
-
-def _nested_int(record: dict[str, object], key: str, field: str) -> int:
-    inner = record.get(key)
-    if not isinstance(inner, dict):
-        return 0
-    value = inner.get(field)  # pyright: ignore[reportUnknownMemberType, reportUnknownVariableType]
     return value if isinstance(value, int) else 0
 
 

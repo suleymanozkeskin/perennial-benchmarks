@@ -40,6 +40,7 @@ from harness.cgroups import (
     spawn_prefix,
 )
 from harness.machine import wait_quiet
+from harness.memory import MemorySampler, memory_document, memory_in_window
 from harness.processes import ProcessGroup, start_group, stop_group, stop_groups
 from harness.validity import host_was_free, other_cpus_used, read_other_programs_cpu_us
 
@@ -96,6 +97,8 @@ WARM_UP_S: Final = 5.0
 READY_BOUND_S: Final = 150.0
 END_BOUND_S: Final = 90.0
 POLL_S: Final = 0.1
+MEMORY_INTERVAL_S: Final = 0.5
+"""Some 60 samples in the window. The numbers do not depend on it."""
 
 sys.path.insert(0, str(ROOT / "durable"))
 os.environ.setdefault("DURABLE_MARKS", str(MARKS_ROOT))
@@ -618,6 +621,18 @@ def figures(records: list[tuple[int, int, int]], first: Edge, last: Edge) -> tup
     }, len(times)
 
 
+def memory_figures(samples: Path, sampler: MemorySampler, first: Edge, last: Edge) -> dict[str, object]:
+    """Stops the sampler. The memory of the workers and of each server between the two edges, and the cost of the sampler."""
+    match sampler.stop():
+        case Ok(value=report):
+            pass
+        case Err(error=error):
+            raise RunFailed(f"the memory samples: {error.cause}")
+    with samples.open(encoding="utf-8") as lines:
+        found = memory_in_window(lines, first.at_ns, last.at_ns)
+    return {**memory_document(found), "sampler_cpus": round(report.self_cpu_s / report.elapsed_s, 3)}
+
+
 def spawn(
     label: str, argv: list[str], environment: dict[str, str], group: Path, cpus: str, folder: Path
 ) -> ProcessGroup:
@@ -677,9 +692,12 @@ def measure(
         _ = go.write_text(str(begun + WARM_UP_S + seconds))
         _ = go.rename(marks_folder / "go")
         time.sleep(max(0.0, begun + WARM_UP_S - time.monotonic()))
+        memory = MemorySampler(folder / "memory.jsonl", {name: path for name, path in watched.items() if name != "driver"}, MEMORY_INTERVAL_S)
         first = read_edge(watched)
+        memory.start()
         time.sleep(max(0.0, begun + WARM_UP_S + seconds - 0.2 - time.monotonic()))
         last = read_edge(watched)
+        used = memory_figures(folder / "memory.jsonl", memory, first, last)
         ending = drivers or workers
         wait_until(
             "the end of the runs",
@@ -688,7 +706,7 @@ def measure(
             lambda: all(one.process.poll() == 0 for one in ending),
         )
         found, started = figures(list(marks.MarkReader(marks_folder).new()), first, last)
-        return found | {"runs_started": started, "runs_in_the_database": check_in_database(system, started)}
+        return found | {"memory": used, "runs_started": started, "runs_in_the_database": check_in_database(system, started)}
     finally:
         for driver in drivers:
             _ = stop_group(driver)

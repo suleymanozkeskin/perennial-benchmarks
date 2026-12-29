@@ -58,6 +58,7 @@ from harness.cgroups import (
 from harness.charts import Shape, Unshaped, needs_fake_api, schedule_for, shape_of
 from harness.eventlog import EventDirReader, EventLogError, read_all
 from harness.machine import MachineStateError, machine_state, wait_quiet
+from harness.memory import MemoryReport, MemorySampler, MemorySamplerFailed, memory_document, memory_in_window
 from harness.paths import QUEUE_ROOT
 from harness.processes import (
     CommandError,
@@ -120,6 +121,9 @@ INHERITED_VARIABLES = ("PATH", "HOME", "LANG", "LC_ALL")
 """Passed from the harness environment to every run process."""
 BROKER_LABEL = "broker"
 TELEMETRY_FILE = "telemetry.jsonl"
+MEMORY_FILE = "memory.jsonl"
+MEMORY_INTERVAL_S = 0.1
+"""The fastest drains last less than 1 second. A longer interval gives them too few samples; the numbers do not depend on it."""
 CONNECTIONS_FILE = "connections.jsonl"
 
 
@@ -462,21 +466,26 @@ def _run_in_groups(
         pinning.worker_cpus,
         _connection_probe(broker),
     )
+    memory = MemorySampler(plan.run_dir / MEMORY_FILE, _memory_groups(groups, broker), MEMORY_INTERVAL_S)
     sampler.start()
+    memory.start()
     match _start_workers(plan, env, broker, groups, started, pinning):
         case Err() as failed:
             _ = sampler.stop()
+            _ = memory.stop()
             return failed
         case Ok(value=spawned_ns):
             pass
     match _drain(plan, groups, broker):
         case Err() as failed:
             _ = sampler.stop()
+            _ = memory.stop()
             return failed
         case Ok(value=window):
             pass
+    memory_end = memory.stop()
     stops = stop_groups(tuple(started.workers))
-    sampler_doc = _sampler_document(sampler)
+    sampler_doc = _sampler_document(sampler) | {"memory": _memory_figures(plan, window, memory_end)}
     match read_all(plan.event_dir):
         case Err(error=error):
             return Err(EventLogFailure(error))
@@ -710,6 +719,32 @@ def _watched(groups: RunGroups, broker: BrokerEndpoint) -> tuple[Watched, ...]:
     return tuple(Watched(label, path) for label, path in _watched_paths(groups, broker))
 
 
+def _memory_groups(groups: RunGroups, broker: BrokerEndpoint) -> dict[str, Path]:
+    """The groups whose memory a run reports: the workers with all their child processes, and the broker."""
+    return {label: path for label, path in _watched_paths(groups, broker) if label in (Group.WORKERS.value, BROKER_LABEL)}
+
+
+def _memory_figures(
+    plan: _Plan, window: DrainWindow, ended: Result[MemoryReport, MemorySamplerFailed]
+) -> dict[str, object]:
+    """The memory of the workers and the broker in the drain window, and the cost of the sampler."""
+    match ended:
+        case Err(error=failure):
+            return {"failed": failure.cause}
+        case Ok(value=report):
+            pass
+    try:
+        with (plan.run_dir / MEMORY_FILE).open(encoding="utf-8") as lines:
+            found = memory_in_window(lines, window.start_ns, window.end_ns)
+    except OSError as exc:
+        return {"failed": repr(exc)}
+    return {
+        **memory_document(found),
+        "sampler_cpu_s": round(report.self_cpu_s, 3),
+        "sampler_cpus": round(report.self_cpu_s / report.elapsed_s, 3),
+    }
+
+
 def _connection_probe(broker: BrokerEndpoint) -> ConnectionProbe:
     """What counts the broker's connections during the run."""
     match broker.container.kind:
@@ -765,7 +800,6 @@ def _peaks(plan: _Plan, window: DrainWindow, probe: ConnectionProbe) -> dict[str
         return {"unreadable": repr(exc)}
     return {
         "worker_anon_peak": peaks.worker_anon_peak,
-        "worker_pss_peak": peaks.worker_pss_peak,
         "broker_memory_no_file_peak": peaks.broker_memory_no_file_peak,
         **_connection_peaks(plan, window, probe),
         "steal_s": round(peaks.steal_s, 3),

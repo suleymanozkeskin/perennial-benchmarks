@@ -3,9 +3,8 @@
 - Every 100 ms (cheap reads): the counters of each watched cgroup (CPU, memory,
   anon and file), CPU time per worker CPU (steal apart), and the process ids
   in the worker group (a new id is a restart).
-- Every 1 s (costly reads, kept slow): PSS and USS of the worker processes, as
-  sums and for each process with its parent (the read briefly locks the
-  process's memory map), and CPU temperatures if the server shows them.
+- Every 1 s: CPU temperatures if the server shows them. The memory of the
+  processes is in `memory.py`.
 - Every 100 ms, in a thread and a file of its own: the broker's connections.
   Postgres: the client backends of the benchmark database, counted over a
   connection to the maintenance database. Redis: `connected_clients` of
@@ -364,7 +363,6 @@ class Sampler:
 
     def _slow(self, out: TextIO) -> None:
         record: dict[str, object] = {"type": "slow", "t": time.monotonic_ns()}
-        record["pss"], record["each"] = self._worker_memory()
         match temperatures():
             case Temperatures(celsius=readings):
                 record["temperatures"] = dict(readings)
@@ -372,27 +370,6 @@ class Sampler:
                 pass
         _ = out.write(json.dumps(record, separators=(",", ":")) + "\n")
         out.flush()
-
-    def _worker_memory(self) -> tuple[dict[str, int], list[list[int]]]:
-        """PSS and USS summed over the worker processes now, and `[pid, parent pid, PSS, USS]` of each one."""
-        pss = uss = 0
-        each: list[list[int]] = []
-        match member_pids(self._workers_dir):
-            case Ok(value=pids):
-                pass
-            case Err():
-                self._errors += 1
-                return {"pss": -1, "uss": -1, "processes": -1}, []
-        for pid in pids:
-            try:
-                process = psutil.Process(pid)
-                info, parent = process.memory_full_info(), process.ppid()
-            except (psutil.NoSuchProcess, psutil.AccessDenied, psutil.ZombieProcess):
-                continue
-            pss += int(getattr(info, "pss", 0))
-            uss += int(getattr(info, "uss", 0))
-            each.append([pid, parent, int(getattr(info, "pss", 0)), int(getattr(info, "uss", 0))])
-        return {"pss": pss, "uss": uss, "processes": len(pids)}, each
 
 
 def _counter_fields(counters: CgroupCounters) -> dict[str, int]:

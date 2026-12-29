@@ -90,12 +90,12 @@ def test_window_peaks_keep_only_the_window() -> None:
         "groups": {"workers": {"anon": 70}, "broker": {"mem": 100, "file": 40}},
         "cpus": {"0": [1, 1, 2.0, 9]},
     }
-    later = {"t": 6, "pss": {"pss": 900}, "cpus": {"0": [1, 1, 2.5, 9]}}
+    later = {"t": 6, "cpus": {"0": [1, 1, 2.5, 9]}}
     outside = {"t": 50, "groups": {"workers": {"anon": 999}}}
     peaks = window_peaks(
         [json.dumps(inside), json.dumps(later), json.dumps(outside), "not json"], 0, 10, "broker"
     )
-    assert (peaks.worker_anon_peak, peaks.broker_memory_no_file_peak, peaks.worker_pss_peak) == (70, 60, 900)
+    assert (peaks.worker_anon_peak, peaks.broker_memory_no_file_peak) == (70, 60)
     assert abs(peaks.steal_s - 0.5) < 1e-9 and peaks.samples == 2
 
 
