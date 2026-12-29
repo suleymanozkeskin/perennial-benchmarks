@@ -62,14 +62,39 @@ def inline_and_activity(open_runs: int, temporal: str) -> tuple[float, float]:
 
 
 def against_temporal() -> str:
-    events = "https://docs.temporal.io/references/events"
     few, few_temporal = inline_and_activity(8, "Temporal 1.33.0, activities, default request limits")
     many, many_temporal = inline_and_activity(96, "Temporal 1.33.0, activities, raised request limits")
     rows = (
-        ("Before the step runs", "The step, its input, its first attempt and a started event", f"The [scheduled activity]({events}#activitytaskscheduled), with its input, timeouts and retry policy"),
-        ("While it runs", "Which attempt runs, and since when", f"No start in its history: it is written [only when the activity closes]({events}#activitytaskstarted)"),
-        ("A retry", "Every attempt, with its start, its end and its cause", f"[Only the last attempt]({events}#activitytaskstarted)"),
-        ("After a crash", "A recorded loss. The step runs again only if your retry policy allows it", "Runs again [after its timeout](https://docs.temporal.io/encyclopedia/detecting-activity-failures#start-to-close-timeout), under its retry policy"),
+        (
+            "Before the step runs",
+            "The step, its input, its first attempt and a started event",
+            "The [scheduled activity](https://docs.temporal.io/references/events#activitytaskscheduled), with its input, timeouts and retry policy",
+        ),
+        (
+            "While it runs",
+            "Which attempt runs, and since when",
+            "No start in its history: it is written [only when the activity closes](https://docs.temporal.io/references/events#activitytaskstarted). The current attempt is in its workflow state",
+        ),
+        (
+            "A committed step survives a crash",
+            "Yes",
+            "Yes",
+        ),
+        (
+            "Attempt history",
+            "Every attempt, with its start, end and cause (immutable)",
+            "[Only the last attempt](https://docs.temporal.io/references/events#activitytaskstarted) (mutable)",
+        ),
+        (
+            "Crash semantics",
+            "A recorded loss, retried only if your retry policy lists its code. A worker that loses its beat stops itself before its work goes to another worker. Each attempt has a fencing token",
+            "Runs again [after its timeout](https://docs.temporal.io/encyclopedia/detecting-activity-failures#start-to-close-timeout). The default retry policy has [no attempt limit](https://docs.temporal.io/encyclopedia/retry-policies#maximum-attempts)",
+        ),
+        (
+            "Durability with your data",
+            "One commit in your own PostgreSQL database: a workflow start in your transaction, and a database step with your rows",
+            "A [separate service](https://docs.temporal.io/temporal-service): your commit and the workflow start are two writes",
+        ),
         (
             "Speed",
             f"**{number(few)} runs/s** at 8 runs open, **{number(many)}** at 96 (**{few / few_temporal:.2f}×** and **{many / many_temporal:.2f}×**)",

@@ -134,9 +134,11 @@ What is on record for one step, and what a crash does to it:
 | | Perennial, inline step | Temporal, activity (its most durable form) |
 |---|---|---|
 | **Before the step runs** | The step, its input, its first attempt and a started event | The [scheduled activity](https://docs.temporal.io/references/events#activitytaskscheduled), with its input, timeouts and retry policy |
-| **While it runs** | Which attempt runs, and since when | No start in its history: it is written [only when the activity closes](https://docs.temporal.io/references/events#activitytaskstarted) |
-| **A retry** | Every attempt, with its start, its end and its cause | [Only the last attempt](https://docs.temporal.io/references/events#activitytaskstarted) |
-| **After a crash** | A recorded loss. The step runs again only if your retry policy allows it | Runs again [after its timeout](https://docs.temporal.io/encyclopedia/detecting-activity-failures#start-to-close-timeout), under its retry policy |
+| **While it runs** | Which attempt runs, and since when | No start in its history: it is written [only when the activity closes](https://docs.temporal.io/references/events#activitytaskstarted). The current attempt is in its workflow state |
+| **A committed step survives a crash** | Yes | Yes |
+| **Attempt history** | Every attempt, with its start, end and cause (immutable) | [Only the last attempt](https://docs.temporal.io/references/events#activitytaskstarted) (mutable) |
+| **Crash semantics** | A recorded loss, retried only if your retry policy lists its code. A worker that loses its beat stops itself before its work goes to another worker. Each attempt has a fencing token | Runs again [after its timeout](https://docs.temporal.io/encyclopedia/detecting-activity-failures#start-to-close-timeout). The default retry policy has [no attempt limit](https://docs.temporal.io/encyclopedia/retry-policies#maximum-attempts) |
+| **Durability with your data** | One commit in your own PostgreSQL database: a workflow start in your transaction, and a database step with your rows | A [separate service](https://docs.temporal.io/temporal-service): your commit and the workflow start are two writes |
 | **Speed** (runs/s, 10 steps each) | **238 runs/s** at 8 runs open, **272** at 96 (**4.60×** and **4.45×**) | 51.9 runs/s at 8 runs open, 61.2 at 96 (with raised request limits) |
 
 An inline step runs in the process of the function, and an activity goes to a worker. When Perennial also sends each step to a worker, it has 1.24× the speed of Temporal's activities at 8 open runs and 1.88× at 96, with
