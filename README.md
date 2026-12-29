@@ -137,7 +137,7 @@ What is on record for one step, and what a crash does to it:
 | **While it runs** | Which attempt runs, and since when | No start in its history: it is written [only when the activity closes](https://docs.temporal.io/references/events#activitytaskstarted) |
 | **A retry** | Every attempt, with its start, its end and its cause | [Only the last attempt](https://docs.temporal.io/references/events#activitytaskstarted) |
 | **After a crash** | A recorded loss. The step runs again only if your retry policy allows it | Runs again [after its timeout](https://docs.temporal.io/encyclopedia/detecting-activity-failures#start-to-close-timeout), under its retry policy |
-| **Speed** | **4.60×** at 8 runs open, **4.45×** at 96 | 1× |
+| **Speed** (runs/s, 10 steps each) | **238 runs/s** at 8 runs open, **272** at 96 (**4.60×** and **4.45×**) | 51.9 runs/s at 8 runs open, 61.2 at 96 (with raised request limits) |
 
 An inline step runs in the process of the function, and an activity goes to a worker. When Perennial also sends each step to a worker, it has 1.24× the speed of Temporal's activities at 8 open runs and 1.88× at 96, with
 the same record of every attempt. While an activity runs, Temporal's Describe API shows it with its [attempt count](https://docs.temporal.io/encyclopedia/retry-policies#event-history). The speed is through the Python clients; at 96 open runs Temporal has raised

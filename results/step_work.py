@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import Final
 
 import published
+from published import number
 
 FILE: Final = Path(__file__).resolve().parent / "published-0.9.0" / "step-work.json"
 SYSTEMS: Final = ("perennial_inline", "dbos", "temporal_local_activities")
@@ -54,25 +55,29 @@ def table() -> str:
     return "\n".join(lines + ["| " + " | ".join(row) + " |" for row in rows])
 
 
-def speed_against_temporal(open_runs: int, temporal: str) -> float:
-    """The runs per second of Perennial's inline steps, Python client, divided by those of Temporal's activities."""
+def inline_and_activity(open_runs: int, temporal: str) -> tuple[float, float]:
+    """The runs per second of Perennial's inline steps, Python client, and of Temporal's activities."""
     rate = {(where, row.name): row.middle("runs_per_s") for where, row in published.durable(published.BEFORE, open_runs)}
-    return rate[published.INLINE, published.PYTHON] / rate[published.DISPATCHED, temporal]
+    return rate[published.INLINE, published.PYTHON], rate[published.DISPATCHED, temporal]
 
 
 def against_temporal() -> str:
     events = "https://docs.temporal.io/references/events"
-    few = speed_against_temporal(8, "Temporal 1.33.0, activities, default request limits")
-    many = speed_against_temporal(96, "Temporal 1.33.0, activities, raised request limits")
+    few, few_temporal = inline_and_activity(8, "Temporal 1.33.0, activities, default request limits")
+    many, many_temporal = inline_and_activity(96, "Temporal 1.33.0, activities, raised request limits")
     rows = (
         ("Before the step runs", "The step, its input, its first attempt and a started event", f"The [scheduled activity]({events}#activitytaskscheduled), with its input, timeouts and retry policy"),
         ("While it runs", "Which attempt runs, and since when", f"No start in its history: it is written [only when the activity closes]({events}#activitytaskstarted)"),
         ("A retry", "Every attempt, with its start, its end and its cause", f"[Only the last attempt]({events}#activitytaskstarted)"),
         ("After a crash", "A recorded loss. The step runs again only if your retry policy allows it", "Runs again [after its timeout](https://docs.temporal.io/encyclopedia/detecting-activity-failures#start-to-close-timeout), under its retry policy"),
-        ("Speed", f"**{few:.2f}×** at 8 runs open, **{many:.2f}×** at 96", "1×"),
+        (
+            "Speed",
+            f"**{number(few)} runs/s** at 8 runs open, **{number(many)}** at 96 (**{few / few_temporal:.2f}×** and **{many / many_temporal:.2f}×**)",
+            f"{number(few_temporal)} runs/s at 8 runs open, {number(many_temporal)} at 96 (with raised request limits)",
+        ),
     )
     lines = ["| | Perennial, inline step | Temporal, activity (its most durable form) |", "|---|---|---|"]
-    return "\n".join(lines + [f"| **{name}** | {perennial} | {temporal} |" for name, perennial, temporal in rows])
+    return "\n".join(lines + [f"| **{name}**{' (runs/s, 10 steps each)' if name == 'Speed' else ''} | {perennial} | {temporal} |" for name, perennial, temporal in rows])
 
 
 def main() -> int:
