@@ -2,11 +2,11 @@
 # Builds the environment of the harness, of each engine and of each library from the lock files. Run it after
 # host/provision.sh, as root. Safe to run again.
 #
-#   host/setup.sh                      Perennial 0.9.0 from PyPI
+#   host/setup.sh                      Perennial 0.10.0 from PyPI
 #   host/setup.sh --wheel <file>       Perennial from a wheel file; its results then name the file
 set -euo pipefail
 cd "$(dirname "$0")/.."
-PERENNIAL_VERSION=0.9.0
+PERENNIAL_VERSION=0.10.0
 case "${1:-}" in
   "") package="perennial-engine==$PERENNIAL_VERSION" version="$PERENNIAL_VERSION" ;;
   --wheel) package="$(realpath "${2:?the wheel file is missing}")" version="$PERENNIAL_VERSION, wheel sha256 $(sha256sum "$package" | cut -c1-12)" ;;

@@ -1,4 +1,4 @@
-"""The untimed prepare step of perennial 0.9.0: it makes the schema of the run's database.
+"""The untimed prepare step of perennial 0.10.0: it makes the schema of the run's database.
 
 A worker makes the schema and registers the tasks when it starts, and a send before that is refused. This step gives the
 database the transaction limit that the docs of perennial ask for, starts the worker of the cell, waits until its child

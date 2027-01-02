@@ -42,7 +42,7 @@
   "shared_buffers": "128MB (default)"
  },
  "other_work_on_the_host": "28 December: no other job ran from the first run to the last one. 27 December: every run started on a quiet host.",
- "other_libraries": "The rows of queue-other-libraries-runs.json are from an earlier session, with the versions that they name, on another server of the same type with the same processor split. That session used redis:7.4-alpine and postgres:18 by tag; this repository pins one digest of each. pgqueuer (2.0.0 and 2.4.0) and Procrastinate (3.11.0 and 3.12.0) ran on 23 December on the server of the Perennial runs, with the same settings.",
+ "other_libraries": "The rows of queue-other-libraries-runs.json are from an earlier session (13 November 2026), with the versions that they name, on another server of the same type with the same processor split. That session used redis:7.4-alpine and postgres:18 by tag; this repository pins one digest of each. pgqueuer (2.0.0 and 2.4.0) and Procrastinate (3.11.0 and 3.12.0) ran on 23 December on the server of the Perennial runs, with the same settings.",
  "rule": "For each engine or library in each chart: the session with the highest median, and the median of the rounds of that session. Rounds of two sessions are never put together. results/published.py applies this rule to the files.",
  "drift": "The speed of the server changes by itself, by up to 15 % between rounds.",
  "sessions_durable": {
@@ -134,7 +134,8 @@
   "sources": {
    "writing_transactions": "transaction ids of the server",
    "rows": "pg_stat_all_tables",
-   "statements, statement_ms": "pg_stat_statements, without BEGIN and COMMIT",
+   "statements": "pg_stat_statements, without BEGIN, COMMIT and settings",
+   "statement_ms": "pg_stat_statements, with BEGIN and COMMIT",
    "round_trips": "packets with data at the port of PostgreSQL: a message of a client after an answer",
    "wal_bytes": "pg_stat_wal"
   },

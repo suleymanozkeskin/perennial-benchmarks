@@ -39,7 +39,7 @@ from harness.cgroups import (
     remove_run_groups,
     spawn_prefix,
 )
-from harness.machine import wait_quiet
+from harness.machine import steal_seconds, wait_quiet
 from harness.memory import MemorySampler, memory_document, memory_in_window
 from harness.processes import ProcessGroup, start_group, stop_group, stop_groups
 from harness.validity import host_was_free, other_cpus_used, read_other_programs_cpu_us
@@ -93,7 +93,9 @@ MAX_CONNECTIONS: Final = 200
 PROCESSES: Final = 8
 PERENNIAL_SEATS: Final = 100
 """Seats of each child process of Perennial. Its pool opens 1 connection for each 10 seats."""
-WARM_UP_S: Final = 5.0
+WARM_UP_S: Final = 10.0
+"""The rows of 0.9.0 and of the other engines have 5 s. A child process of Perennial 0.10.0 opens 5 connections, and one more in each second
+of need, up to 10: that takes 5 s of load, and the other 5 s are a margin."""
 READY_BOUND_S: Final = 150.0
 END_BOUND_S: Final = 90.0
 POLL_S: Final = 0.1
@@ -144,6 +146,8 @@ class Edge:
     """The memory that the processes of Postgres own (anon, without the shared buffers and the page cache)."""
     sessions: int
     """The client sessions of the server, without the one that reads this."""
+    steal_s: float
+    """The time that the host of this virtual machine took from all processors, since the start of the machine."""
 
 
 def own_mib(group: Path) -> float:
@@ -485,7 +489,28 @@ def read_edge(groups: dict[str, Path]) -> Edge:
             pass
         case Err(error=error):
             raise RunFailed(f"no CPU counter of the host: {error}")
-    return Edge(time.monotonic_ns(), int(row[0]), int(row[1]), host_cpu_us, cpu, own_mib(groups["postgres"]), int(counted[0]))
+    return Edge(time.monotonic_ns(), int(row[0]), int(row[1]), host_cpu_us, cpu, own_mib(groups["postgres"]), int(counted[0]), stolen_s())
+
+
+def stolen_s() -> float:
+    return sum(seconds for _, seconds in steal_seconds(tuple(range(os.cpu_count() or 0))))
+
+
+def clock_mhz() -> dict[str, float]:
+    """The lowest and the highest clock that the kernel shows of a processor now. A virtual machine does not set its clock."""
+    found = [float(line.partition(":")[2]) for line in Path("/proc/cpuinfo").read_text().splitlines() if line.startswith("cpu MHz")]
+    return {"lowest": min(found), "highest": max(found)} if found else {}
+
+
+def server_settings() -> dict[str, str]:
+    """The settings of the server that decide what a commit promises, as the benchmark database has them."""
+    with psycopg.connect(PG_URL, autocommit=True) as connection:
+        return dict(
+            connection.execute(
+                "SELECT name, setting FROM pg_settings WHERE name IN "
+                "('server_version', 'fsync', 'synchronous_commit', 'full_page_writes', 'wal_sync_method', 'max_connections') ORDER BY name"
+            ).fetchall()
+        )
 
 
 COMPLETED: Final[dict[System, tuple[LiteralString, str]]] = {
@@ -618,6 +643,8 @@ def figures(records: list[tuple[int, int, int]], first: Edge, last: Edge) -> tup
         "step_bodies_run_twice": repeated,
         "postgres_own_mib": last.postgres_own_mib,
         "postgres_sessions": last.sessions,
+        "postgres_sessions_at_begin": first.sessions,
+        "steal_s": round(last.steal_s - first.steal_s, 3),
     }, len(times)
 
 
@@ -706,7 +733,7 @@ def measure(
             lambda: all(one.process.poll() == 0 for one in ending),
         )
         found, started = figures(list(marks.MarkReader(marks_folder).new()), first, last)
-        return found | {"memory": used, "runs_started": started, "runs_in_the_database": check_in_database(system, started)}
+        return found | {"server_settings": server_settings(), "memory": used, "runs_started": started, "runs_in_the_database": check_in_database(system, started)}
     finally:
         for driver in drivers:
             _ = stop_group(driver)
@@ -899,6 +926,8 @@ def main() -> int:
         **({"seats_per_process": seats} if system.value.startswith("perennial_") else {}),
         "versions": versions(system),
         "load_before": os.getloadavg(),
+        "warm_up_s": WARM_UP_S,
+        "clock_mhz_before": clock_mhz(),
         "cpus": {name: os.environ[f"QBENCH_{name}_CPUS"] for name in ("BROKER", "WORKER", "CONTROL")},
     }
     try:
@@ -909,6 +938,7 @@ def main() -> int:
         _ = (folder / "failure.txt").write_text(f"{error}\n")
         print(f"FAILED {folder.name}: {error}", file=sys.stderr)
         return 1
+    result["clock_mhz_after"] = clock_mhz()
     _ = (folder / "result.json").write_text(json.dumps(result, indent=2))
     print(
         f"{folder.name}: "

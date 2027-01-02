@@ -6,6 +6,8 @@ __pycache__/
 .DS_Store
 results/*
 !results/published-*/
+!results/collect.py
+!results/sends.py
 !results/published.py
 !results/resources.py
 !results/step_work.py

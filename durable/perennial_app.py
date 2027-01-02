@@ -33,7 +33,7 @@ async def no_work(attempt: perennial.AsyncAttempt, value: StepIn) -> perennial.T
 
 
 @perennial.durable_function(
-    "inline_steps", version=1, execution=perennial.Execution.SHARED, deadline=None
+    "inline_steps", version=1, execution=perennial.Execution.SHARED, deadline=perennial.RunDeadline.NO_DEADLINE
 )
 async def inline_steps(ctx: perennial.AsyncWorkflowContext, run: int) -> perennial.WorkflowResult[int]:
     marks.mark(run, marks.BEGUN)
@@ -48,7 +48,7 @@ async def inline_steps(ctx: perennial.AsyncWorkflowContext, run: int) -> perenni
 
 
 @perennial.durable_function(
-    "queued_steps", version=1, execution=perennial.Execution.SHARED, deadline=None
+    "queued_steps", version=1, execution=perennial.Execution.SHARED, deadline=perennial.RunDeadline.NO_DEADLINE
 )
 async def queued_steps(ctx: perennial.AsyncWorkflowContext, run: int) -> perennial.WorkflowResult[int]:
     marks.mark(run, marks.BEGUN)

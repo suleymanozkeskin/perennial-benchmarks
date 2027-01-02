@@ -1,0 +1,81 @@
+{
+ "perennial": {
+  "version": "0.10.0",
+  "commit": "babc7e4f088c47dedd1c69737cceada09978c041",
+  "clients": "Python, TypeScript and Rust from the same commit",
+  "python": "3.13",
+  "typescript_runtime": "Bun 1.4.4",
+  "rust_compiler": "rustc 1.95.0, release profile",
+  "rust_runtime_threads": "TOKIO_WORKER_THREADS=2 in every Rust run"
+ },
+ "only_perennial": "These files have only the rows of Perennial, and the step counts of three engines. The other engines and libraries are in ../published-0.9.0.",
+ "windows_utc": {
+  "first session": [
+   "2027-01-01T22:43:37Z",
+   "2027-01-01T23:22:46Z"
+  ],
+  "second session, durable functions": [
+   "2027-01-01T23:37:14Z",
+   "2027-01-02T00:04:13Z"
+  ],
+  "second session, queue": [
+   "2027-01-02T00:51:47Z",
+   "2027-01-02T01:03:53Z"
+  ]
+ },
+ "second_queue_session": "The queue runs of the second session did not fit into the first window. They ran later with the same build and the same settings.",
+ "hardware": {
+  "kind": "one dedicated cloud server",
+  "processor": "AMD EPYC-Milan, 8 cores with 2 threads each (16 logical processors)",
+  "memory_gb": 64,
+  "kernel": "Linux 7.0.0-48",
+  "docker": "29.1.3"
+ },
+ "processor_split": {
+  "database": "0-5",
+  "engine or library under test": "6-13",
+  "driver, producer and harness": "14-15"
+ },
+ "postgresql": {
+  "version": "18.7 (Debian 18.7-1.pgdg13+5)",
+  "fsync": "on",
+  "synchronous_commit": "on",
+  "max_connections": 200,
+  "shared_buffers": "128MB (default)",
+  "wal_sync_method": "fdatasync",
+  "full_page_writes": "on"
+ },
+ "warm_up_s": 10.0,
+ "window_s": 29.8,
+ "warm_up": "10 seconds and not 5: a child process opens 5 connections and one more in each second of need, up to 10.",
+ "other_work_on_the_host": "no other job ran from the first run to the last one of each window",
+ "rule": "For each engine or library in each chart: the session with the highest median, and the median of the rounds of that session. Rounds of two sessions are never put together. results/published.py applies this rule to the files.",
+ "drift": "The speed of the server changes by itself, by up to 15 % between rounds.",
+ "queue_columns": "first_job_after_s: from the start of the worker program to its first job. whole_drain_jobs_per_s: from the first job to the last one.",
+ "cpu_and_memory": {
+  "file": "resource-runs.json: every round of both sessions",
+  "memory": "PSS from /proc/<pid>/smaps_rollup of every process of a group, every 0.25 s (queue) and every second (durable functions)"
+ },
+ "step_work": {
+  "file": "step-work.json: the database work of one run, with 10 and with 20 steps, 2 rounds each, 8 open runs, a window of 10 seconds",
+  "when_utc": {
+   "Perennial, Python": "2027-01-02, 00:24 to 00:25",
+   "DBOS and Temporal": "2026-12-29, 09:53 to 09:58"
+  },
+  "builds": {
+   "Perennial, Python": "0.10.0, babc7e4f08",
+   "DBOS": "3.9.0",
+   "Temporal": "1.33.0"
+  },
+  "runs": "Each value is a difference between two readings, divided by the runs between the same two readings (runs_counted): the calls of the one statement that the engine makes once for a run. ../published-0.9.0/step-work.json divides by the rate of the whole window, which gives 1 to 3 % too few runs.",
+  "sources": {
+   "writing_transactions": "transaction ids of the server",
+   "rows": "pg_stat_all_tables",
+   "statements": "pg_stat_statements, without BEGIN, COMMIT and settings",
+   "statement_ms": "pg_stat_statements, with BEGIN and COMMIT",
+   "round_trips": "packets with data at the port of PostgreSQL: a message of a client after an answer",
+   "wal_bytes": "pg_stat_wal"
+  },
+  "not_a_speed_measurement": true
+ }
+}

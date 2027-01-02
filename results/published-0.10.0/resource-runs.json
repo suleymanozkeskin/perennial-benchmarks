@@ -1,0 +1,2774 @@
+[
+ {
+  "session": "2027-01-01 22:43 UTC",
+  "chart": "inline-8",
+  "name": "**Perennial, Python client**",
+  "version": "0.10.0, engine babc7e4f08",
+  "round": 1,
+  "counts": true,
+  "rate": 294.56,
+  "worker_cpu_ms": 0.665,
+  "server_cpu_ms": 1.3906,
+  "server_cpu_ms_by_server": {
+   "postgres": 1.3906
+  },
+  "worker_pss_median_mib": 226.5,
+  "worker_pss_peak_mib": 226.9,
+  "server_pss_median_mib": 403.3,
+  "server_pss_peak_mib_by_server": {
+   "postgres": 431.0
+  },
+  "memory_samples": 30,
+  "sampler_cpus": 0.094
+ },
+ {
+  "session": "2027-01-01 22:43 UTC",
+  "chart": "inline-8",
+  "name": "**Perennial, Python client**",
+  "version": "0.10.0, engine babc7e4f08",
+  "round": 2,
+  "counts": true,
+  "rate": 292.21,
+  "worker_cpu_ms": 0.6549,
+  "server_cpu_ms": 1.408,
+  "server_cpu_ms_by_server": {
+   "postgres": 1.408
+  },
+  "worker_pss_median_mib": 226.3,
+  "worker_pss_peak_mib": 226.7,
+  "server_pss_median_mib": 402.9,
+  "server_pss_peak_mib_by_server": {
+   "postgres": 431.5
+  },
+  "memory_samples": 30,
+  "sampler_cpus": 0.09
+ },
+ {
+  "session": "2027-01-01 22:43 UTC",
+  "chart": "inline-8",
+  "name": "**Perennial, Python client**",
+  "version": "0.10.0, engine babc7e4f08",
+  "round": 3,
+  "counts": true,
+  "rate": 288.22,
+  "worker_cpu_ms": 0.6661,
+  "server_cpu_ms": 1.4251,
+  "server_cpu_ms_by_server": {
+   "postgres": 1.4251
+  },
+  "worker_pss_median_mib": 227.1,
+  "worker_pss_peak_mib": 227.4,
+  "server_pss_median_mib": 402.1,
+  "server_pss_peak_mib_by_server": {
+   "postgres": 432.1
+  },
+  "memory_samples": 30,
+  "sampler_cpus": 0.091
+ },
+ {
+  "session": "2027-01-01 22:43 UTC",
+  "chart": "inline-96",
+  "name": "**Perennial, Python client**",
+  "version": "0.10.0, engine babc7e4f08",
+  "round": 1,
+  "counts": true,
+  "rate": 339.83,
+  "worker_cpu_ms": 0.6051,
+  "server_cpu_ms": 1.5604,
+  "server_cpu_ms_by_server": {
+   "postgres": 1.5604
+  },
+  "worker_pss_median_mib": 237.4,
+  "worker_pss_peak_mib": 238.3,
+  "server_pss_median_mib": 699.3,
+  "server_pss_peak_mib_by_server": {
+   "postgres": 751.3
+  },
+  "memory_samples": 30,
+  "sampler_cpus": 0.212
+ },
+ {
+  "session": "2027-01-01 22:43 UTC",
+  "chart": "inline-96",
+  "name": "**Perennial, Python client**",
+  "version": "0.10.0, engine babc7e4f08",
+  "round": 2,
+  "counts": true,
+  "rate": 334.9,
+  "worker_cpu_ms": 0.602,
+  "server_cpu_ms": 1.5774,
+  "server_cpu_ms_by_server": {
+   "postgres": 1.5774
+  },
+  "worker_pss_median_mib": 238.7,
+  "worker_pss_peak_mib": 239.2,
+  "server_pss_median_mib": 692.4,
+  "server_pss_peak_mib_by_server": {
+   "postgres": 746.6
+  },
+  "memory_samples": 30,
+  "sampler_cpus": 0.206
+ },
+ {
+  "session": "2027-01-01 22:43 UTC",
+  "chart": "inline-96",
+  "name": "**Perennial, Python client**",
+  "version": "0.10.0, engine babc7e4f08",
+  "round": 3,
+  "counts": true,
+  "rate": 341.03,
+  "worker_cpu_ms": 0.6036,
+  "server_cpu_ms": 1.5479,
+  "server_cpu_ms_by_server": {
+   "postgres": 1.5479
+  },
+  "worker_pss_median_mib": 240.7,
+  "worker_pss_peak_mib": 241.1,
+  "server_pss_median_mib": 682.4,
+  "server_pss_peak_mib_by_server": {
+   "postgres": 740.9
+  },
+  "memory_samples": 30,
+  "sampler_cpus": 0.208
+ },
+ {
+  "session": "2027-01-01 22:43 UTC",
+  "chart": "dispatched-8",
+  "name": "**Perennial, Python client**",
+  "version": "0.10.0, engine babc7e4f08",
+  "round": 1,
+  "counts": true,
+  "rate": 71.41,
+  "worker_cpu_ms": 2.8888,
+  "server_cpu_ms": 5.6825,
+  "server_cpu_ms_by_server": {
+   "postgres": 5.6825
+  },
+  "worker_pss_median_mib": 228.6,
+  "worker_pss_peak_mib": 229.0,
+  "server_pss_median_mib": 395.5,
+  "server_pss_peak_mib_by_server": {
+   "postgres": 430.6
+  },
+  "memory_samples": 30,
+  "sampler_cpus": 0.077
+ },
+ {
+  "session": "2027-01-01 22:43 UTC",
+  "chart": "dispatched-8",
+  "name": "**Perennial, Python client**",
+  "version": "0.10.0, engine babc7e4f08",
+  "round": 2,
+  "counts": true,
+  "rate": 70.1,
+  "worker_cpu_ms": 3.0181,
+  "server_cpu_ms": 5.7487,
+  "server_cpu_ms_by_server": {
+   "postgres": 5.7487
+  },
+  "worker_pss_median_mib": 228.8,
+  "worker_pss_peak_mib": 229.2,
+  "server_pss_median_mib": 407.6,
+  "server_pss_peak_mib_by_server": {
+   "postgres": 444.8
+  },
+  "memory_samples": 30,
+  "sampler_cpus": 0.077
+ },
+ {
+  "session": "2027-01-01 22:43 UTC",
+  "chart": "dispatched-8",
+  "name": "**Perennial, Python client**",
+  "version": "0.10.0, engine babc7e4f08",
+  "round": 3,
+  "counts": true,
+  "rate": 69.71,
+  "worker_cpu_ms": 2.9776,
+  "server_cpu_ms": 5.7958,
+  "server_cpu_ms_by_server": {
+   "postgres": 5.7958
+  },
+  "worker_pss_median_mib": 229.4,
+  "worker_pss_peak_mib": 229.9,
+  "server_pss_median_mib": 394.8,
+  "server_pss_peak_mib_by_server": {
+   "postgres": 429.1
+  },
+  "memory_samples": 30,
+  "sampler_cpus": 0.079
+ },
+ {
+  "session": "2027-01-01 22:43 UTC",
+  "chart": "dispatched-96",
+  "name": "**Perennial, Python client**",
+  "version": "0.10.0, engine babc7e4f08",
+  "round": 1,
+  "counts": true,
+  "rate": 127.67,
+  "worker_cpu_ms": 2.4474,
+  "server_cpu_ms": 4.1557,
+  "server_cpu_ms_by_server": {
+   "postgres": 4.1557
+  },
+  "worker_pss_median_mib": 251.3,
+  "worker_pss_peak_mib": 253.2,
+  "server_pss_median_mib": 662.0,
+  "server_pss_peak_mib_by_server": {
+   "postgres": 774.3
+  },
+  "memory_samples": 30,
+  "sampler_cpus": 0.165
+ },
+ {
+  "session": "2027-01-01 22:43 UTC",
+  "chart": "dispatched-96",
+  "name": "**Perennial, Python client**",
+  "version": "0.10.0, engine babc7e4f08",
+  "round": 2,
+  "counts": true,
+  "rate": 135.43,
+  "worker_cpu_ms": 2.4636,
+  "server_cpu_ms": 4.0652,
+  "server_cpu_ms_by_server": {
+   "postgres": 4.0652
+  },
+  "worker_pss_median_mib": 251.7,
+  "worker_pss_peak_mib": 252.4,
+  "server_pss_median_mib": 665.7,
+  "server_pss_peak_mib_by_server": {
+   "postgres": 756.7
+  },
+  "memory_samples": 30,
+  "sampler_cpus": 0.172
+ },
+ {
+  "session": "2027-01-01 22:43 UTC",
+  "chart": "dispatched-96",
+  "name": "**Perennial, Python client**",
+  "version": "0.10.0, engine babc7e4f08",
+  "round": 3,
+  "counts": true,
+  "rate": 134.99,
+  "worker_cpu_ms": 2.4767,
+  "server_cpu_ms": 4.0757,
+  "server_cpu_ms_by_server": {
+   "postgres": 4.0757
+  },
+  "worker_pss_median_mib": 250.9,
+  "worker_pss_peak_mib": 252.8,
+  "server_pss_median_mib": 668.2,
+  "server_pss_peak_mib_by_server": {
+   "postgres": 757.5
+  },
+  "memory_samples": 30,
+  "sampler_cpus": 0.171
+ },
+ {
+  "session": "2027-01-01 22:43 UTC",
+  "chart": "inline-8",
+  "name": "**Perennial, Rust client**",
+  "version": "0.10.0, engine babc7e4f08",
+  "round": 1,
+  "counts": true,
+  "rate": 324.85,
+  "worker_cpu_ms": 0.3642,
+  "server_cpu_ms": 1.3358,
+  "server_cpu_ms_by_server": {
+   "postgres": 1.3358
+  },
+  "worker_pss_median_mib": 60.9,
+  "worker_pss_peak_mib": 61.3,
+  "server_pss_median_mib": 408.9,
+  "server_pss_peak_mib_by_server": {
+   "postgres": 435.1
+  },
+  "memory_samples": 30,
+  "sampler_cpus": 0.078
+ },
+ {
+  "session": "2027-01-01 22:43 UTC",
+  "chart": "inline-8",
+  "name": "**Perennial, Rust client**",
+  "version": "0.10.0, engine babc7e4f08",
+  "round": 2,
+  "counts": true,
+  "rate": 314.57,
+  "worker_cpu_ms": 0.3736,
+  "server_cpu_ms": 1.3782,
+  "server_cpu_ms_by_server": {
+   "postgres": 1.3782
+  },
+  "worker_pss_median_mib": 60.8,
+  "worker_pss_peak_mib": 61.4,
+  "server_pss_median_mib": 401.9,
+  "server_pss_peak_mib_by_server": {
+   "postgres": 434.6
+  },
+  "memory_samples": 30,
+  "sampler_cpus": 0.078
+ },
+ {
+  "session": "2027-01-01 22:43 UTC",
+  "chart": "inline-8",
+  "name": "**Perennial, Rust client**",
+  "version": "0.10.0, engine babc7e4f08",
+  "round": 3,
+  "counts": true,
+  "rate": 315.46,
+  "worker_cpu_ms": 0.3732,
+  "server_cpu_ms": 1.3768,
+  "server_cpu_ms_by_server": {
+   "postgres": 1.3768
+  },
+  "worker_pss_median_mib": 60.6,
+  "worker_pss_peak_mib": 61.2,
+  "server_pss_median_mib": 412.4,
+  "server_pss_peak_mib_by_server": {
+   "postgres": 444.5
+  },
+  "memory_samples": 30,
+  "sampler_cpus": 0.081
+ },
+ {
+  "session": "2027-01-01 22:43 UTC",
+  "chart": "inline-96",
+  "name": "**Perennial, Rust client**",
+  "version": "0.10.0, engine babc7e4f08",
+  "round": 1,
+  "counts": true,
+  "rate": 352.01,
+  "worker_cpu_ms": 0.3668,
+  "server_cpu_ms": 1.4925,
+  "server_cpu_ms_by_server": {
+   "postgres": 1.4925
+  },
+  "worker_pss_median_mib": 87.5,
+  "worker_pss_peak_mib": 90.3,
+  "server_pss_median_mib": 737.7,
+  "server_pss_peak_mib_by_server": {
+   "postgres": 800.2
+  },
+  "memory_samples": 30,
+  "sampler_cpus": 0.19
+ },
+ {
+  "session": "2027-01-01 22:43 UTC",
+  "chart": "inline-96",
+  "name": "**Perennial, Rust client**",
+  "version": "0.10.0, engine babc7e4f08",
+  "round": 2,
+  "counts": true,
+  "rate": 341.49,
+  "worker_cpu_ms": 0.3838,
+  "server_cpu_ms": 1.53,
+  "server_cpu_ms_by_server": {
+   "postgres": 1.53
+  },
+  "worker_pss_median_mib": 87.5,
+  "worker_pss_peak_mib": 90.3,
+  "server_pss_median_mib": 688.4,
+  "server_pss_peak_mib_by_server": {
+   "postgres": 793.6
+  },
+  "memory_samples": 30,
+  "sampler_cpus": 0.19
+ },
+ {
+  "session": "2027-01-01 22:43 UTC",
+  "chart": "inline-96",
+  "name": "**Perennial, Rust client**",
+  "version": "0.10.0, engine babc7e4f08",
+  "round": 3,
+  "counts": true,
+  "rate": 342.98,
+  "worker_cpu_ms": 0.368,
+  "server_cpu_ms": 1.526,
+  "server_cpu_ms_by_server": {
+   "postgres": 1.526
+  },
+  "worker_pss_median_mib": 88.6,
+  "worker_pss_peak_mib": 90.9,
+  "server_pss_median_mib": 746.0,
+  "server_pss_peak_mib_by_server": {
+   "postgres": 805.8
+  },
+  "memory_samples": 30,
+  "sampler_cpus": 0.189
+ },
+ {
+  "session": "2027-01-01 22:43 UTC",
+  "chart": "dispatched-8",
+  "name": "**Perennial, Rust client**",
+  "version": "0.10.0, engine babc7e4f08",
+  "round": 1,
+  "counts": true,
+  "rate": 75.1,
+  "worker_cpu_ms": 2.0214,
+  "server_cpu_ms": 5.4233,
+  "server_cpu_ms_by_server": {
+   "postgres": 5.4233
+  },
+  "worker_pss_median_mib": 64.8,
+  "worker_pss_peak_mib": 66.2,
+  "server_pss_median_mib": 395.3,
+  "server_pss_peak_mib_by_server": {
+   "postgres": 439.5
+  },
+  "memory_samples": 30,
+  "sampler_cpus": 0.066
+ },
+ {
+  "session": "2027-01-01 22:43 UTC",
+  "chart": "dispatched-8",
+  "name": "**Perennial, Rust client**",
+  "version": "0.10.0, engine babc7e4f08",
+  "round": 2,
+  "counts": true,
+  "rate": 73.9,
+  "worker_cpu_ms": 2.0566,
+  "server_cpu_ms": 5.4957,
+  "server_cpu_ms_by_server": {
+   "postgres": 5.4957
+  },
+  "worker_pss_median_mib": 65.7,
+  "worker_pss_peak_mib": 66.5,
+  "server_pss_median_mib": 404.0,
+  "server_pss_peak_mib_by_server": {
+   "postgres": 468.6
+  },
+  "memory_samples": 30,
+  "sampler_cpus": 0.069
+ },
+ {
+  "session": "2027-01-01 22:43 UTC",
+  "chart": "dispatched-8",
+  "name": "**Perennial, Rust client**",
+  "version": "0.10.0, engine babc7e4f08",
+  "round": 3,
+  "counts": true,
+  "rate": 73.42,
+  "worker_cpu_ms": 2.0814,
+  "server_cpu_ms": 5.5811,
+  "server_cpu_ms_by_server": {
+   "postgres": 5.5811
+  },
+  "worker_pss_median_mib": 65.8,
+  "worker_pss_peak_mib": 66.5,
+  "server_pss_median_mib": 404.8,
+  "server_pss_peak_mib_by_server": {
+   "postgres": 439.5
+  },
+  "memory_samples": 30,
+  "sampler_cpus": 0.069
+ },
+ {
+  "session": "2027-01-01 22:43 UTC",
+  "chart": "dispatched-96",
+  "name": "**Perennial, Rust client**",
+  "version": "0.10.0, engine babc7e4f08",
+  "round": 1,
+  "counts": true,
+  "rate": 131.07,
+  "worker_cpu_ms": 1.7568,
+  "server_cpu_ms": 4.0661,
+  "server_cpu_ms_by_server": {
+   "postgres": 4.0661
+  },
+  "worker_pss_median_mib": 106.0,
+  "worker_pss_peak_mib": 108.7,
+  "server_pss_median_mib": 664.1,
+  "server_pss_peak_mib_by_server": {
+   "postgres": 732.6
+  },
+  "memory_samples": 30,
+  "sampler_cpus": 0.146
+ },
+ {
+  "session": "2027-01-01 22:43 UTC",
+  "chart": "dispatched-96",
+  "name": "**Perennial, Rust client**",
+  "version": "0.10.0, engine babc7e4f08",
+  "round": 2,
+  "counts": true,
+  "rate": 128.82,
+  "worker_cpu_ms": 1.7468,
+  "server_cpu_ms": 4.1017,
+  "server_cpu_ms_by_server": {
+   "postgres": 4.1017
+  },
+  "worker_pss_median_mib": 104.9,
+  "worker_pss_peak_mib": 107.7,
+  "server_pss_median_mib": 648.7,
+  "server_pss_peak_mib_by_server": {
+   "postgres": 739.4
+  },
+  "memory_samples": 30,
+  "sampler_cpus": 0.143
+ },
+ {
+  "session": "2027-01-01 22:43 UTC",
+  "chart": "dispatched-96",
+  "name": "**Perennial, Rust client**",
+  "version": "0.10.0, engine babc7e4f08",
+  "round": 3,
+  "counts": true,
+  "rate": 129.57,
+  "worker_cpu_ms": 1.7483,
+  "server_cpu_ms": 4.0743,
+  "server_cpu_ms_by_server": {
+   "postgres": 4.0743
+  },
+  "worker_pss_median_mib": 105.3,
+  "worker_pss_peak_mib": 107.7,
+  "server_pss_median_mib": 649.3,
+  "server_pss_peak_mib_by_server": {
+   "postgres": 784.2
+  },
+  "memory_samples": 30,
+  "sampler_cpus": 0.145
+ },
+ {
+  "session": "2027-01-01 22:43 UTC",
+  "chart": "inline-8",
+  "name": "**Perennial, TypeScript client (Bun)**",
+  "version": "0.10.0, engine babc7e4f08",
+  "round": 1,
+  "counts": true,
+  "rate": 297.82,
+  "worker_cpu_ms": 0.6957,
+  "server_cpu_ms": 1.3834,
+  "server_cpu_ms_by_server": {
+   "postgres": 1.3834
+  },
+  "worker_pss_median_mib": 448.7,
+  "worker_pss_peak_mib": 475.1,
+  "server_pss_median_mib": 401.1,
+  "server_pss_peak_mib_by_server": {
+   "postgres": 444.2
+  },
+  "memory_samples": 30,
+  "sampler_cpus": 0.097
+ },
+ {
+  "session": "2027-01-01 22:43 UTC",
+  "chart": "inline-8",
+  "name": "**Perennial, TypeScript client (Bun)**",
+  "version": "0.10.0, engine babc7e4f08",
+  "round": 2,
+  "counts": true,
+  "rate": 287.46,
+  "worker_cpu_ms": 0.7029,
+  "server_cpu_ms": 1.4419,
+  "server_cpu_ms_by_server": {
+   "postgres": 1.4419
+  },
+  "worker_pss_median_mib": 446.5,
+  "worker_pss_peak_mib": 457.5,
+  "server_pss_median_mib": 407.7,
+  "server_pss_peak_mib_by_server": {
+   "postgres": 448.8
+  },
+  "memory_samples": 30,
+  "sampler_cpus": 0.098
+ },
+ {
+  "session": "2027-01-01 22:43 UTC",
+  "chart": "inline-8",
+  "name": "**Perennial, TypeScript client (Bun)**",
+  "version": "0.10.0, engine babc7e4f08",
+  "round": 3,
+  "counts": true,
+  "rate": 286.81,
+  "worker_cpu_ms": 0.7092,
+  "server_cpu_ms": 1.4375,
+  "server_cpu_ms_by_server": {
+   "postgres": 1.4375
+  },
+  "worker_pss_median_mib": 450.4,
+  "worker_pss_peak_mib": 476.4,
+  "server_pss_median_mib": 400.4,
+  "server_pss_peak_mib_by_server": {
+   "postgres": 428.5
+  },
+  "memory_samples": 30,
+  "sampler_cpus": 0.098
+ },
+ {
+  "session": "2027-01-01 22:43 UTC",
+  "chart": "inline-96",
+  "name": "**Perennial, TypeScript client (Bun)**",
+  "version": "0.10.0, engine babc7e4f08",
+  "round": 1,
+  "counts": true,
+  "rate": 341.13,
+  "worker_cpu_ms": 0.6529,
+  "server_cpu_ms": 1.5572,
+  "server_cpu_ms_by_server": {
+   "postgres": 1.5572
+  },
+  "worker_pss_median_mib": 497.2,
+  "worker_pss_peak_mib": 515.9,
+  "server_pss_median_mib": 688.1,
+  "server_pss_peak_mib_by_server": {
+   "postgres": 737.7
+  },
+  "memory_samples": 30,
+  "sampler_cpus": 0.213
+ },
+ {
+  "session": "2027-01-01 22:43 UTC",
+  "chart": "inline-96",
+  "name": "**Perennial, TypeScript client (Bun)**",
+  "version": "0.10.0, engine babc7e4f08",
+  "round": 2,
+  "counts": true,
+  "rate": 336.76,
+  "worker_cpu_ms": 0.6609,
+  "server_cpu_ms": 1.5734,
+  "server_cpu_ms_by_server": {
+   "postgres": 1.5734
+  },
+  "worker_pss_median_mib": 475.9,
+  "worker_pss_peak_mib": 497.5,
+  "server_pss_median_mib": 676.7,
+  "server_pss_peak_mib_by_server": {
+   "postgres": 722.4
+  },
+  "memory_samples": 30,
+  "sampler_cpus": 0.21
+ },
+ {
+  "session": "2027-01-01 22:43 UTC",
+  "chart": "inline-96",
+  "name": "**Perennial, TypeScript client (Bun)**",
+  "version": "0.10.0, engine babc7e4f08",
+  "round": 3,
+  "counts": true,
+  "rate": 336.9,
+  "worker_cpu_ms": 0.6663,
+  "server_cpu_ms": 1.5758,
+  "server_cpu_ms_by_server": {
+   "postgres": 1.5758
+  },
+  "worker_pss_median_mib": 485.9,
+  "worker_pss_peak_mib": 499.6,
+  "server_pss_median_mib": 697.0,
+  "server_pss_peak_mib_by_server": {
+   "postgres": 743.2
+  },
+  "memory_samples": 30,
+  "sampler_cpus": 0.216
+ },
+ {
+  "session": "2027-01-01 22:43 UTC",
+  "chart": "dispatched-8",
+  "name": "**Perennial, TypeScript client (Bun)**",
+  "version": "0.10.0, engine babc7e4f08",
+  "round": 1,
+  "counts": true,
+  "rate": 66.35,
+  "worker_cpu_ms": 3.2964,
+  "server_cpu_ms": 6.1348,
+  "server_cpu_ms_by_server": {
+   "postgres": 6.1348
+  },
+  "worker_pss_median_mib": 386.5,
+  "worker_pss_peak_mib": 390.2,
+  "server_pss_median_mib": 391.3,
+  "server_pss_peak_mib_by_server": {
+   "postgres": 434.1
+  },
+  "memory_samples": 30,
+  "sampler_cpus": 0.083
+ },
+ {
+  "session": "2027-01-01 22:43 UTC",
+  "chart": "dispatched-8",
+  "name": "**Perennial, TypeScript client (Bun)**",
+  "version": "0.10.0, engine babc7e4f08",
+  "round": 2,
+  "counts": true,
+  "rate": 70.6,
+  "worker_cpu_ms": 3.0306,
+  "server_cpu_ms": 5.8044,
+  "server_cpu_ms_by_server": {
+   "postgres": 5.8044
+  },
+  "worker_pss_median_mib": 392.5,
+  "worker_pss_peak_mib": 400.6,
+  "server_pss_median_mib": 393.1,
+  "server_pss_peak_mib_by_server": {
+   "postgres": 436.9
+  },
+  "memory_samples": 30,
+  "sampler_cpus": 0.08
+ },
+ {
+  "session": "2027-01-01 22:43 UTC",
+  "chart": "dispatched-8",
+  "name": "**Perennial, TypeScript client (Bun)**",
+  "version": "0.10.0, engine babc7e4f08",
+  "round": 3,
+  "counts": true,
+  "rate": 70.33,
+  "worker_cpu_ms": 3.0539,
+  "server_cpu_ms": 5.8435,
+  "server_cpu_ms_by_server": {
+   "postgres": 5.8435
+  },
+  "worker_pss_median_mib": 389.0,
+  "worker_pss_peak_mib": 395.6,
+  "server_pss_median_mib": 401.3,
+  "server_pss_peak_mib_by_server": {
+   "postgres": 435.1
+  },
+  "memory_samples": 30,
+  "sampler_cpus": 0.08
+ },
+ {
+  "session": "2027-01-01 22:43 UTC",
+  "chart": "dispatched-96",
+  "name": "**Perennial, TypeScript client (Bun)**",
+  "version": "0.10.0, engine babc7e4f08",
+  "round": 1,
+  "counts": true,
+  "rate": 127.26,
+  "worker_cpu_ms": 2.5492,
+  "server_cpu_ms": 4.188,
+  "server_cpu_ms_by_server": {
+   "postgres": 4.188
+  },
+  "worker_pss_median_mib": 619.5,
+  "worker_pss_peak_mib": 655.4,
+  "server_pss_median_mib": 646.3,
+  "server_pss_peak_mib_by_server": {
+   "postgres": 796.1
+  },
+  "memory_samples": 30,
+  "sampler_cpus": 0.169
+ },
+ {
+  "session": "2027-01-01 22:43 UTC",
+  "chart": "dispatched-96",
+  "name": "**Perennial, TypeScript client (Bun)**",
+  "version": "0.10.0, engine babc7e4f08",
+  "round": 2,
+  "counts": true,
+  "rate": 128.95,
+  "worker_cpu_ms": 2.5817,
+  "server_cpu_ms": 4.1521,
+  "server_cpu_ms_by_server": {
+   "postgres": 4.1521
+  },
+  "worker_pss_median_mib": 660.4,
+  "worker_pss_peak_mib": 696.8,
+  "server_pss_median_mib": 648.2,
+  "server_pss_peak_mib_by_server": {
+   "postgres": 758.7
+  },
+  "memory_samples": 30,
+  "sampler_cpus": 0.165
+ },
+ {
+  "session": "2027-01-01 22:43 UTC",
+  "chart": "dispatched-96",
+  "name": "**Perennial, TypeScript client (Bun)**",
+  "version": "0.10.0, engine babc7e4f08",
+  "round": 3,
+  "counts": true,
+  "rate": 127.11,
+  "worker_cpu_ms": 2.5665,
+  "server_cpu_ms": 4.1927,
+  "server_cpu_ms_by_server": {
+   "postgres": 4.1927
+  },
+  "worker_pss_median_mib": 604.8,
+  "worker_pss_peak_mib": 628.9,
+  "server_pss_median_mib": 656.0,
+  "server_pss_peak_mib_by_server": {
+   "postgres": 770.2
+  },
+  "memory_samples": 30,
+  "sampler_cpus": 0.173
+ },
+ {
+  "session": "2027-01-01 22:43 UTC",
+  "chart": "mixed-io-and-cpu",
+  "name": "**Perennial, Python client**",
+  "version": "0.10.0@babc7e4f08",
+  "round": 1,
+  "counts": true,
+  "rate": 959.11,
+  "worker_cpu_ms": 17.2797,
+  "server_cpu_ms": 0.8126,
+  "server_cpu_ms_by_server": {
+   "broker": 0.8126
+  },
+  "worker_pss_median_mib": 344.1,
+  "worker_pss_peak_mib": 344.6,
+  "server_pss_median_mib": 166.7,
+  "server_pss_peak_mib_by_server": {
+   "broker": 171.1
+  },
+  "memory_samples": 174,
+  "sampler_cpus": 0.152
+ },
+ {
+  "session": "2027-01-01 22:43 UTC",
+  "chart": "mixed-io-and-cpu",
+  "name": "**Perennial, Python client**",
+  "version": "0.10.0@babc7e4f08",
+  "round": 2,
+  "counts": true,
+  "rate": 957.27,
+  "worker_cpu_ms": 17.4691,
+  "server_cpu_ms": 0.893,
+  "server_cpu_ms_by_server": {
+   "broker": 0.893
+  },
+  "worker_pss_median_mib": 344.5,
+  "worker_pss_peak_mib": 344.9,
+  "server_pss_median_mib": 167.3,
+  "server_pss_peak_mib_by_server": {
+   "broker": 180.2
+  },
+  "memory_samples": 176,
+  "sampler_cpus": 0.156
+ },
+ {
+  "session": "2027-01-01 22:43 UTC",
+  "chart": "mixed-io-and-cpu",
+  "name": "**Perennial, Python client**",
+  "version": "0.10.0@babc7e4f08",
+  "round": 3,
+  "counts": true,
+  "rate": 960.52,
+  "worker_cpu_ms": 17.3721,
+  "server_cpu_ms": 0.822,
+  "server_cpu_ms_by_server": {
+   "broker": 0.822
+  },
+  "worker_pss_median_mib": 342.8,
+  "worker_pss_peak_mib": 343.3,
+  "server_pss_median_mib": 167.0,
+  "server_pss_peak_mib_by_server": {
+   "broker": 170.9
+  },
+  "memory_samples": 175,
+  "sampler_cpus": 0.152
+ },
+ {
+  "session": "2027-01-01 22:43 UTC",
+  "chart": "no-work-1-per-process",
+  "name": "**Perennial, Python client**",
+  "version": "0.10.0@babc7e4f08",
+  "round": 1,
+  "counts": true,
+  "rate": 6715.37,
+  "worker_cpu_ms": 0.5059,
+  "server_cpu_ms": 0.433,
+  "server_cpu_ms_by_server": {
+   "broker": 0.433
+  },
+  "worker_pss_median_mib": 299.6,
+  "worker_pss_peak_mib": 308.2,
+  "server_pss_median_mib": 140.0,
+  "server_pss_peak_mib_by_server": {
+   "broker": 144.6
+  },
+  "memory_samples": 12,
+  "sampler_cpus": 0.116
+ },
+ {
+  "session": "2027-01-01 22:43 UTC",
+  "chart": "no-work-1-per-process",
+  "name": "**Perennial, Python client**",
+  "version": "0.10.0@babc7e4f08",
+  "round": 2,
+  "counts": true,
+  "rate": 6833.5,
+  "worker_cpu_ms": 0.5105,
+  "server_cpu_ms": 0.4303,
+  "server_cpu_ms_by_server": {
+   "broker": 0.4303
+  },
+  "worker_pss_median_mib": 299.6,
+  "worker_pss_peak_mib": 308.6,
+  "server_pss_median_mib": 140.1,
+  "server_pss_peak_mib_by_server": {
+   "broker": 144.9
+  },
+  "memory_samples": 12,
+  "sampler_cpus": 0.118
+ },
+ {
+  "session": "2027-01-01 22:43 UTC",
+  "chart": "no-work-1-per-process",
+  "name": "**Perennial, Python client**",
+  "version": "0.10.0@babc7e4f08",
+  "round": 3,
+  "counts": true,
+  "rate": 6775.45,
+  "worker_cpu_ms": 0.5197,
+  "server_cpu_ms": 0.4279,
+  "server_cpu_ms_by_server": {
+   "broker": 0.4279
+  },
+  "worker_pss_median_mib": 305.7,
+  "worker_pss_peak_mib": 308.4,
+  "server_pss_median_mib": 140.2,
+  "server_pss_peak_mib_by_server": {
+   "broker": 145.0
+  },
+  "memory_samples": 12,
+  "sampler_cpus": 0.11
+ },
+ {
+  "session": "2027-01-01 22:43 UTC",
+  "chart": "no-work-100-per-process",
+  "name": "**Perennial, Python client**",
+  "version": "0.10.0@babc7e4f08",
+  "round": 1,
+  "counts": true,
+  "rate": 21068.21,
+  "worker_cpu_ms": 0.1324,
+  "server_cpu_ms": 0.1359,
+  "server_cpu_ms_by_server": {
+   "broker": 0.1359
+  },
+  "worker_pss_median_mib": 348.0,
+  "worker_pss_peak_mib": 351.0,
+  "server_pss_median_mib": 159.8,
+  "server_pss_peak_mib_by_server": {
+   "broker": 169.4
+  },
+  "memory_samples": 4,
+  "sampler_cpus": 0.105
+ },
+ {
+  "session": "2027-01-01 22:43 UTC",
+  "chart": "no-work-100-per-process",
+  "name": "**Perennial, Python client**",
+  "version": "0.10.0@babc7e4f08",
+  "round": 2,
+  "counts": true,
+  "rate": 21675.85,
+  "worker_cpu_ms": 0.1369,
+  "server_cpu_ms": 0.1479,
+  "server_cpu_ms_by_server": {
+   "broker": 0.1479
+  },
+  "worker_pss_median_mib": 358.1,
+  "worker_pss_peak_mib": 358.4,
+  "server_pss_median_mib": 157.6,
+  "server_pss_peak_mib_by_server": {
+   "broker": 168.4
+  },
+  "memory_samples": 4,
+  "sampler_cpus": 0.104
+ },
+ {
+  "session": "2027-01-01 22:43 UTC",
+  "chart": "no-work-100-per-process",
+  "name": "**Perennial, Python client**",
+  "version": "0.10.0@babc7e4f08",
+  "round": 3,
+  "counts": true,
+  "rate": 21478.67,
+  "worker_cpu_ms": 0.1317,
+  "server_cpu_ms": 0.1402,
+  "server_cpu_ms_by_server": {
+   "broker": 0.1402
+  },
+  "worker_pss_median_mib": 354.0,
+  "worker_pss_peak_mib": 354.1,
+  "server_pss_median_mib": 159.1,
+  "server_pss_peak_mib_by_server": {
+   "broker": 169.3
+  },
+  "memory_samples": 4,
+  "sampler_cpus": 0.109
+ },
+ {
+  "session": "2027-01-01 22:43 UTC",
+  "chart": "mixed-io-and-cpu",
+  "name": "**Perennial, Rust client**",
+  "version": "0.10.0@babc7e4f08",
+  "round": 1,
+  "counts": true,
+  "rate": 957.93,
+  "worker_cpu_ms": 10.2205,
+  "server_cpu_ms": 0.5209,
+  "server_cpu_ms_by_server": {
+   "broker": 0.5209
+  },
+  "worker_pss_median_mib": 68.3,
+  "worker_pss_peak_mib": 70.2,
+  "server_pss_median_mib": 163.6,
+  "server_pss_peak_mib_by_server": {
+   "broker": 178.5
+  },
+  "memory_samples": 104,
+  "sampler_cpus": 0.093
+ },
+ {
+  "session": "2027-01-01 22:43 UTC",
+  "chart": "mixed-io-and-cpu",
+  "name": "**Perennial, Rust client**",
+  "version": "0.10.0@babc7e4f08",
+  "round": 2,
+  "counts": true,
+  "rate": 953.15,
+  "worker_cpu_ms": 10.25,
+  "server_cpu_ms": 0.5101,
+  "server_cpu_ms_by_server": {
+   "broker": 0.5101
+  },
+  "worker_pss_median_mib": 71.1,
+  "worker_pss_peak_mib": 73.0,
+  "server_pss_median_mib": 171.8,
+  "server_pss_peak_mib_by_server": {
+   "broker": 176.7
+  },
+  "memory_samples": 104,
+  "sampler_cpus": 0.095
+ },
+ {
+  "session": "2027-01-01 22:43 UTC",
+  "chart": "mixed-io-and-cpu",
+  "name": "**Perennial, Rust client**",
+  "version": "0.10.0@babc7e4f08",
+  "round": 3,
+  "counts": true,
+  "rate": 955.23,
+  "worker_cpu_ms": 10.2858,
+  "server_cpu_ms": 0.5153,
+  "server_cpu_ms_by_server": {
+   "broker": 0.5153
+  },
+  "worker_pss_median_mib": 70.3,
+  "worker_pss_peak_mib": 72.3,
+  "server_pss_median_mib": 162.1,
+  "server_pss_peak_mib_by_server": {
+   "broker": 176.5
+  },
+  "memory_samples": 105,
+  "sampler_cpus": 0.092
+ },
+ {
+  "session": "2027-01-01 22:43 UTC",
+  "chart": "no-work-1-per-process",
+  "name": "**Perennial, Rust client**",
+  "version": "0.10.0@babc7e4f08",
+  "round": 1,
+  "counts": true,
+  "rate": 8433.56,
+  "worker_cpu_ms": 0.2346,
+  "server_cpu_ms": 0.3605,
+  "server_cpu_ms_by_server": {
+   "broker": 0.3605
+  },
+  "worker_pss_median_mib": 45.7,
+  "worker_pss_peak_mib": 45.9,
+  "server_pss_median_mib": 139.0,
+  "server_pss_peak_mib_by_server": {
+   "broker": 144.0
+  },
+  "memory_samples": 10,
+  "sampler_cpus": 0.082
+ },
+ {
+  "session": "2027-01-01 22:43 UTC",
+  "chart": "no-work-1-per-process",
+  "name": "**Perennial, Rust client**",
+  "version": "0.10.0@babc7e4f08",
+  "round": 2,
+  "counts": true,
+  "rate": 8461.84,
+  "worker_cpu_ms": 0.2359,
+  "server_cpu_ms": 0.3606,
+  "server_cpu_ms_by_server": {
+   "broker": 0.3606
+  },
+  "worker_pss_median_mib": 45.7,
+  "worker_pss_peak_mib": 47.4,
+  "server_pss_median_mib": 139.2,
+  "server_pss_peak_mib_by_server": {
+   "broker": 143.9
+  },
+  "memory_samples": 9,
+  "sampler_cpus": 0.075
+ },
+ {
+  "session": "2027-01-01 22:43 UTC",
+  "chart": "no-work-1-per-process",
+  "name": "**Perennial, Rust client**",
+  "version": "0.10.0@babc7e4f08",
+  "round": 3,
+  "counts": true,
+  "rate": 8385.73,
+  "worker_cpu_ms": 0.2385,
+  "server_cpu_ms": 0.3632,
+  "server_cpu_ms_by_server": {
+   "broker": 0.3632
+  },
+  "worker_pss_median_mib": 45.4,
+  "worker_pss_peak_mib": 45.6,
+  "server_pss_median_mib": 140.5,
+  "server_pss_peak_mib_by_server": {
+   "broker": 145.3
+  },
+  "memory_samples": 10,
+  "sampler_cpus": 0.081
+ },
+ {
+  "session": "2027-01-01 22:43 UTC",
+  "chart": "no-work-100-per-process",
+  "name": "**Perennial, Rust client**",
+  "version": "0.10.0@babc7e4f08",
+  "round": 1,
+  "counts": true,
+  "rate": 21685.39,
+  "worker_cpu_ms": 0.0906,
+  "server_cpu_ms": 0.1324,
+  "server_cpu_ms_by_server": {
+   "broker": 0.1324
+  },
+  "worker_pss_median_mib": 94.5,
+  "worker_pss_peak_mib": 95.8,
+  "server_pss_median_mib": 160.4,
+  "server_pss_peak_mib_by_server": {
+   "broker": 169.6
+  },
+  "memory_samples": 4,
+  "sampler_cpus": 0.107
+ },
+ {
+  "session": "2027-01-01 22:43 UTC",
+  "chart": "no-work-100-per-process",
+  "name": "**Perennial, Rust client**",
+  "version": "0.10.0@babc7e4f08",
+  "round": 2,
+  "counts": true,
+  "rate": 20695.26,
+  "worker_cpu_ms": 0.0969,
+  "server_cpu_ms": 0.1444,
+  "server_cpu_ms_by_server": {
+   "broker": 0.1444
+  },
+  "worker_pss_median_mib": 96.1,
+  "worker_pss_peak_mib": 96.3,
+  "server_pss_median_mib": 159.3,
+  "server_pss_peak_mib_by_server": {
+   "broker": 168.3
+  },
+  "memory_samples": 4,
+  "sampler_cpus": 0.109
+ },
+ {
+  "session": "2027-01-01 22:43 UTC",
+  "chart": "no-work-100-per-process",
+  "name": "**Perennial, Rust client**",
+  "version": "0.10.0@babc7e4f08",
+  "round": 3,
+  "counts": true,
+  "rate": 21328.45,
+  "worker_cpu_ms": 0.0915,
+  "server_cpu_ms": 0.1346,
+  "server_cpu_ms_by_server": {
+   "broker": 0.1346
+  },
+  "worker_pss_median_mib": 85.7,
+  "worker_pss_peak_mib": 90.8,
+  "server_pss_median_mib": 160.2,
+  "server_pss_peak_mib_by_server": {
+   "broker": 167.4
+  },
+  "memory_samples": 4,
+  "sampler_cpus": 0.108
+ },
+ {
+  "session": "2027-01-01 22:43 UTC",
+  "chart": "mixed-io-and-cpu",
+  "name": "**Perennial, TypeScript client (Bun)**",
+  "version": "0.10.0@babc7e4f08",
+  "round": 1,
+  "counts": true,
+  "rate": 982.86,
+  "worker_cpu_ms": 10.4007,
+  "server_cpu_ms": 0.5979,
+  "server_cpu_ms_by_server": {
+   "broker": 0.5979
+  },
+  "worker_pss_median_mib": 340.3,
+  "worker_pss_peak_mib": 356.6,
+  "server_pss_median_mib": 164.7,
+  "server_pss_peak_mib_by_server": {
+   "broker": 169.9
+  },
+  "memory_samples": 105,
+  "sampler_cpus": 0.148
+ },
+ {
+  "session": "2027-01-01 22:43 UTC",
+  "chart": "mixed-io-and-cpu",
+  "name": "**Perennial, TypeScript client (Bun)**",
+  "version": "0.10.0@babc7e4f08",
+  "round": 2,
+  "counts": true,
+  "rate": 980.57,
+  "worker_cpu_ms": 10.4781,
+  "server_cpu_ms": 0.5795,
+  "server_cpu_ms_by_server": {
+   "broker": 0.5795
+  },
+  "worker_pss_median_mib": 342.8,
+  "worker_pss_peak_mib": 357.7,
+  "server_pss_median_mib": 174.0,
+  "server_pss_peak_mib_by_server": {
+   "broker": 177.3
+  },
+  "memory_samples": 106,
+  "sampler_cpus": 0.151
+ },
+ {
+  "session": "2027-01-01 22:43 UTC",
+  "chart": "mixed-io-and-cpu",
+  "name": "**Perennial, TypeScript client (Bun)**",
+  "version": "0.10.0@babc7e4f08",
+  "round": 3,
+  "counts": true,
+  "rate": 978.83,
+  "worker_cpu_ms": 10.4362,
+  "server_cpu_ms": 0.5852,
+  "server_cpu_ms_by_server": {
+   "broker": 0.5852
+  },
+  "worker_pss_median_mib": 341.3,
+  "worker_pss_peak_mib": 354.3,
+  "server_pss_median_mib": 162.1,
+  "server_pss_peak_mib_by_server": {
+   "broker": 165.3
+  },
+  "memory_samples": 105,
+  "sampler_cpus": 0.145
+ },
+ {
+  "session": "2027-01-01 22:43 UTC",
+  "chart": "no-work-1-per-process",
+  "name": "**Perennial, TypeScript client (Bun)**",
+  "version": "0.10.0@babc7e4f08",
+  "round": 1,
+  "counts": true,
+  "rate": 5622.69,
+  "worker_cpu_ms": 0.8044,
+  "server_cpu_ms": 0.5169,
+  "server_cpu_ms_by_server": {
+   "broker": 0.5169
+  },
+  "worker_pss_median_mib": 310.5,
+  "worker_pss_peak_mib": 338.4,
+  "server_pss_median_mib": 139.9,
+  "server_pss_peak_mib_by_server": {
+   "broker": 144.5
+  },
+  "memory_samples": 14,
+  "sampler_cpus": 0.127
+ },
+ {
+  "session": "2027-01-01 22:43 UTC",
+  "chart": "no-work-1-per-process",
+  "name": "**Perennial, TypeScript client (Bun)**",
+  "version": "0.10.0@babc7e4f08",
+  "round": 2,
+  "counts": true,
+  "rate": 5660.64,
+  "worker_cpu_ms": 0.8045,
+  "server_cpu_ms": 0.5197,
+  "server_cpu_ms_by_server": {
+   "broker": 0.5197
+  },
+  "worker_pss_median_mib": 306.5,
+  "worker_pss_peak_mib": 334.4,
+  "server_pss_median_mib": 139.8,
+  "server_pss_peak_mib_by_server": {
+   "broker": 144.2
+  },
+  "memory_samples": 14,
+  "sampler_cpus": 0.132
+ },
+ {
+  "session": "2027-01-01 22:43 UTC",
+  "chart": "no-work-1-per-process",
+  "name": "**Perennial, TypeScript client (Bun)**",
+  "version": "0.10.0@babc7e4f08",
+  "round": 3,
+  "counts": true,
+  "rate": 5592.11,
+  "worker_cpu_ms": 0.8205,
+  "server_cpu_ms": 0.5089,
+  "server_cpu_ms_by_server": {
+   "broker": 0.5089
+  },
+  "worker_pss_median_mib": 307.7,
+  "worker_pss_peak_mib": 336.0,
+  "server_pss_median_mib": 139.7,
+  "server_pss_peak_mib_by_server": {
+   "broker": 144.3
+  },
+  "memory_samples": 14,
+  "sampler_cpus": 0.132
+ },
+ {
+  "session": "2027-01-01 22:43 UTC",
+  "chart": "no-work-100-per-process",
+  "name": "**Perennial, TypeScript client (Bun)**",
+  "version": "0.10.0@babc7e4f08",
+  "round": 1,
+  "counts": true,
+  "rate": 21333.35,
+  "worker_cpu_ms": 0.1942,
+  "server_cpu_ms": 0.1479,
+  "server_cpu_ms_by_server": {
+   "broker": 0.1479
+  },
+  "worker_pss_median_mib": 419.9,
+  "worker_pss_peak_mib": 427.1,
+  "server_pss_median_mib": 160.6,
+  "server_pss_peak_mib_by_server": {
+   "broker": 169.9
+  },
+  "memory_samples": 4,
+  "sampler_cpus": 0.142
+ },
+ {
+  "session": "2027-01-01 22:43 UTC",
+  "chart": "no-work-100-per-process",
+  "name": "**Perennial, TypeScript client (Bun)**",
+  "version": "0.10.0@babc7e4f08",
+  "round": 2,
+  "counts": true,
+  "rate": 20697.83,
+  "worker_cpu_ms": 0.1985,
+  "server_cpu_ms": 0.1519,
+  "server_cpu_ms_by_server": {
+   "broker": 0.1519
+  },
+  "worker_pss_median_mib": 411.8,
+  "worker_pss_peak_mib": 422.4,
+  "server_pss_median_mib": 160.8,
+  "server_pss_peak_mib_by_server": {
+   "broker": 169.4
+  },
+  "memory_samples": 4,
+  "sampler_cpus": 0.136
+ },
+ {
+  "session": "2027-01-01 22:43 UTC",
+  "chart": "no-work-100-per-process",
+  "name": "**Perennial, TypeScript client (Bun)**",
+  "version": "0.10.0@babc7e4f08",
+  "round": 3,
+  "counts": true,
+  "rate": 21385.58,
+  "worker_cpu_ms": 0.1975,
+  "server_cpu_ms": 0.1509,
+  "server_cpu_ms_by_server": {
+   "broker": 0.1509
+  },
+  "worker_pss_median_mib": 410.1,
+  "worker_pss_peak_mib": 422.7,
+  "server_pss_median_mib": 159.5,
+  "server_pss_peak_mib_by_server": {
+   "broker": 168.9
+  },
+  "memory_samples": 4,
+  "sampler_cpus": 0.142
+ },
+ {
+  "session": "2027-01-01 23:37 UTC",
+  "chart": "inline-8",
+  "name": "**Perennial, Python client**",
+  "version": "0.10.0, engine babc7e4f08",
+  "round": 1,
+  "counts": true,
+  "rate": 293.75,
+  "worker_cpu_ms": 0.6573,
+  "server_cpu_ms": 1.3945,
+  "server_cpu_ms_by_server": {
+   "postgres": 1.3945
+  },
+  "worker_pss_median_mib": 226.3,
+  "worker_pss_peak_mib": 226.6,
+  "server_pss_median_mib": 410.9,
+  "server_pss_peak_mib_by_server": {
+   "postgres": 431.8
+  },
+  "memory_samples": 30,
+  "sampler_cpus": 0.094
+ },
+ {
+  "session": "2027-01-01 23:37 UTC",
+  "chart": "inline-8",
+  "name": "**Perennial, Python client**",
+  "version": "0.10.0, engine babc7e4f08",
+  "round": 2,
+  "counts": true,
+  "rate": 290.42,
+  "worker_cpu_ms": 0.6577,
+  "server_cpu_ms": 1.41,
+  "server_cpu_ms_by_server": {
+   "postgres": 1.41
+  },
+  "worker_pss_median_mib": 226.4,
+  "worker_pss_peak_mib": 226.9,
+  "server_pss_median_mib": 418.9,
+  "server_pss_peak_mib_by_server": {
+   "postgres": 447.8
+  },
+  "memory_samples": 30,
+  "sampler_cpus": 0.093
+ },
+ {
+  "session": "2027-01-01 23:37 UTC",
+  "chart": "inline-8",
+  "name": "**Perennial, Python client**",
+  "version": "0.10.0, engine babc7e4f08",
+  "round": 3,
+  "counts": true,
+  "rate": 292.57,
+  "worker_cpu_ms": 0.6551,
+  "server_cpu_ms": 1.3907,
+  "server_cpu_ms_by_server": {
+   "postgres": 1.3907
+  },
+  "worker_pss_median_mib": 226.1,
+  "worker_pss_peak_mib": 226.4,
+  "server_pss_median_mib": 402.7,
+  "server_pss_peak_mib_by_server": {
+   "postgres": 423.1
+  },
+  "memory_samples": 30,
+  "sampler_cpus": 0.091
+ },
+ {
+  "session": "2027-01-01 23:37 UTC",
+  "chart": "inline-96",
+  "name": "**Perennial, Python client**",
+  "version": "0.10.0, engine babc7e4f08",
+  "round": 1,
+  "counts": true,
+  "rate": 341.66,
+  "worker_cpu_ms": 0.5947,
+  "server_cpu_ms": 1.5431,
+  "server_cpu_ms_by_server": {
+   "postgres": 1.5431
+  },
+  "worker_pss_median_mib": 241.0,
+  "worker_pss_peak_mib": 241.5,
+  "server_pss_median_mib": 718.5,
+  "server_pss_peak_mib_by_server": {
+   "postgres": 775.8
+  },
+  "memory_samples": 30,
+  "sampler_cpus": 0.218
+ },
+ {
+  "session": "2027-01-01 23:37 UTC",
+  "chart": "inline-96",
+  "name": "**Perennial, Python client**",
+  "version": "0.10.0, engine babc7e4f08",
+  "round": 2,
+  "counts": true,
+  "rate": 338.21,
+  "worker_cpu_ms": 0.5925,
+  "server_cpu_ms": 1.5648,
+  "server_cpu_ms_by_server": {
+   "postgres": 1.5648
+  },
+  "worker_pss_median_mib": 238.0,
+  "worker_pss_peak_mib": 238.9,
+  "server_pss_median_mib": 694.4,
+  "server_pss_peak_mib_by_server": {
+   "postgres": 743.3
+  },
+  "memory_samples": 30,
+  "sampler_cpus": 0.207
+ },
+ {
+  "session": "2027-01-01 23:37 UTC",
+  "chart": "inline-96",
+  "name": "**Perennial, Python client**",
+  "version": "0.10.0, engine babc7e4f08",
+  "round": 3,
+  "counts": true,
+  "rate": 340.23,
+  "worker_cpu_ms": 0.6084,
+  "server_cpu_ms": 1.5568,
+  "server_cpu_ms_by_server": {
+   "postgres": 1.5568
+  },
+  "worker_pss_median_mib": 240.3,
+  "worker_pss_peak_mib": 240.7,
+  "server_pss_median_mib": 746.0,
+  "server_pss_peak_mib_by_server": {
+   "postgres": 799.0
+  },
+  "memory_samples": 30,
+  "sampler_cpus": 0.219
+ },
+ {
+  "session": "2027-01-01 23:37 UTC",
+  "chart": "dispatched-8",
+  "name": "**Perennial, Python client**",
+  "version": "0.10.0, engine babc7e4f08",
+  "round": 1,
+  "counts": true,
+  "rate": 71.67,
+  "worker_cpu_ms": 2.9534,
+  "server_cpu_ms": 5.6624,
+  "server_cpu_ms_by_server": {
+   "postgres": 5.6624
+  },
+  "worker_pss_median_mib": 229.6,
+  "worker_pss_peak_mib": 230.0,
+  "server_pss_median_mib": 418.9,
+  "server_pss_peak_mib_by_server": {
+   "postgres": 452.0
+  },
+  "memory_samples": 30,
+  "sampler_cpus": 0.079
+ },
+ {
+  "session": "2027-01-01 23:37 UTC",
+  "chart": "dispatched-8",
+  "name": "**Perennial, Python client**",
+  "version": "0.10.0, engine babc7e4f08",
+  "round": 2,
+  "counts": true,
+  "rate": 70.57,
+  "worker_cpu_ms": 2.9284,
+  "server_cpu_ms": 5.7399,
+  "server_cpu_ms_by_server": {
+   "postgres": 5.7399
+  },
+  "worker_pss_median_mib": 228.7,
+  "worker_pss_peak_mib": 229.2,
+  "server_pss_median_mib": 420.6,
+  "server_pss_peak_mib_by_server": {
+   "postgres": 453.9
+  },
+  "memory_samples": 30,
+  "sampler_cpus": 0.081
+ },
+ {
+  "session": "2027-01-01 23:37 UTC",
+  "chart": "dispatched-8",
+  "name": "**Perennial, Python client**",
+  "version": "0.10.0, engine babc7e4f08",
+  "round": 3,
+  "counts": true,
+  "rate": 70.84,
+  "worker_cpu_ms": 2.9337,
+  "server_cpu_ms": 5.7067,
+  "server_cpu_ms_by_server": {
+   "postgres": 5.7067
+  },
+  "worker_pss_median_mib": 228.8,
+  "worker_pss_peak_mib": 229.2,
+  "server_pss_median_mib": 395.3,
+  "server_pss_peak_mib_by_server": {
+   "postgres": 428.6
+  },
+  "memory_samples": 30,
+  "sampler_cpus": 0.077
+ },
+ {
+  "session": "2027-01-01 23:37 UTC",
+  "chart": "dispatched-96",
+  "name": "**Perennial, Python client**",
+  "version": "0.10.0, engine babc7e4f08",
+  "round": 1,
+  "counts": true,
+  "rate": 129.39,
+  "worker_cpu_ms": 2.3799,
+  "server_cpu_ms": 4.0926,
+  "server_cpu_ms_by_server": {
+   "postgres": 4.0926
+  },
+  "worker_pss_median_mib": 251.6,
+  "worker_pss_peak_mib": 253.3,
+  "server_pss_median_mib": 661.0,
+  "server_pss_peak_mib_by_server": {
+   "postgres": 735.4
+  },
+  "memory_samples": 30,
+  "sampler_cpus": 0.16
+ },
+ {
+  "session": "2027-01-01 23:37 UTC",
+  "chart": "dispatched-96",
+  "name": "**Perennial, Python client**",
+  "version": "0.10.0, engine babc7e4f08",
+  "round": 2,
+  "counts": true,
+  "rate": 127.93,
+  "worker_cpu_ms": 2.4191,
+  "server_cpu_ms": 4.1509,
+  "server_cpu_ms_by_server": {
+   "postgres": 4.1509
+  },
+  "worker_pss_median_mib": 251.2,
+  "worker_pss_peak_mib": 252.7,
+  "server_pss_median_mib": 653.4,
+  "server_pss_peak_mib_by_server": {
+   "postgres": 734.1
+  },
+  "memory_samples": 30,
+  "sampler_cpus": 0.162
+ },
+ {
+  "session": "2027-01-01 23:37 UTC",
+  "chart": "dispatched-96",
+  "name": "**Perennial, Python client**",
+  "version": "0.10.0, engine babc7e4f08",
+  "round": 3,
+  "counts": true,
+  "rate": 129.63,
+  "worker_cpu_ms": 2.4239,
+  "server_cpu_ms": 4.0691,
+  "server_cpu_ms_by_server": {
+   "postgres": 4.0691
+  },
+  "worker_pss_median_mib": 251.1,
+  "worker_pss_peak_mib": 252.2,
+  "server_pss_median_mib": 653.2,
+  "server_pss_peak_mib_by_server": {
+   "postgres": 725.7
+  },
+  "memory_samples": 30,
+  "sampler_cpus": 0.156
+ },
+ {
+  "session": "2027-01-01 23:37 UTC",
+  "chart": "inline-8",
+  "name": "**Perennial, Rust client**",
+  "version": "0.10.0, engine babc7e4f08",
+  "round": 1,
+  "counts": true,
+  "rate": 318.92,
+  "worker_cpu_ms": 0.3697,
+  "server_cpu_ms": 1.3589,
+  "server_cpu_ms_by_server": {
+   "postgres": 1.3589
+  },
+  "worker_pss_median_mib": 60.7,
+  "worker_pss_peak_mib": 61.3,
+  "server_pss_median_mib": 402.5,
+  "server_pss_peak_mib_by_server": {
+   "postgres": 436.8
+  },
+  "memory_samples": 30,
+  "sampler_cpus": 0.079
+ },
+ {
+  "session": "2027-01-01 23:37 UTC",
+  "chart": "inline-8",
+  "name": "**Perennial, Rust client**",
+  "version": "0.10.0, engine babc7e4f08",
+  "round": 2,
+  "counts": true,
+  "rate": 316.69,
+  "worker_cpu_ms": 0.3685,
+  "server_cpu_ms": 1.3662,
+  "server_cpu_ms_by_server": {
+   "postgres": 1.3662
+  },
+  "worker_pss_median_mib": 60.8,
+  "worker_pss_peak_mib": 62.0,
+  "server_pss_median_mib": 400.5,
+  "server_pss_peak_mib_by_server": {
+   "postgres": 427.1
+  },
+  "memory_samples": 30,
+  "sampler_cpus": 0.078
+ },
+ {
+  "session": "2027-01-01 23:37 UTC",
+  "chart": "inline-8",
+  "name": "**Perennial, Rust client**",
+  "version": "0.10.0, engine babc7e4f08",
+  "round": 3,
+  "counts": true,
+  "rate": 317.67,
+  "worker_cpu_ms": 0.3694,
+  "server_cpu_ms": 1.3664,
+  "server_cpu_ms_by_server": {
+   "postgres": 1.3664
+  },
+  "worker_pss_median_mib": 60.8,
+  "worker_pss_peak_mib": 61.3,
+  "server_pss_median_mib": 401.7,
+  "server_pss_peak_mib_by_server": {
+   "postgres": 433.7
+  },
+  "memory_samples": 30,
+  "sampler_cpus": 0.078
+ },
+ {
+  "session": "2027-01-01 23:37 UTC",
+  "chart": "inline-96",
+  "name": "**Perennial, Rust client**",
+  "version": "0.10.0, engine babc7e4f08",
+  "round": 1,
+  "counts": true,
+  "rate": 345.78,
+  "worker_cpu_ms": 0.3684,
+  "server_cpu_ms": 1.5178,
+  "server_cpu_ms_by_server": {
+   "postgres": 1.5178
+  },
+  "worker_pss_median_mib": 85.9,
+  "worker_pss_peak_mib": 87.9,
+  "server_pss_median_mib": 696.1,
+  "server_pss_peak_mib_by_server": {
+   "postgres": 753.6
+  },
+  "memory_samples": 30,
+  "sampler_cpus": 0.179
+ },
+ {
+  "session": "2027-01-01 23:37 UTC",
+  "chart": "inline-96",
+  "name": "**Perennial, Rust client**",
+  "version": "0.10.0, engine babc7e4f08",
+  "round": 2,
+  "counts": true,
+  "rate": 344.63,
+  "worker_cpu_ms": 0.3742,
+  "server_cpu_ms": 1.5207,
+  "server_cpu_ms_by_server": {
+   "postgres": 1.5207
+  },
+  "worker_pss_median_mib": 88.2,
+  "worker_pss_peak_mib": 91.4,
+  "server_pss_median_mib": 696.7,
+  "server_pss_peak_mib_by_server": {
+   "postgres": 758.2
+  },
+  "memory_samples": 30,
+  "sampler_cpus": 0.179
+ },
+ {
+  "session": "2027-01-01 23:37 UTC",
+  "chart": "inline-96",
+  "name": "**Perennial, Rust client**",
+  "version": "0.10.0, engine babc7e4f08",
+  "round": 3,
+  "counts": true,
+  "rate": 343.69,
+  "worker_cpu_ms": 0.3679,
+  "server_cpu_ms": 1.5163,
+  "server_cpu_ms_by_server": {
+   "postgres": 1.5163
+  },
+  "worker_pss_median_mib": 88.3,
+  "worker_pss_peak_mib": 89.8,
+  "server_pss_median_mib": 729.7,
+  "server_pss_peak_mib_by_server": {
+   "postgres": 787.9
+  },
+  "memory_samples": 30,
+  "sampler_cpus": 0.188
+ },
+ {
+  "session": "2027-01-01 23:37 UTC",
+  "chart": "dispatched-8",
+  "name": "**Perennial, Rust client**",
+  "version": "0.10.0, engine babc7e4f08",
+  "round": 1,
+  "counts": true,
+  "rate": 73.79,
+  "worker_cpu_ms": 2.0689,
+  "server_cpu_ms": 5.5459,
+  "server_cpu_ms_by_server": {
+   "postgres": 5.5459
+  },
+  "worker_pss_median_mib": 65.0,
+  "worker_pss_peak_mib": 66.3,
+  "server_pss_median_mib": 395.3,
+  "server_pss_peak_mib_by_server": {
+   "postgres": 440.3
+  },
+  "memory_samples": 30,
+  "sampler_cpus": 0.068
+ },
+ {
+  "session": "2027-01-01 23:37 UTC",
+  "chart": "dispatched-8",
+  "name": "**Perennial, Rust client**",
+  "version": "0.10.0, engine babc7e4f08",
+  "round": 2,
+  "counts": true,
+  "rate": 73.2,
+  "worker_cpu_ms": 2.0799,
+  "server_cpu_ms": 5.5976,
+  "server_cpu_ms_by_server": {
+   "postgres": 5.5976
+  },
+  "worker_pss_median_mib": 66.0,
+  "worker_pss_peak_mib": 66.9,
+  "server_pss_median_mib": 404.8,
+  "server_pss_peak_mib_by_server": {
+   "postgres": 451.4
+  },
+  "memory_samples": 30,
+  "sampler_cpus": 0.068
+ },
+ {
+  "session": "2027-01-01 23:37 UTC",
+  "chart": "dispatched-8",
+  "name": "**Perennial, Rust client**",
+  "version": "0.10.0, engine babc7e4f08",
+  "round": 3,
+  "counts": true,
+  "rate": 73.42,
+  "worker_cpu_ms": 2.0627,
+  "server_cpu_ms": 5.587,
+  "server_cpu_ms_by_server": {
+   "postgres": 5.587
+  },
+  "worker_pss_median_mib": 64.8,
+  "worker_pss_peak_mib": 65.3,
+  "server_pss_median_mib": 393.6,
+  "server_pss_peak_mib_by_server": {
+   "postgres": 430.1
+  },
+  "memory_samples": 30,
+  "sampler_cpus": 0.066
+ },
+ {
+  "session": "2027-01-01 23:37 UTC",
+  "chart": "dispatched-96",
+  "name": "**Perennial, Rust client**",
+  "version": "0.10.0, engine babc7e4f08",
+  "round": 1,
+  "counts": true,
+  "rate": 128.8,
+  "worker_cpu_ms": 1.7423,
+  "server_cpu_ms": 4.0708,
+  "server_cpu_ms_by_server": {
+   "postgres": 4.0708
+  },
+  "worker_pss_median_mib": 105.7,
+  "worker_pss_peak_mib": 109.7,
+  "server_pss_median_mib": 649.9,
+  "server_pss_peak_mib_by_server": {
+   "postgres": 774.4
+  },
+  "memory_samples": 30,
+  "sampler_cpus": 0.141
+ },
+ {
+  "session": "2027-01-01 23:37 UTC",
+  "chart": "dispatched-96",
+  "name": "**Perennial, Rust client**",
+  "version": "0.10.0, engine babc7e4f08",
+  "round": 2,
+  "counts": true,
+  "rate": 138.0,
+  "worker_cpu_ms": 1.742,
+  "server_cpu_ms": 3.9968,
+  "server_cpu_ms_by_server": {
+   "postgres": 3.9968
+  },
+  "worker_pss_median_mib": 107.2,
+  "worker_pss_peak_mib": 110.0,
+  "server_pss_median_mib": 679.4,
+  "server_pss_peak_mib_by_server": {
+   "postgres": 795.1
+  },
+  "memory_samples": 30,
+  "sampler_cpus": 0.151
+ },
+ {
+  "session": "2027-01-01 23:37 UTC",
+  "chart": "dispatched-96",
+  "name": "**Perennial, Rust client**",
+  "version": "0.10.0, engine babc7e4f08",
+  "round": 3,
+  "counts": true,
+  "rate": 131.79,
+  "worker_cpu_ms": 1.7417,
+  "server_cpu_ms": 4.0093,
+  "server_cpu_ms_by_server": {
+   "postgres": 4.0093
+  },
+  "worker_pss_median_mib": 105.2,
+  "worker_pss_peak_mib": 108.4,
+  "server_pss_median_mib": 650.0,
+  "server_pss_peak_mib_by_server": {
+   "postgres": 736.5
+  },
+  "memory_samples": 30,
+  "sampler_cpus": 0.143
+ },
+ {
+  "session": "2027-01-01 23:37 UTC",
+  "chart": "inline-8",
+  "name": "**Perennial, TypeScript client (Bun)**",
+  "version": "0.10.0, engine babc7e4f08",
+  "round": 1,
+  "counts": true,
+  "rate": 291.43,
+  "worker_cpu_ms": 0.7005,
+  "server_cpu_ms": 1.4172,
+  "server_cpu_ms_by_server": {
+   "postgres": 1.4172
+  },
+  "worker_pss_median_mib": 454.2,
+  "worker_pss_peak_mib": 471.9,
+  "server_pss_median_mib": 408.3,
+  "server_pss_peak_mib_by_server": {
+   "postgres": 436.8
+  },
+  "memory_samples": 30,
+  "sampler_cpus": 0.098
+ },
+ {
+  "session": "2027-01-01 23:37 UTC",
+  "chart": "inline-8",
+  "name": "**Perennial, TypeScript client (Bun)**",
+  "version": "0.10.0, engine babc7e4f08",
+  "round": 2,
+  "counts": true,
+  "rate": 290.43,
+  "worker_cpu_ms": 0.705,
+  "server_cpu_ms": 1.4268,
+  "server_cpu_ms_by_server": {
+   "postgres": 1.4268
+  },
+  "worker_pss_median_mib": 451.0,
+  "worker_pss_peak_mib": 477.5,
+  "server_pss_median_mib": 408.2,
+  "server_pss_peak_mib_by_server": {
+   "postgres": 439.1
+  },
+  "memory_samples": 30,
+  "sampler_cpus": 0.096
+ },
+ {
+  "session": "2027-01-01 23:37 UTC",
+  "chart": "inline-8",
+  "name": "**Perennial, TypeScript client (Bun)**",
+  "version": "0.10.0, engine babc7e4f08",
+  "round": 3,
+  "counts": true,
+  "rate": 283.68,
+  "worker_cpu_ms": 0.7193,
+  "server_cpu_ms": 1.4716,
+  "server_cpu_ms_by_server": {
+   "postgres": 1.4716
+  },
+  "worker_pss_median_mib": 447.1,
+  "worker_pss_peak_mib": 483.3,
+  "server_pss_median_mib": 399.6,
+  "server_pss_peak_mib_by_server": {
+   "postgres": 439.4
+  },
+  "memory_samples": 30,
+  "sampler_cpus": 0.097
+ },
+ {
+  "session": "2027-01-01 23:37 UTC",
+  "chart": "inline-96",
+  "name": "**Perennial, TypeScript client (Bun)**",
+  "version": "0.10.0, engine babc7e4f08",
+  "round": 1,
+  "counts": true,
+  "rate": 335.12,
+  "worker_cpu_ms": 0.6471,
+  "server_cpu_ms": 1.5813,
+  "server_cpu_ms_by_server": {
+   "postgres": 1.5813
+  },
+  "worker_pss_median_mib": 489.2,
+  "worker_pss_peak_mib": 510.3,
+  "server_pss_median_mib": 679.8,
+  "server_pss_peak_mib_by_server": {
+   "postgres": 733.6
+  },
+  "memory_samples": 30,
+  "sampler_cpus": 0.21
+ },
+ {
+  "session": "2027-01-01 23:37 UTC",
+  "chart": "inline-96",
+  "name": "**Perennial, TypeScript client (Bun)**",
+  "version": "0.10.0, engine babc7e4f08",
+  "round": 2,
+  "counts": true,
+  "rate": 339.54,
+  "worker_cpu_ms": 0.6459,
+  "server_cpu_ms": 1.5594,
+  "server_cpu_ms_by_server": {
+   "postgres": 1.5594
+  },
+  "worker_pss_median_mib": 502.6,
+  "worker_pss_peak_mib": 524.1,
+  "server_pss_median_mib": 685.5,
+  "server_pss_peak_mib_by_server": {
+   "postgres": 736.6
+  },
+  "memory_samples": 30,
+  "sampler_cpus": 0.215
+ },
+ {
+  "session": "2027-01-01 23:37 UTC",
+  "chart": "inline-96",
+  "name": "**Perennial, TypeScript client (Bun)**",
+  "version": "0.10.0, engine babc7e4f08",
+  "round": 3,
+  "counts": true,
+  "rate": 346.17,
+  "worker_cpu_ms": 0.6425,
+  "server_cpu_ms": 1.5243,
+  "server_cpu_ms_by_server": {
+   "postgres": 1.5243
+  },
+  "worker_pss_median_mib": 487.2,
+  "worker_pss_peak_mib": 511.0,
+  "server_pss_median_mib": 691.6,
+  "server_pss_peak_mib_by_server": {
+   "postgres": 745.9
+  },
+  "memory_samples": 30,
+  "sampler_cpus": 0.212
+ },
+ {
+  "session": "2027-01-01 23:37 UTC",
+  "chart": "dispatched-8",
+  "name": "**Perennial, TypeScript client (Bun)**",
+  "version": "0.10.0, engine babc7e4f08",
+  "round": 1,
+  "counts": true,
+  "rate": 70.41,
+  "worker_cpu_ms": 2.9954,
+  "server_cpu_ms": 5.796,
+  "server_cpu_ms_by_server": {
+   "postgres": 5.796
+  },
+  "worker_pss_median_mib": 390.2,
+  "worker_pss_peak_mib": 396.5,
+  "server_pss_median_mib": 402.2,
+  "server_pss_peak_mib_by_server": {
+   "postgres": 453.1
+  },
+  "memory_samples": 30,
+  "sampler_cpus": 0.079
+ },
+ {
+  "session": "2027-01-01 23:37 UTC",
+  "chart": "dispatched-8",
+  "name": "**Perennial, TypeScript client (Bun)**",
+  "version": "0.10.0, engine babc7e4f08",
+  "round": 2,
+  "counts": true,
+  "rate": 71.31,
+  "worker_cpu_ms": 2.9564,
+  "server_cpu_ms": 5.7817,
+  "server_cpu_ms_by_server": {
+   "postgres": 5.7817
+  },
+  "worker_pss_median_mib": 392.0,
+  "worker_pss_peak_mib": 397.3,
+  "server_pss_median_mib": 393.2,
+  "server_pss_peak_mib_by_server": {
+   "postgres": 440.1
+  },
+  "memory_samples": 30,
+  "sampler_cpus": 0.079
+ },
+ {
+  "session": "2027-01-01 23:37 UTC",
+  "chart": "dispatched-8",
+  "name": "**Perennial, TypeScript client (Bun)**",
+  "version": "0.10.0, engine babc7e4f08",
+  "round": 3,
+  "counts": true,
+  "rate": 71.14,
+  "worker_cpu_ms": 3.0446,
+  "server_cpu_ms": 5.7547,
+  "server_cpu_ms_by_server": {
+   "postgres": 5.7547
+  },
+  "worker_pss_median_mib": 392.6,
+  "worker_pss_peak_mib": 398.7,
+  "server_pss_median_mib": 393.0,
+  "server_pss_peak_mib_by_server": {
+   "postgres": 442.6
+  },
+  "memory_samples": 30,
+  "sampler_cpus": 0.08
+ },
+ {
+  "session": "2027-01-01 23:37 UTC",
+  "chart": "dispatched-96",
+  "name": "**Perennial, TypeScript client (Bun)**",
+  "version": "0.10.0, engine babc7e4f08",
+  "round": 1,
+  "counts": true,
+  "rate": 133.58,
+  "worker_cpu_ms": 2.5398,
+  "server_cpu_ms": 4.1135,
+  "server_cpu_ms_by_server": {
+   "postgres": 4.1135
+  },
+  "worker_pss_median_mib": 600.3,
+  "worker_pss_peak_mib": 628.3,
+  "server_pss_median_mib": 711.0,
+  "server_pss_peak_mib_by_server": {
+   "postgres": 782.1
+  },
+  "memory_samples": 30,
+  "sampler_cpus": 0.175
+ },
+ {
+  "session": "2027-01-01 23:37 UTC",
+  "chart": "dispatched-96",
+  "name": "**Perennial, TypeScript client (Bun)**",
+  "version": "0.10.0, engine babc7e4f08",
+  "round": 2,
+  "counts": true,
+  "rate": 133.96,
+  "worker_cpu_ms": 2.5529,
+  "server_cpu_ms": 4.1125,
+  "server_cpu_ms_by_server": {
+   "postgres": 4.1125
+  },
+  "worker_pss_median_mib": 667.5,
+  "worker_pss_peak_mib": 694.5,
+  "server_pss_median_mib": 701.8,
+  "server_pss_peak_mib_by_server": {
+   "postgres": 799.9
+  },
+  "memory_samples": 30,
+  "sampler_cpus": 0.182
+ },
+ {
+  "session": "2027-01-01 23:37 UTC",
+  "chart": "dispatched-96",
+  "name": "**Perennial, TypeScript client (Bun)**",
+  "version": "0.10.0, engine babc7e4f08",
+  "round": 3,
+  "counts": true,
+  "rate": 128.82,
+  "worker_cpu_ms": 2.5294,
+  "server_cpu_ms": 4.0973,
+  "server_cpu_ms_by_server": {
+   "postgres": 4.0973
+  },
+  "worker_pss_median_mib": 655.9,
+  "worker_pss_peak_mib": 687.9,
+  "server_pss_median_mib": 649.7,
+  "server_pss_peak_mib_by_server": {
+   "postgres": 774.6
+  },
+  "memory_samples": 30,
+  "sampler_cpus": 0.165
+ },
+ {
+  "session": "2027-01-02 00:51 UTC",
+  "chart": "mixed-io-and-cpu",
+  "name": "**Perennial, Python client**",
+  "version": "0.10.0@babc7e4f08",
+  "round": 1,
+  "counts": true,
+  "rate": 959.91,
+  "worker_cpu_ms": 17.5036,
+  "server_cpu_ms": 0.7924,
+  "server_cpu_ms_by_server": {
+   "broker": 0.7924
+  },
+  "worker_pss_median_mib": 343.2,
+  "worker_pss_peak_mib": 343.4,
+  "server_pss_median_mib": 164.5,
+  "server_pss_peak_mib_by_server": {
+   "broker": 169.1
+  },
+  "memory_samples": 176,
+  "sampler_cpus": 0.145
+ },
+ {
+  "session": "2027-01-02 00:51 UTC",
+  "chart": "mixed-io-and-cpu",
+  "name": "**Perennial, Python client**",
+  "version": "0.10.0@babc7e4f08",
+  "round": 2,
+  "counts": true,
+  "rate": 961.0,
+  "worker_cpu_ms": 17.5616,
+  "server_cpu_ms": 0.8238,
+  "server_cpu_ms_by_server": {
+   "broker": 0.8238
+  },
+  "worker_pss_median_mib": 343.2,
+  "worker_pss_peak_mib": 343.4,
+  "server_pss_median_mib": 175.5,
+  "server_pss_peak_mib_by_server": {
+   "broker": 180.2
+  },
+  "memory_samples": 177,
+  "sampler_cpus": 0.152
+ },
+ {
+  "session": "2027-01-02 00:51 UTC",
+  "chart": "mixed-io-and-cpu",
+  "name": "**Perennial, Python client**",
+  "version": "0.10.0@babc7e4f08",
+  "round": 3,
+  "counts": true,
+  "rate": 960.32,
+  "worker_cpu_ms": 17.5419,
+  "server_cpu_ms": 0.806,
+  "server_cpu_ms_by_server": {
+   "broker": 0.806
+  },
+  "worker_pss_median_mib": 342.0,
+  "worker_pss_peak_mib": 342.2,
+  "server_pss_median_mib": 166.4,
+  "server_pss_peak_mib_by_server": {
+   "broker": 179.9
+  },
+  "memory_samples": 177,
+  "sampler_cpus": 0.15
+ },
+ {
+  "session": "2027-01-02 00:51 UTC",
+  "chart": "no-work-1-per-process",
+  "name": "**Perennial, Python client**",
+  "version": "0.10.0@babc7e4f08",
+  "round": 1,
+  "counts": true,
+  "rate": 7027.33,
+  "worker_cpu_ms": 0.501,
+  "server_cpu_ms": 0.4222,
+  "server_cpu_ms_by_server": {
+   "broker": 0.4222
+  },
+  "worker_pss_median_mib": 305.6,
+  "worker_pss_peak_mib": 306.7,
+  "server_pss_median_mib": 139.0,
+  "server_pss_peak_mib_by_server": {
+   "broker": 144.6
+  },
+  "memory_samples": 11,
+  "sampler_cpus": 0.107
+ },
+ {
+  "session": "2027-01-02 00:51 UTC",
+  "chart": "no-work-1-per-process",
+  "name": "**Perennial, Python client**",
+  "version": "0.10.0@babc7e4f08",
+  "round": 2,
+  "counts": true,
+  "rate": 6905.15,
+  "worker_cpu_ms": 0.5047,
+  "server_cpu_ms": 0.4149,
+  "server_cpu_ms_by_server": {
+   "broker": 0.4149
+  },
+  "worker_pss_median_mib": 305.6,
+  "worker_pss_peak_mib": 306.6,
+  "server_pss_median_mib": 138.2,
+  "server_pss_peak_mib_by_server": {
+   "broker": 144.4
+  },
+  "memory_samples": 12,
+  "sampler_cpus": 0.113
+ },
+ {
+  "session": "2027-01-02 00:51 UTC",
+  "chart": "no-work-1-per-process",
+  "name": "**Perennial, Python client**",
+  "version": "0.10.0@babc7e4f08",
+  "round": 3,
+  "counts": true,
+  "rate": 6852.5,
+  "worker_cpu_ms": 0.5017,
+  "server_cpu_ms": 0.4199,
+  "server_cpu_ms_by_server": {
+   "broker": 0.4199
+  },
+  "worker_pss_median_mib": 306.1,
+  "worker_pss_peak_mib": 307.1,
+  "server_pss_median_mib": 139.8,
+  "server_pss_peak_mib_by_server": {
+   "broker": 144.3
+  },
+  "memory_samples": 11,
+  "sampler_cpus": 0.108
+ },
+ {
+  "session": "2027-01-02 00:51 UTC",
+  "chart": "no-work-100-per-process",
+  "name": "**Perennial, Python client**",
+  "version": "0.10.0@babc7e4f08",
+  "round": 1,
+  "counts": true,
+  "rate": 22218.72,
+  "worker_cpu_ms": 0.1352,
+  "server_cpu_ms": 0.1426,
+  "server_cpu_ms_by_server": {
+   "broker": 0.1426
+  },
+  "worker_pss_median_mib": 347.8,
+  "worker_pss_peak_mib": 348.8,
+  "server_pss_median_mib": 159.2,
+  "server_pss_peak_mib_by_server": {
+   "broker": 168.6
+  },
+  "memory_samples": 4,
+  "sampler_cpus": 0.105
+ },
+ {
+  "session": "2027-01-02 00:51 UTC",
+  "chart": "no-work-100-per-process",
+  "name": "**Perennial, Python client**",
+  "version": "0.10.0@babc7e4f08",
+  "round": 2,
+  "counts": true,
+  "rate": 21606.47,
+  "worker_cpu_ms": 0.1301,
+  "server_cpu_ms": 0.1357,
+  "server_cpu_ms_by_server": {
+   "broker": 0.1357
+  },
+  "worker_pss_median_mib": 357.6,
+  "worker_pss_peak_mib": 358.6,
+  "server_pss_median_mib": 159.2,
+  "server_pss_peak_mib_by_server": {
+   "broker": 169.5
+  },
+  "memory_samples": 4,
+  "sampler_cpus": 0.104
+ },
+ {
+  "session": "2027-01-02 00:51 UTC",
+  "chart": "no-work-100-per-process",
+  "name": "**Perennial, Python client**",
+  "version": "0.10.0@babc7e4f08",
+  "round": 3,
+  "counts": true,
+  "rate": 21505.2,
+  "worker_cpu_ms": 0.1322,
+  "server_cpu_ms": 0.1374,
+  "server_cpu_ms_by_server": {
+   "broker": 0.1374
+  },
+  "worker_pss_median_mib": 346.5,
+  "worker_pss_peak_mib": 350.5,
+  "server_pss_median_mib": 159.8,
+  "server_pss_peak_mib_by_server": {
+   "broker": 169.3
+  },
+  "memory_samples": 4,
+  "sampler_cpus": 0.101
+ },
+ {
+  "session": "2027-01-02 00:51 UTC",
+  "chart": "mixed-io-and-cpu",
+  "name": "**Perennial, Rust client**",
+  "version": "0.10.0@babc7e4f08",
+  "round": 1,
+  "counts": true,
+  "rate": 949.71,
+  "worker_cpu_ms": 10.4653,
+  "server_cpu_ms": 0.492,
+  "server_cpu_ms_by_server": {
+   "broker": 0.492
+  },
+  "worker_pss_median_mib": 69.7,
+  "worker_pss_peak_mib": 71.6,
+  "server_pss_median_mib": 165.0,
+  "server_pss_peak_mib_by_server": {
+   "broker": 178.6
+  },
+  "memory_samples": 106,
+  "sampler_cpus": 0.091
+ },
+ {
+  "session": "2027-01-02 00:51 UTC",
+  "chart": "mixed-io-and-cpu",
+  "name": "**Perennial, Rust client**",
+  "version": "0.10.0@babc7e4f08",
+  "round": 2,
+  "counts": true,
+  "rate": 955.63,
+  "worker_cpu_ms": 10.4777,
+  "server_cpu_ms": 0.5101,
+  "server_cpu_ms_by_server": {
+   "broker": 0.5101
+  },
+  "worker_pss_median_mib": 68.8,
+  "worker_pss_peak_mib": 70.6,
+  "server_pss_median_mib": 172.6,
+  "server_pss_peak_mib_by_server": {
+   "broker": 177.3
+  },
+  "memory_samples": 106,
+  "sampler_cpus": 0.093
+ },
+ {
+  "session": "2027-01-02 00:51 UTC",
+  "chart": "mixed-io-and-cpu",
+  "name": "**Perennial, Rust client**",
+  "version": "0.10.0@babc7e4f08",
+  "round": 3,
+  "counts": true,
+  "rate": 952.65,
+  "worker_cpu_ms": 10.559,
+  "server_cpu_ms": 0.5263,
+  "server_cpu_ms_by_server": {
+   "broker": 0.5263
+  },
+  "worker_pss_median_mib": 69.7,
+  "worker_pss_peak_mib": 70.5,
+  "server_pss_median_mib": 174.2,
+  "server_pss_peak_mib_by_server": {
+   "broker": 177.2
+  },
+  "memory_samples": 108,
+  "sampler_cpus": 0.093
+ },
+ {
+  "session": "2027-01-02 00:51 UTC",
+  "chart": "no-work-1-per-process",
+  "name": "**Perennial, Rust client**",
+  "version": "0.10.0@babc7e4f08",
+  "round": 1,
+  "counts": true,
+  "rate": 8821.96,
+  "worker_cpu_ms": 0.2294,
+  "server_cpu_ms": 0.3516,
+  "server_cpu_ms_by_server": {
+   "broker": 0.3516
+  },
+  "worker_pss_median_mib": 44.0,
+  "worker_pss_peak_mib": 44.1,
+  "server_pss_median_mib": 138.3,
+  "server_pss_peak_mib_by_server": {
+   "broker": 144.2
+  },
+  "memory_samples": 9,
+  "sampler_cpus": 0.074
+ },
+ {
+  "session": "2027-01-02 00:51 UTC",
+  "chart": "no-work-1-per-process",
+  "name": "**Perennial, Rust client**",
+  "version": "0.10.0@babc7e4f08",
+  "round": 2,
+  "counts": true,
+  "rate": 8724.52,
+  "worker_cpu_ms": 0.2312,
+  "server_cpu_ms": 0.3526,
+  "server_cpu_ms_by_server": {
+   "broker": 0.3526
+  },
+  "worker_pss_median_mib": 44.1,
+  "worker_pss_peak_mib": 44.4,
+  "server_pss_median_mib": 140.3,
+  "server_pss_peak_mib_by_server": {
+   "broker": 144.7
+  },
+  "memory_samples": 9,
+  "sampler_cpus": 0.075
+ },
+ {
+  "session": "2027-01-02 00:51 UTC",
+  "chart": "no-work-1-per-process",
+  "name": "**Perennial, Rust client**",
+  "version": "0.10.0@babc7e4f08",
+  "round": 3,
+  "counts": true,
+  "rate": 8754.27,
+  "worker_cpu_ms": 0.2261,
+  "server_cpu_ms": 0.3422,
+  "server_cpu_ms_by_server": {
+   "broker": 0.3422
+  },
+  "worker_pss_median_mib": 44.0,
+  "worker_pss_peak_mib": 44.3,
+  "server_pss_median_mib": 140.0,
+  "server_pss_peak_mib_by_server": {
+   "broker": 144.5
+  },
+  "memory_samples": 9,
+  "sampler_cpus": 0.073
+ },
+ {
+  "session": "2027-01-02 00:51 UTC",
+  "chart": "no-work-100-per-process",
+  "name": "**Perennial, Rust client**",
+  "version": "0.10.0@babc7e4f08",
+  "round": 1,
+  "counts": true,
+  "rate": 20505.79,
+  "worker_cpu_ms": 0.1013,
+  "server_cpu_ms": 0.1461,
+  "server_cpu_ms_by_server": {
+   "broker": 0.1461
+  },
+  "worker_pss_median_mib": 88.4,
+  "worker_pss_peak_mib": 89.3,
+  "server_pss_median_mib": 159.1,
+  "server_pss_peak_mib_by_server": {
+   "broker": 168.8
+  },
+  "memory_samples": 4,
+  "sampler_cpus": 0.101
+ },
+ {
+  "session": "2027-01-02 00:51 UTC",
+  "chart": "no-work-100-per-process",
+  "name": "**Perennial, Rust client**",
+  "version": "0.10.0@babc7e4f08",
+  "round": 2,
+  "counts": true,
+  "rate": 21779.47,
+  "worker_cpu_ms": 0.0933,
+  "server_cpu_ms": 0.1398,
+  "server_cpu_ms_by_server": {
+   "broker": 0.1398
+  },
+  "worker_pss_median_mib": 98.9,
+  "worker_pss_peak_mib": 100.4,
+  "server_pss_median_mib": 160.6,
+  "server_pss_peak_mib_by_server": {
+   "broker": 170.7
+  },
+  "memory_samples": 4,
+  "sampler_cpus": 0.106
+ },
+ {
+  "session": "2027-01-02 00:51 UTC",
+  "chart": "no-work-100-per-process",
+  "name": "**Perennial, Rust client**",
+  "version": "0.10.0@babc7e4f08",
+  "round": 3,
+  "counts": true,
+  "rate": 21433.04,
+  "worker_cpu_ms": 0.09,
+  "server_cpu_ms": 0.1272,
+  "server_cpu_ms_by_server": {
+   "broker": 0.1272
+  },
+  "worker_pss_median_mib": 93.8,
+  "worker_pss_peak_mib": 94.6,
+  "server_pss_median_mib": 160.1,
+  "server_pss_peak_mib_by_server": {
+   "broker": 170.1
+  },
+  "memory_samples": 4,
+  "sampler_cpus": 0.103
+ },
+ {
+  "session": "2027-01-02 00:51 UTC",
+  "chart": "mixed-io-and-cpu",
+  "name": "**Perennial, TypeScript client (Bun)**",
+  "version": "0.10.0@babc7e4f08",
+  "round": 1,
+  "counts": true,
+  "rate": 982.49,
+  "worker_cpu_ms": 10.4685,
+  "server_cpu_ms": 0.5819,
+  "server_cpu_ms_by_server": {
+   "broker": 0.5819
+  },
+  "worker_pss_median_mib": 325.6,
+  "worker_pss_peak_mib": 347.3,
+  "server_pss_median_mib": 154.4,
+  "server_pss_peak_mib_by_server": {
+   "broker": 159.0
+  },
+  "memory_samples": 105,
+  "sampler_cpus": 0.149
+ },
+ {
+  "session": "2027-01-02 00:51 UTC",
+  "chart": "mixed-io-and-cpu",
+  "name": "**Perennial, TypeScript client (Bun)**",
+  "version": "0.10.0@babc7e4f08",
+  "round": 2,
+  "counts": true,
+  "rate": 979.82,
+  "worker_cpu_ms": 10.4794,
+  "server_cpu_ms": 0.5764,
+  "server_cpu_ms_by_server": {
+   "broker": 0.5764
+  },
+  "worker_pss_median_mib": 331.2,
+  "worker_pss_peak_mib": 341.1,
+  "server_pss_median_mib": 173.5,
+  "server_pss_peak_mib_by_server": {
+   "broker": 176.9
+  },
+  "memory_samples": 106,
+  "sampler_cpus": 0.151
+ },
+ {
+  "session": "2027-01-02 00:51 UTC",
+  "chart": "mixed-io-and-cpu",
+  "name": "**Perennial, TypeScript client (Bun)**",
+  "version": "0.10.0@babc7e4f08",
+  "round": 3,
+  "counts": true,
+  "rate": 985.01,
+  "worker_cpu_ms": 10.4769,
+  "server_cpu_ms": 0.5935,
+  "server_cpu_ms_by_server": {
+   "broker": 0.5935
+  },
+  "worker_pss_median_mib": 327.2,
+  "worker_pss_peak_mib": 342.6,
+  "server_pss_median_mib": 170.9,
+  "server_pss_peak_mib_by_server": {
+   "broker": 174.9
+  },
+  "memory_samples": 106,
+  "sampler_cpus": 0.155
+ },
+ {
+  "session": "2027-01-02 00:51 UTC",
+  "chart": "no-work-1-per-process",
+  "name": "**Perennial, TypeScript client (Bun)**",
+  "version": "0.10.0@babc7e4f08",
+  "round": 1,
+  "counts": true,
+  "rate": 5725.8,
+  "worker_cpu_ms": 0.8131,
+  "server_cpu_ms": 0.5053,
+  "server_cpu_ms_by_server": {
+   "broker": 0.5053
+  },
+  "worker_pss_median_mib": 291.2,
+  "worker_pss_peak_mib": 316.4,
+  "server_pss_median_mib": 139.8,
+  "server_pss_peak_mib_by_server": {
+   "broker": 144.2
+  },
+  "memory_samples": 14,
+  "sampler_cpus": 0.137
+ },
+ {
+  "session": "2027-01-02 00:51 UTC",
+  "chart": "no-work-1-per-process",
+  "name": "**Perennial, TypeScript client (Bun)**",
+  "version": "0.10.0@babc7e4f08",
+  "round": 2,
+  "counts": true,
+  "rate": 5760.64,
+  "worker_cpu_ms": 0.8075,
+  "server_cpu_ms": 0.4995,
+  "server_cpu_ms_by_server": {
+   "broker": 0.4995
+  },
+  "worker_pss_median_mib": 292.8,
+  "worker_pss_peak_mib": 321.4,
+  "server_pss_median_mib": 140.0,
+  "server_pss_peak_mib_by_server": {
+   "broker": 144.5
+  },
+  "memory_samples": 14,
+  "sampler_cpus": 0.133
+ },
+ {
+  "session": "2027-01-02 00:51 UTC",
+  "chart": "no-work-1-per-process",
+  "name": "**Perennial, TypeScript client (Bun)**",
+  "version": "0.10.0@babc7e4f08",
+  "round": 3,
+  "counts": true,
+  "rate": 5717.24,
+  "worker_cpu_ms": 0.8184,
+  "server_cpu_ms": 0.5184,
+  "server_cpu_ms_by_server": {
+   "broker": 0.5184
+  },
+  "worker_pss_median_mib": 293.5,
+  "worker_pss_peak_mib": 321.5,
+  "server_pss_median_mib": 140.0,
+  "server_pss_peak_mib_by_server": {
+   "broker": 144.4
+  },
+  "memory_samples": 14,
+  "sampler_cpus": 0.135
+ },
+ {
+  "session": "2027-01-02 00:51 UTC",
+  "chart": "no-work-100-per-process",
+  "name": "**Perennial, TypeScript client (Bun)**",
+  "version": "0.10.0@babc7e4f08",
+  "round": 1,
+  "counts": true,
+  "rate": 20893.36,
+  "worker_cpu_ms": 0.206,
+  "server_cpu_ms": 0.1536,
+  "server_cpu_ms_by_server": {
+   "broker": 0.1536
+  },
+  "worker_pss_median_mib": 394.0,
+  "worker_pss_peak_mib": 406.4,
+  "server_pss_median_mib": 158.9,
+  "server_pss_peak_mib_by_server": {
+   "broker": 169.2
+  },
+  "memory_samples": 4,
+  "sampler_cpus": 0.142
+ },
+ {
+  "session": "2027-01-02 00:51 UTC",
+  "chart": "no-work-100-per-process",
+  "name": "**Perennial, TypeScript client (Bun)**",
+  "version": "0.10.0@babc7e4f08",
+  "round": 2,
+  "counts": true,
+  "rate": 21182.94,
+  "worker_cpu_ms": 0.2048,
+  "server_cpu_ms": 0.1498,
+  "server_cpu_ms_by_server": {
+   "broker": 0.1498
+  },
+  "worker_pss_median_mib": 389.0,
+  "worker_pss_peak_mib": 403.6,
+  "server_pss_median_mib": 156.7,
+  "server_pss_peak_mib_by_server": {
+   "broker": 166.8
+  },
+  "memory_samples": 4,
+  "sampler_cpus": 0.136
+ },
+ {
+  "session": "2027-01-02 00:51 UTC",
+  "chart": "no-work-100-per-process",
+  "name": "**Perennial, TypeScript client (Bun)**",
+  "version": "0.10.0@babc7e4f08",
+  "round": 3,
+  "counts": true,
+  "rate": 21347.33,
+  "worker_cpu_ms": 0.199,
+  "server_cpu_ms": 0.1484,
+  "server_cpu_ms_by_server": {
+   "broker": 0.1484
+  },
+  "worker_pss_median_mib": 401.7,
+  "worker_pss_peak_mib": 413.3,
+  "server_pss_median_mib": 160.4,
+  "server_pss_peak_mib_by_server": {
+   "broker": 169.4
+  },
+  "memory_samples": 4,
+  "sampler_cpus": 0.143
+ }
+]

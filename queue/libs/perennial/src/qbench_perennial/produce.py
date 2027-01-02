@@ -1,4 +1,4 @@
-"""Producer for perennial 0.9.0: one `send` per job, one after the other, to the task of the kind and mode of the cell."""
+"""Producer for perennial 0.10.0: one `send` per job, one after the other, to the task of the kind and mode of the cell."""
 
 import os
 import sys

@@ -3,14 +3,14 @@
   "private": true,
   "type": "module",
   "dependencies": {
-    "perennial-engine": "file:./packages/perennial-engine-0.9.0.tgz",
-    "perennial-engine-linux-x64-gnu": "file:./packages/perennial-engine-linux-x64-gnu-0.9.0.tgz"
+    "perennial-engine": "file:./packages/perennial-engine-0.10.0.tgz",
+    "perennial-engine-linux-x64-gnu": "file:./packages/perennial-engine-linux-x64-gnu-0.10.0.tgz"
   },
   "devDependencies": {
     "@types/bun": "1.4.4",
     "typescript": "6.0.3"
   },
   "overrides": {
-    "perennial-engine-linux-x64-gnu": "file:./packages/perennial-engine-linux-x64-gnu-0.9.0.tgz"
+    "perennial-engine-linux-x64-gnu": "file:./packages/perennial-engine-linux-x64-gnu-0.10.0.tgz"
   }
 }

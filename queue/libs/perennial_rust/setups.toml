@@ -3,7 +3,7 @@
 
 [library]
 name = "perennial_rust"
-version = "0.9.0"
+version = "0.10.0"
 broker = "postgres"
 produce = ["{library}/target/release/perennial-bench", "queue", "produce"]
 calibrate = ["{library}/target/release/perennial-bench", "calibrate"]

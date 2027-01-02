@@ -1,20 +1,19 @@
-"""What one step costs in the database, from results/published-0.9.0/step-work.json. `python3 results/step_work.py`, standard library only.
+"""What one step costs in the database, from results/published-0.10.0/step-work.json. `python3 results/step_work.py`, standard library only.
 
 Each engine ran with 10 and with 20 steps in a run, two rounds each. The work of one step is the difference of the two, divided by
-10: so the work of the run around its steps is not in it. These are counts, not a measurement of speed.
+10: so the work of the run around its steps is not in it. These are counts, not a measurement of speed. DBOS and Temporal were counted on
+29 December, Perennial 0.10.0 on 2 January. Every engine is counted by one method: the work between two readings of the counters, divided by
+the runs between the same two readings.
 """
 
 from __future__ import annotations
 
-import json
 import statistics
-from pathlib import Path
 from typing import Final
 
 import published
 from published import number
 
-FILE: Final = Path(__file__).resolve().parent / "published-0.9.0" / "step-work.json"
 SYSTEMS: Final = ("perennial_inline", "dbos", "temporal_local_activities")
 SMALLEST: Final = 0.2
 """A smaller slope is no work of a step: it is the noise of the work around it."""
@@ -22,7 +21,7 @@ SMALLEST: Final = 0.2
 
 def figure(system: str, steps: int, key: str) -> float:
     """The mean over the rounds of `key` for one run with `steps` steps. Reads one file."""
-    return statistics.fmean(float(one[key]) for one in json.loads(FILE.read_text(encoding="utf-8")) if one["system"] == system and one["steps"] == steps)
+    return statistics.fmean(float(one[key]) for one in published.read(published.PERENNIAL_FILES / "step-work.json") if one["system"] == system and one["steps"] == steps)
 
 
 def per_step(system: str, *keys: str) -> float:
@@ -62,8 +61,9 @@ def inline_and_activity(open_runs: int, temporal: str) -> tuple[float, float]:
 
 
 def against_temporal() -> str:
-    few, few_temporal = inline_and_activity(8, "Temporal 1.33.0, activities, default request limits")
-    many, many_temporal = inline_and_activity(96, "Temporal 1.33.0, activities, raised request limits")
+    few, few_temporal = inline_and_activity(8, "Temporal, activities, default request limits")
+    many, many_temporal = inline_and_activity(96, "Temporal, activities, raised request limits")
+    at_few, at_many = published.pair(few, few_temporal), published.pair(many, many_temporal)
     rows = (
         (
             "Before the step runs",
@@ -97,8 +97,8 @@ def against_temporal() -> str:
         ),
         (
             "Speed",
-            f"**{number(few)} runs/s** at 8 runs open, **{number(many)}** at 96 (**{few / few_temporal:.2f}×** and **{many / many_temporal:.2f}×**)",
-            f"{number(few_temporal)} runs/s at 8 runs open, {number(many_temporal)} at 96 (with raised request limits)",
+            f"**{at_few[0]} runs/s** at 8 runs open, **{at_many[0]}** at 96 (**{at_few[2]}×** and **{at_many[2]}×**)",
+            f"{at_few[1]} runs/s at 8 runs open, {at_many[1]} at 96 (with raised request limits)",
         ),
     )
     lines = ["| | Perennial, inline step | Temporal, activity (its most durable form) |", "|---|---|---|"]

@@ -1,15 +1,15 @@
-# Perennial 0.9.0. One worker: it starts its child processes, so `replicas` stays 1 and the shape goes into the
+# Perennial 0.10.0. One worker: it starts its child processes, so `replicas` stays 1 and the shape goes into the
 # variables of the cell (qbench_perennial.app).
 # Set here: a claim buffer of 3 x the child processes with a claim lease of 120 s, a child replaced after 500 tasks
 # per slot, and in the two charts with no work a physical core of its own for the parent process. Every other setting is the default.
 
 [library]
 name = "perennial"
-version = "0.9.0"
+version = "0.10.0"
 broker = "postgres"
 produce_module = "qbench_perennial.produce"
 
-# 0.9.0 makes its schema when a worker starts, and refuses a send before that. The producer runs before the workers
+# Perennial makes its schema when a worker starts, and refuses a send before that. The producer runs before the workers
 # here, so this step starts the worker of the cell once, waits until it serves, and stops it. No job runs in it.
 [[prepare]]
 argv = ["{python}", "-m", "qbench_perennial.prepare"]

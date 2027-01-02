@@ -1,5 +1,5 @@
 // The durable functions. `perennial worker src/durable_app.ts` serves them.
-import { defineDurableFunction, defineTask, Definitions, Duration, h, implement, ok, type TaskResult, type WorkflowResult } from "perennial-engine";
+import { defineDurableFunction, defineTask, Definitions, Duration, h, implement, ok, type TaskResult, type WorkflowResult, RunDeadline } from "perennial-engine";
 
 import { createApp } from "./app.ts";
 import { mark, Mark, STEPS, variable } from "./records.ts";
@@ -17,7 +17,7 @@ const noWorkBody = implement(noWork, async (_attempt, { run, step }): Promise<Ta
   return ok(step);
 });
 
-const form = { version: 1, input: h.int(), output: h.int(), execution: "SHARED_ASYNC", deadline: null } as const;
+const form = { version: 1, input: h.int(), output: h.int(), execution: "SHARED_ASYNC", deadline: RunDeadline.NO_DEADLINE } as const;
 
 export const inlineSteps = defineDurableFunction({ name: "inline_steps", ...form });
 const inlineBody = implement(inlineSteps, async (ctx, run): Promise<WorkflowResult<number>> => {

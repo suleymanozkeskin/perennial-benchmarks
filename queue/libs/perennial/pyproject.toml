@@ -1,7 +1,7 @@
 [project]
 name = "qbench-perennial"
 version = "0.1.0"
-description = "Benchmark adapter: Perennial 0.9.0."
+description = "Benchmark adapter: Perennial 0.10.0."
 requires-python = "==3.13.*"
 # perennial-engine is no dependency here: host/setup.sh installs the release, or the wheel that you name, after
 # `uv sync`. The packages below are the ones that it asks for. psycopg runs its C build, as in the adapters of
